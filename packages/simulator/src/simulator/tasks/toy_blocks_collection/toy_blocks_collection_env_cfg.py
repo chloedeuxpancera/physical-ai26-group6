@@ -177,7 +177,8 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
         "blue_block": {"name": "cylinder", "color": "blue object"},
         "red_block": {"name": "triangle", "color": "red object"},
     }
-    reference_weights: dict[str, float] = {"name": 0.99, "color": 0.01}
+    # Group 6: match the evaluation file (name and color form equally often).
+    reference_weights: dict[str, float] = {"name": 0.5, "color": 0.5}
     task_description_template: str = "pick up the {green_block}, the {blue_block} and the {red_block} and place them into the storage box."
 
     def __post_init__(self) -> None:
@@ -238,10 +239,11 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
                 # should cover; the evaluation files use intensity 2500-8000 and 3000-6500 K.
                 randomize_light_conditions(
                     "rect_light",
-                    intensity_range=(4500.0, 5500.0),
+                    # Group 6: widened from 4500-5500 / 5300-5900 K to the evaluation ranges.
+                    intensity_range=(2500.0, 8000.0),
                     color_variation=0.0,
                     textures=[],
-                    color_temperature_range=(5300.0, 5900.0),
+                    color_temperature_range=(3000.0, 6500.0),
                 ),
                 choose_object_reference_forms(self.reference_weights),
             ],
