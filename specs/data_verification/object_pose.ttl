@@ -1,0 +1,26 @@
+@prefix cp: <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/verification#> .
+
+# Configured XY support; 3 x 3 cells; >= 3 episodes/cell.
+spec:object_pose_axis a cp:ObjectPoseAxis .
+spec:object_pose_axis cp:hasRequirement spec:green_block_requirement .
+spec:green_block_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:green_block ; cp:hasAreaConfiguration spec:green_block_area ; cp:minEpisodesPerCell 3 .
+spec:green_block a cp:TaskObject ; cp:name "green_block" .
+spec:green_block_area a cp:AreaConfiguration ; cp:hasCoverageGrid spec:green_block_grid ;
+    cp:areaXMin 3.42 ; cp:areaXMax 3.48 ; cp:areaYMin 0.79 ; cp:areaYMax 0.85 .
+spec:green_block_grid a cp:CoverageGrid ; cp:numCellW 3 ; cp:numCellH 3 .
+spec:object_pose_axis cp:hasRequirement spec:blue_block_requirement .
+spec:blue_block_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:blue_block ; cp:hasAreaConfiguration spec:blue_block_area ; cp:minEpisodesPerCell 3 .
+spec:blue_block a cp:TaskObject ; cp:name "blue_block" .
+spec:blue_block_area a cp:AreaConfiguration ; cp:hasCoverageGrid spec:blue_block_grid ;
+    cp:areaXMin 3.3 ; cp:areaXMax 3.36 ; cp:areaYMin 0.79 ; cp:areaYMax 0.85 .
+spec:blue_block_grid a cp:CoverageGrid ; cp:numCellW 3 ; cp:numCellH 3 .
+spec:object_pose_axis cp:hasRequirement spec:red_block_requirement .
+spec:red_block_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:red_block ; cp:hasAreaConfiguration spec:red_block_area ; cp:minEpisodesPerCell 3 .
+spec:red_block a cp:TaskObject ; cp:name "red_block" .
+spec:red_block_area a cp:AreaConfiguration ; cp:hasCoverageGrid spec:red_block_grid ;
+    cp:areaXMin 3.36 ; cp:areaXMax 3.42 ; cp:areaYMin 0.69 ; cp:areaYMax 0.75 .
+spec:red_block_grid a cp:CoverageGrid ; cp:numCellW 3 ; cp:numCellH 3 .

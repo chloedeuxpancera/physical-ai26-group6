@@ -1,0 +1,73 @@
+Store   : reports/data_verification/v1/stores/toyblocks-v1-full
+Spec    : object_pose  (/Users/chloe/Desktop/Physical AI/Final Project/physical-ai26-group6/specs/data_verification/object_pose.ttl)
+Episodes: 83
+
+[blue_block] x=3.300..3.360  y=0.790..0.850  covered 0/9 cells (>= 3 each)
+
+[green_block] x=3.420..3.480  y=0.790..0.850  covered 0/9 cells (>= 3 each)
+
+[red_block] x=3.360..3.420  y=0.690..0.750  covered 0/9 cells (>= 3 each)
+
+VIOLATION 'blue_block' cell (i=0, j=0) x=[3.3, 3.32] y=[0.79, 0.81] has 0 episode(s); needs at least 3  [spec/object_pose/blue_block_grid/cell/0]
+VIOLATION 'blue_block' cell (i=0, j=1) x=[3.3, 3.32] y=[0.81, 0.83] has 0 episode(s); needs at least 3  [spec/object_pose/blue_block_grid/cell/3]
+VIOLATION 'blue_block' cell (i=0, j=2) x=[3.3, 3.32] y=[0.83, 0.85] has 0 episode(s); needs at least 3  [spec/object_pose/blue_block_grid/cell/6]
+VIOLATION 'blue_block' cell (i=1, j=0) x=[3.32, 3.34] y=[0.79, 0.81] has 0 episode(s); needs at least 3  [spec/object_pose/blue_block_grid/cell/1]
+VIOLATION 'blue_block' cell (i=1, j=1) x=[3.32, 3.34] y=[0.81, 0.83] has 0 episode(s); needs at least 3  [spec/object_pose/blue_block_grid/cell/4]
+VIOLATION 'blue_block' cell (i=1, j=2) x=[3.32, 3.34] y=[0.83, 0.85] has 0 episode(s); needs at least 3  [spec/object_pose/blue_block_grid/cell/7]
+VIOLATION 'blue_block' cell (i=2, j=0) x=[3.34, 3.36] y=[0.79, 0.81] has 2 episode(s); needs at least 3  [spec/object_pose/blue_block_grid/cell/2]
+VIOLATION 'blue_block' cell (i=2, j=1) x=[3.34, 3.36] y=[0.81, 0.83] has 1 episode(s); needs at least 3  [spec/object_pose/blue_block_grid/cell/5]
+VIOLATION 'blue_block' cell (i=2, j=2) x=[3.34, 3.36] y=[0.83, 0.85] has 0 episode(s); needs at least 3  [spec/object_pose/blue_block_grid/cell/8]
+VIOLATION 'green_block' cell (i=0, j=0) x=[3.42, 3.44] y=[0.79, 0.81] has 0 episode(s); needs at least 3  [spec/object_pose/green_block_grid/cell/0]
+          ... and 17 more VIOLATION lines (all of them are in findings/*.ttl in the store)
+WARNING   Episode 0: initial position of 'blue_block' at (3.39808, 0.750624) is outside the required area; it does not count toward coverage  [toyblocks-v1-full]
+WARNING   Episode 0: initial position of 'green_block' at (3.244536, 0.969009) is outside the required area; it does not count toward coverage  [toyblocks-v1-full]
+WARNING   Episode 0: initial position of 'red_block' at (3.535133, 0.857129) is outside the required area; it does not count toward coverage  [toyblocks-v1-full]
+WARNING   Episode 10: initial position of 'blue_block' at (3.384505, 0.789591) is outside the required area; it does not count toward coverage  [toyblocks-v1-full]
+WARNING   Episode 10: initial position of 'green_block' at (3.227358, 0.901993) is outside the required area; it does not count toward coverage  [toyblocks-v1-full]
+WARNING   Episode 10: initial position of 'red_block' at (3.451342, 0.881772) is outside the required area; it does not count toward coverage  [toyblocks-v1-full]
+WARNING   Episode 11: initial position of 'blue_block' at (3.375841, 0.840536) is outside the required area; it does not count toward coverage  [toyblocks-v1-full]
+WARNING   Episode 11: initial position of 'green_block' at (3.290783, 0.941982) is outside the required area; it does not count toward coverage  [toyblocks-v1-full]
+WARNING   Episode 11: initial position of 'red_block' at (3.484303, 0.876945) is outside the required area; it does not count toward coverage  [toyblocks-v1-full]
+WARNING   Episode 12: initial position of 'blue_block' at (3.411528, 0.845137) is outside the required area; it does not count toward coverage  [toyblocks-v1-full]
+          ... and 236 more WARNING lines (all of them are in findings/*.ttl in the store)
+
+RESULT: coverage spec NOT met
+
+================================================================================
+
+Store   : reports/data_verification/v1/stores/toyblocks-v1-full
+Spec    : image_augmentation  (/Users/chloe/Desktop/Physical AI/Final Project/physical-ai26-group6/specs/data_verification/image_augmentation.ttl)
+Episodes: 83
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K  covered 9/9 cells (>= 3 each)
+
+
+RESULT: coverage spec met
+
+================================================================================
+
+Store   : reports/data_verification/v1/stores/toyblocks-v1-full
+Spec    : object_property  (/Users/chloe/Desktop/Physical AI/Final Project/physical-ai26-group6/specs/data_verification/object_property.ttl)
+Episodes: 83
+
+[blue_block] 2/2 references seen (episodes >= needed); color (0.2, 0.2, 2)
+  "cylinder" (name)               43 / 20  
+  "blue object" (color)           40 / 20  
+
+[green_block] 2/2 references seen (episodes >= needed); color (0, 1.01, 0)
+  "bridge" (name)                 43 / 20  
+  "green object" (color)          40 / 20  
+
+[red_block] 2/2 references seen (episodes >= needed); color (2, 0.2, 0.2)
+  "triangle" (name)               43 / 20  
+  "red object" (color)            40 / 20  
+
+
+RESULT: coverage spec met
+
+Findings written to reports/data_verification/v1/stores/toyblocks-v1-full/findings/
+Figures written to reports/data_verification/v1/stores/toyblocks-v1-full/figures/ (4):
+  reports/data_verification/v1/stores/toyblocks-v1-full/figures/object_pose__blue_block.png
+  reports/data_verification/v1/stores/toyblocks-v1-full/figures/object_pose__green_block.png
+  reports/data_verification/v1/stores/toyblocks-v1-full/figures/object_pose__red_block.png
+  reports/data_verification/v1/stores/toyblocks-v1-full/figures/image_augmentation__rect_light.png

@@ -1,0 +1,301 @@
+{
+  "episodes": 74,
+  "objects": {
+    "green_block": {
+      "min_xy": [
+        3.202731132507324,
+        0.9012562036514282
+      ],
+      "max_xy": [
+        3.2992703914642334,
+        0.9982632994651794
+      ],
+      "mean_xy": [
+        3.260523283803785,
+        0.9513223227616903
+      ],
+      "std_xy": [
+        0.02757469671216903,
+        0.030707179328092325
+      ],
+      "inside_eval_range": 74,
+      "outside_eval_range": 0,
+      "eval_grid_counts_x_y": [
+        [
+          4,
+          5,
+          4
+        ],
+        [
+          9,
+          7,
+          9
+        ],
+        [
+          13,
+          10,
+          13
+        ]
+      ],
+      "covered_cells_at_3": 9,
+      "mean_distance_to_eval_center_m": 0.040833860926371236,
+      "unique_xy_at_1mm": 74
+    },
+    "blue_block": {
+      "min_xy": [
+        3.3507535457611084,
+        0.750624418258667
+      ],
+      "max_xy": [
+        3.4499857425689697,
+        0.8468098640441895
+      ],
+      "mean_xy": [
+        3.399292440027804,
+        0.7963959598863447
+      ],
+      "std_xy": [
+        0.028455486975149602,
+        0.02733363232742026
+      ],
+      "inside_eval_range": 74,
+      "outside_eval_range": 0,
+      "eval_grid_counts_x_y": [
+        [
+          9,
+          9,
+          5
+        ],
+        [
+          6,
+          15,
+          5
+        ],
+        [
+          10,
+          6,
+          9
+        ]
+      ],
+      "covered_cells_at_3": 9,
+      "mean_distance_to_eval_center_m": 0.03651941209844334,
+      "unique_xy_at_1mm": 74
+    },
+    "red_block": {
+      "min_xy": [
+        3.4502251148223877,
+        0.8502311706542969
+      ],
+      "max_xy": [
+        3.548469305038452,
+        0.9493231773376465
+      ],
+      "mean_xy": [
+        3.5018433880161597,
+        0.8930267852705878
+      ],
+      "std_xy": [
+        0.027293435095389156,
+        0.025142109066809182
+      ],
+      "inside_eval_range": 74,
+      "outside_eval_range": 0,
+      "eval_grid_counts_x_y": [
+        [
+          5,
+          8,
+          7
+        ],
+        [
+          8,
+          12,
+          5
+        ],
+        [
+          17,
+          10,
+          2
+        ]
+      ],
+      "covered_cells_at_3": 8,
+      "mean_distance_to_eval_center_m": 0.03517310287902683,
+      "unique_xy_at_1mm": 74
+    }
+  },
+  "pairwise_distances_m": {
+    "green_block--blue_block": {
+      "min": 0.13238634498706173,
+      "median": 0.21744052486700907,
+      "max": 0.3019066579160555,
+      "std": 0.03851724754935748,
+      "below_8cm": 0,
+      "second_right_of_first": 74,
+      "second_above_first": 0
+    },
+    "green_block--red_block": {
+      "min": 0.17262461794920048,
+      "median": 0.25340035503961267,
+      "max": 0.3427028244561335,
+      "std": 0.04310620932255456,
+      "below_8cm": 0,
+      "second_right_of_first": 74,
+      "second_above_first": 6
+    },
+    "blue_block--red_block": {
+      "min": 0.08195606454406677,
+      "median": 0.14948722356539945,
+      "max": 0.2176325091953165,
+      "std": 0.029321965319022158,
+      "below_8cm": 0,
+      "second_right_of_first": 74,
+      "second_above_first": 74
+    }
+  },
+  "orders": {
+    "x": {
+      "green_block < blue_block < red_block": 74
+    },
+    "y": {
+      "blue_block < red_block < green_block": 68,
+      "blue_block < green_block < red_block": 6
+    }
+  },
+  "joint_layouts": {
+    "rounded_0.001m": {
+      "unique": 74,
+      "largest_group": 1
+    },
+    "rounded_0.01m": {
+      "unique": 74,
+      "largest_group": 1
+    },
+    "rounded_0.02m": {
+      "unique": 73,
+      "largest_group": 2
+    }
+  },
+  "lighting": {
+    "min": [
+      2531.491455078125,
+      3038.124267578125
+    ],
+    "max": [
+      7996.06005859375,
+      6497.9921875
+    ],
+    "mean": [
+      5444.7694652660475,
+      4767.304845861487
+    ],
+    "grid_counts_intensity_temperature": [
+      [
+        8,
+        8,
+        7
+      ],
+      [
+        8,
+        7,
+        7
+      ],
+      [
+        9,
+        11,
+        9
+      ]
+    ],
+    "covered_cells_at_3": 9,
+    "outside_eval_ranges": 0
+  },
+  "instructions": {
+    "pick up the green object, the blue object and the red object and place them into the storage box.": 37,
+    "pick up the bridge, the cylinder and the triangle and place them into the storage box.": 37
+  },
+  "lighting_instruction_joint": {
+    "counts_intensity_temperature_color_then_name": [
+      [
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      [
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      [
+        [
+          4,
+          5
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          6,
+          3
+        ]
+      ]
+    ],
+    "occupied_of_18": 18,
+    "minimum_count": 1,
+    "note": "Supplementary joint strata; no claim that marginal spec passes ensure joint sufficiency"
+  },
+  "colors": {
+    "green_block": {
+      "min": [
+        0.0,
+        1.0099999904632568,
+        0.0
+      ],
+      "max": [
+        0.0,
+        1.0099999904632568,
+        0.0
+      ]
+    },
+    "blue_block": {
+      "min": [
+        0.20000000298023224,
+        0.20000000298023224,
+        2.0
+      ],
+      "max": [
+        0.20000000298023224,
+        0.20000000298023224,
+        2.0
+      ]
+    },
+    "red_block": {
+      "min": [
+        2.0,
+        0.20000000298023224,
+        0.20000000298023224
+      ],
+      "max": [
+        2.0,
+        0.20000000298023224,
+        0.20000000298023224
+      ]
+    }
+  }
+}

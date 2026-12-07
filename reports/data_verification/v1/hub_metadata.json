@@ -1,0 +1,61 @@
+{
+  "_id": "6b156d7e12dee6b25ba2ecca",
+  "id": "pai26-group6/toyblocks-v1",
+  "author": "pai26-group6",
+  "sha": "2ff1b2828562881fa210df36388b948af655494b",
+  "lastModified": "2026-12-06T14:13:23.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "region:us"
+  ],
+  "downloads": 0,
+  "likes": 0,
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "data/chunk-000/file-000.parquet"
+    },
+    {
+      "rfilename": "meta/episodes/chunk-000/file-000.parquet"
+    },
+    {
+      "rfilename": "meta/info.json"
+    },
+    {
+      "rfilename": "meta/stats.json"
+    },
+    {
+      "rfilename": "meta/tasks.parquet"
+    },
+    {
+      "rfilename": "videos/observation.images.front/chunk-000/file-000.mp4"
+    },
+    {
+      "rfilename": "videos/observation.images.front/chunk-000/file-001.mp4"
+    },
+    {
+      "rfilename": "videos/observation.images.front/chunk-000/file-002.mp4"
+    },
+    {
+      "rfilename": "videos/observation.images.front/chunk-000/file-003.mp4"
+    },
+    {
+      "rfilename": "videos/observation.images.wrist/chunk-000/file-000.mp4"
+    },
+    {
+      "rfilename": "videos/observation.images.wrist/chunk-000/file-001.mp4"
+    },
+    {
+      "rfilename": "videos/observation.images.wrist/chunk-000/file-002.mp4"
+    },
+    {
+      "rfilename": "videos/observation.images.wrist/chunk-000/file-003.mp4"
+    }
+  ],
+  "createdAt": "2026-12-06T14:13:18.000Z",
+  "usedStorage": 1417558579
+}

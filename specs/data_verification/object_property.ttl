@@ -1,0 +1,23 @@
+@prefix cp: <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/verification#> .
+
+# Both official reference forms need >= 20 episodes per object.
+spec:object_property_axis a cp:ObjectPropertyAxis .
+spec:object_property_axis cp:hasRequirement spec:green_block_reference_requirement .
+spec:green_block_reference_requirement a cp:ColorReferenceRequirement ; cp:hasTaskObject spec:green_block ;
+    cp:hasReference spec:green_block_by_name, spec:green_block_by_color ; cp:minEpisodesPerReference 20 .
+spec:green_block a cp:TaskObject ; cp:name "green_block" .
+spec:green_block_by_name a cp:NameReference ; cp:phrase "bridge" .
+spec:green_block_by_color a cp:ColorReference ; cp:phrase "green object" .
+spec:object_property_axis cp:hasRequirement spec:blue_block_reference_requirement .
+spec:blue_block_reference_requirement a cp:ColorReferenceRequirement ; cp:hasTaskObject spec:blue_block ;
+    cp:hasReference spec:blue_block_by_name, spec:blue_block_by_color ; cp:minEpisodesPerReference 20 .
+spec:blue_block a cp:TaskObject ; cp:name "blue_block" .
+spec:blue_block_by_name a cp:NameReference ; cp:phrase "cylinder" .
+spec:blue_block_by_color a cp:ColorReference ; cp:phrase "blue object" .
+spec:object_property_axis cp:hasRequirement spec:red_block_reference_requirement .
+spec:red_block_reference_requirement a cp:ColorReferenceRequirement ; cp:hasTaskObject spec:red_block ;
+    cp:hasReference spec:red_block_by_name, spec:red_block_by_color ; cp:minEpisodesPerReference 20 .
+spec:red_block a cp:TaskObject ; cp:name "red_block" .
+spec:red_block_by_name a cp:NameReference ; cp:phrase "triangle" .
+spec:red_block_by_color a cp:ColorReference ; cp:phrase "red object" .

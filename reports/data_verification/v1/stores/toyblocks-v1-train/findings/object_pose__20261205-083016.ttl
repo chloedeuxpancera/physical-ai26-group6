@@ -1,0 +1,420 @@
+@prefix cp: <http://taica.course/cp/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose> a cp:Comparison ;
+    cp:hasFinding <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/finding/0>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/finding/1>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/finding/2>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/finding/3>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/finding/4>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/finding/5>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/finding/6> ;
+    cp:hasPlacement <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/0/blue_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/0/green_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/0/red_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/1/blue_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/1/green_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/1/red_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/2/blue_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/2/green_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/2/red_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/3/blue_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/3/green_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/3/red_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/4/blue_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/4/green_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/4/red_block> ;
+    cp:ofRollout <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016> ;
+    cp:ofSpec <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose> ;
+    cp:runsInDistribution "0"^^xsd:nonNegativeInteger ;
+    cp:verifiedAt "2026-12-06T14:50:51+00:00"^^xsd:dateTime .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016> a cp:Rollout ;
+    cp:checkpoint "checkpoints/act_v1_base" ;
+    cp:evalFile "eval/diag_train_positions_eval.py" ;
+    cp:evalSha256 "5f81dabb60107460ae55dedb2880f655482351cd8b617a42f590508ae4572c9d" ;
+    cp:hasDataset <http://taica.course/cp/data/toyblocks-v1-train> ;
+    cp:hasFixedObject <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/fixed/storage_box> ;
+    cp:hasRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4> ;
+    cp:ingestedAt "2026-12-06T14:50:51+00:00"^^xsd:dateTime ;
+    cp:name "20261205-083016" ;
+    cp:seed 42 ;
+    cp:sourcePath "/Users/chloe/Desktop/Physical AI/Final Project/physical-ai26-group6/datasets/pai26-group6/toyblocks-eval-results/act_v1/A_diag_trainpos_h100/20261205-083016.jsonl" ;
+    cp:sourceSha256 "839add2ec449b2b6a33a86a77837b47a2ecf9abcdb63aada1c096ee70f8d3c68" ;
+    cp:successEpisodes "1"^^xsd:nonNegativeInteger ;
+    cp:task "Diag-ToyBlocksCollection-TrainPositions-v0" ;
+    cp:totalEpisodes "5"^^xsd:nonNegativeInteger .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/finding/0> a cp:Finding ;
+    cp:focus "blue_block/cell/(3, -2)",
+        "blue_block/cell/(4, -1)",
+        "blue_block/cell/(4, 0)",
+        "blue_block/cell/(6, -2)",
+        "blue_block/cell/(7, -2)" ;
+    cp:message "'blue_block': 5 of 5 sampled cell(s) are not covered by the dataset (5 run(s), 4 failed)" ;
+    cp:severity "Warning" ;
+    cp:verifier "object_pose" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/finding/1> a cp:Finding ;
+    cp:focus "green_block/cell/(-10, 5)",
+        "green_block/cell/(-10, 8)",
+        "green_block/cell/(-10, 9)",
+        "green_block/cell/(-8, 5)",
+        "green_block/cell/(-8, 9)" ;
+    cp:message "'green_block': 5 of 5 sampled cell(s) are not covered by the dataset (5 run(s), 4 failed)" ;
+    cp:severity "Warning" ;
+    cp:verifier "object_pose" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/finding/2> a cp:Finding ;
+    cp:focus "red_block/cell/(5, 12)",
+        "red_block/cell/(5, 8)",
+        "red_block/cell/(6, 11)",
+        "red_block/cell/(7, 11)",
+        "red_block/cell/(8, 9)" ;
+    cp:message "'red_block': 5 of 5 sampled cell(s) are not covered by the dataset (5 run(s), 4 failed)" ;
+    cp:severity "Warning" ;
+    cp:verifier "object_pose" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/finding/3> a cp:Finding ;
+    cp:message "Rollout runs started outside your area. Grow it by whole cells (same cell size), then record there:" ;
+    cp:severity "Info" ;
+    cp:verifier "object_pose" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/finding/4> a cp:Finding ;
+    cp:message "blue_block: area x=[3.300, 3.360] y=[0.790, 0.850] -> areaXMin 3.3 ; areaXMax 3.46 ; areaYMin 0.75 ; areaYMax 0.85 ; numCellW 8 ; numCellH 5" ;
+    cp:severity "Info" ;
+    cp:verifier "object_pose" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/finding/5> a cp:Finding ;
+    cp:message "green_block: area x=[3.420, 3.480] y=[0.790, 0.850] -> areaXMin 3.22 ; areaXMax 3.48 ; areaYMin 0.79 ; areaYMax 0.99 ; numCellW 13 ; numCellH 10" ;
+    cp:severity "Info" ;
+    cp:verifier "object_pose" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/finding/6> a cp:Finding ;
+    cp:message "red_block: area x=[3.360, 3.420] y=[0.690, 0.750] -> areaXMin 3.36 ; areaXMax 3.54 ; areaYMin 0.69 ; areaYMax 0.95 ; numCellW 9 ; numCellH 13" ;
+    cp:severity "Info" ;
+    cp:verifier "object_pose" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/0/blue_block> a cp:RunPlacement ;
+    cp:cellI 7 ;
+    cp:cellJ -2 ;
+    cp:covered false ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose/blue_block_requirement> ;
+    cp:ofRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/0/green_block> a cp:RunPlacement ;
+    cp:cellI -8 ;
+    cp:cellJ 5 ;
+    cp:covered false ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose/green_block_requirement> ;
+    cp:ofRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/0/red_block> a cp:RunPlacement ;
+    cp:cellI 8 ;
+    cp:cellJ 9 ;
+    cp:covered false ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose/red_block_requirement> ;
+    cp:ofRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/1/blue_block> a cp:RunPlacement ;
+    cp:cellI 4 ;
+    cp:cellJ -1 ;
+    cp:covered false ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose/blue_block_requirement> ;
+    cp:ofRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/1/green_block> a cp:RunPlacement ;
+    cp:cellI -10 ;
+    cp:cellJ 8 ;
+    cp:covered false ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose/green_block_requirement> ;
+    cp:ofRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/1/red_block> a cp:RunPlacement ;
+    cp:cellI 7 ;
+    cp:cellJ 11 ;
+    cp:covered false ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose/red_block_requirement> ;
+    cp:ofRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/2/blue_block> a cp:RunPlacement ;
+    cp:cellI 3 ;
+    cp:cellJ -2 ;
+    cp:covered false ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose/blue_block_requirement> ;
+    cp:ofRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/2/green_block> a cp:RunPlacement ;
+    cp:cellI -10 ;
+    cp:cellJ 9 ;
+    cp:covered false ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose/green_block_requirement> ;
+    cp:ofRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/2/red_block> a cp:RunPlacement ;
+    cp:cellI 5 ;
+    cp:cellJ 8 ;
+    cp:covered false ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose/red_block_requirement> ;
+    cp:ofRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/3/blue_block> a cp:RunPlacement ;
+    cp:cellI 4 ;
+    cp:cellJ 0 ;
+    cp:covered false ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose/blue_block_requirement> ;
+    cp:ofRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/3/green_block> a cp:RunPlacement ;
+    cp:cellI -8 ;
+    cp:cellJ 9 ;
+    cp:covered false ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose/green_block_requirement> ;
+    cp:ofRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/3/red_block> a cp:RunPlacement ;
+    cp:cellI 6 ;
+    cp:cellJ 11 ;
+    cp:covered false ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose/red_block_requirement> ;
+    cp:ofRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/4/blue_block> a cp:RunPlacement ;
+    cp:cellI 6 ;
+    cp:cellJ -2 ;
+    cp:covered false ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose/blue_block_requirement> ;
+    cp:ofRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/4/green_block> a cp:RunPlacement ;
+    cp:cellI -10 ;
+    cp:cellJ 5 ;
+    cp:covered false ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose/green_block_requirement> ;
+    cp:ofRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/comparison/object_pose/placement/4/red_block> a cp:RunPlacement ;
+    cp:cellI 5 ;
+    cp:cellJ 12 ;
+    cp:covered false ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/object_pose/red_block_requirement> ;
+    cp:ofRun <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/fixed/storage_box> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/fixed/storage_box/position> ;
+    cp:name "storage_box" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/fixed/storage_box/position> a cp:Position ;
+    cp:positionX 3.0 ;
+    cp:positionY 0.8 ;
+    cp:positionZ 0.36348 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0/light/rect_light> a cp:LightCondition ;
+    cp:colorTemperature 5036.526855 ;
+    cp:lightIntensity 4989.145508 ;
+    cp:name "rect_light" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0/object/blue_block> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0/object/blue_block/position> ;
+    cp:name "blue_block" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0/object/blue_block/position> a cp:Position ;
+    cp:positionX 3.448772 ;
+    cp:positionY 0.76289 ;
+    cp:positionZ 0.45 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0/object/green_block> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0/object/green_block/position> ;
+    cp:name "green_block" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0/object/green_block/position> a cp:Position ;
+    cp:positionX 3.261296 ;
+    cp:positionY 0.901006 ;
+    cp:positionZ 0.45 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0/object/red_block> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0/object/red_block/position> ;
+    cp:name "red_block" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0/object/red_block/position> a cp:Position ;
+    cp:positionX 3.532587 ;
+    cp:positionY 0.871279 ;
+    cp:positionZ 0.45 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1/light/rect_light> a cp:LightCondition ;
+    cp:colorTemperature 5530.050781 ;
+    cp:lightIntensity 5292.443848 ;
+    cp:name "rect_light" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1/object/blue_block> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1/object/blue_block/position> ;
+    cp:name "blue_block" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1/object/blue_block/position> a cp:Position ;
+    cp:positionX 3.385836 ;
+    cp:positionY 0.779872 ;
+    cp:positionZ 0.45 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1/object/green_block> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1/object/green_block/position> ;
+    cp:name "green_block" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1/object/green_block/position> a cp:Position ;
+    cp:positionX 3.222548 ;
+    cp:positionY 0.958354 ;
+    cp:positionZ 0.45 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1/object/red_block> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1/object/red_block/position> ;
+    cp:name "red_block" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1/object/red_block/position> a cp:Position ;
+    cp:positionX 3.504801 ;
+    cp:positionY 0.917848 ;
+    cp:positionZ 0.45 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2/light/rect_light> a cp:LightCondition ;
+    cp:colorTemperature 4302.787109 ;
+    cp:lightIntensity 4828.15332 ;
+    cp:name "rect_light" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2/object/blue_block> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2/object/blue_block/position> ;
+    cp:name "blue_block" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2/object/blue_block/position> a cp:Position ;
+    cp:positionX 3.371967 ;
+    cp:positionY 0.756241 ;
+    cp:positionZ 0.45 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2/object/green_block> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2/object/green_block/position> ;
+    cp:name "green_block" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2/object/green_block/position> a cp:Position ;
+    cp:positionX 3.238065 ;
+    cp:positionY 0.978713 ;
+    cp:positionZ 0.45 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2/object/red_block> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2/object/red_block/position> ;
+    cp:name "red_block" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2/object/red_block/position> a cp:Position ;
+    cp:positionX 3.4759 ;
+    cp:positionY 0.850924 ;
+    cp:positionZ 0.45 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3/light/rect_light> a cp:LightCondition ;
+    cp:colorTemperature 4124.008789 ;
+    cp:lightIntensity 4497.667969 ;
+    cp:name "rect_light" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3/object/blue_block> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3/object/blue_block/position> ;
+    cp:name "blue_block" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3/object/blue_block/position> a cp:Position ;
+    cp:positionX 3.382806 ;
+    cp:positionY 0.805717 ;
+    cp:positionZ 0.45 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3/object/green_block> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3/object/green_block/position> ;
+    cp:name "green_block" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3/object/green_block/position> a cp:Position ;
+    cp:positionX 3.268126 ;
+    cp:positionY 0.977572 ;
+    cp:positionZ 0.45 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3/object/red_block> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3/object/red_block/position> ;
+    cp:name "red_block" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3/object/red_block/position> a cp:Position ;
+    cp:positionX 3.483997 ;
+    cp:positionY 0.920175 ;
+    cp:positionZ 0.45 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4/light/rect_light> a cp:LightCondition ;
+    cp:colorTemperature 5983.803711 ;
+    cp:lightIntensity 7875.552734 ;
+    cp:name "rect_light" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4/object/blue_block> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4/object/blue_block/position> ;
+    cp:name "blue_block" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4/object/blue_block/position> a cp:Position ;
+    cp:positionX 3.42364 ;
+    cp:positionY 0.76495 ;
+    cp:positionZ 0.45 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4/object/green_block> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4/object/green_block/position> ;
+    cp:name "green_block" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4/object/green_block/position> a cp:Position ;
+    cp:positionX 3.222172 ;
+    cp:positionY 0.906223 ;
+    cp:positionZ 0.45 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4/object/red_block> a cp:TaskObject ;
+    cp:hasPosition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4/object/red_block/position> ;
+    cp:name "red_block" .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4/object/red_block/position> a cp:Position ;
+    cp:positionX 3.463504 ;
+    cp:positionY 0.933229 ;
+    cp:positionZ 0.45 .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0> a cp:Run ;
+    cp:hasLightCondition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0/light/rect_light> ;
+    cp:hasTaskObject <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0/object/blue_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0/object/green_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/0/object/red_block> ;
+    cp:index "0"^^xsd:nonNegativeInteger ;
+    cp:status "succeeded" ;
+    cp:taskDescription "pick up the bridge, the cylinder and the triangle and place them into the storage box." .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1> a cp:Run ;
+    cp:hasLightCondition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1/light/rect_light> ;
+    cp:hasTaskObject <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1/object/blue_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1/object/green_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/1/object/red_block> ;
+    cp:index "1"^^xsd:nonNegativeInteger ;
+    cp:status "failed" ;
+    cp:taskDescription "pick up the bridge, the cylinder and the triangle and place them into the storage box." .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2> a cp:Run ;
+    cp:hasLightCondition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2/light/rect_light> ;
+    cp:hasTaskObject <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2/object/blue_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2/object/green_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/2/object/red_block> ;
+    cp:index "2"^^xsd:nonNegativeInteger ;
+    cp:status "failed" ;
+    cp:taskDescription "pick up the green object, the blue object and the red object and place them into the storage box." .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3> a cp:Run ;
+    cp:hasLightCondition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3/light/rect_light> ;
+    cp:hasTaskObject <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3/object/blue_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3/object/green_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/3/object/red_block> ;
+    cp:index "3"^^xsd:nonNegativeInteger ;
+    cp:status "failed" ;
+    cp:taskDescription "pick up the green object, the blue object and the red object and place them into the storage box." .
+
+<http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4> a cp:Run ;
+    cp:hasLightCondition <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4/light/rect_light> ;
+    cp:hasTaskObject <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4/object/blue_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4/object/green_block>,
+        <http://taica.course/cp/data/toyblocks-v1-train/rollout/20261205-083016/run/4/object/red_block> ;
+    cp:index "4"^^xsd:nonNegativeInteger ;
+    cp:status "failed" ;
+    cp:taskDescription "pick up the green object, the blue object and the red object and place them into the storage box." .
+

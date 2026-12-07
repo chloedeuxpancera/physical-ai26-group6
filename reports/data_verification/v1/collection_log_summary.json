@@ -1,0 +1,8 @@
+{
+  "source": "logs/collect100.log",
+  "sha256": "7c871c198ac966ee790debd558275a04ae954266e079ac62a78089345156c193",
+  "attempt_status_lines": 100,
+  "successes": 83,
+  "failures": 17,
+  "limitation": "Historical V1 collection log reports outcomes; no physical success replay. Not evidence about V2/V3 collection."
+}

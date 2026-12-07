@@ -1,0 +1,9 @@
+{
+  "python": "3.11.18",
+  "uv": "0.13.13",
+  "environment": ".venv-verification",
+  "torch_installed": false,
+  "isaaclab_installed": false,
+  "conda_modified": false,
+  "verification_package_installation": "normal local package install; no hidden editable .pth dependency"
+}

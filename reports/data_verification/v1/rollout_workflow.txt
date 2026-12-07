@@ -1,0 +1,179 @@
+[
+  {
+    "name": "A2_diag_trainpos_h20",
+    "category": "diagnostic",
+    "finished": 4,
+    "successes": 2,
+    "aborted": 1,
+    "coverage": {
+      "official_support": {
+        "inside": 0,
+        "successes_inside": 0,
+        "outside": 4,
+        "successes_outside": 2,
+        "inside_95pct_wilson": null,
+        "outside_95pct_wilson": [
+          0.15003898915214947,
+          0.8499610108478506
+        ],
+        "axes": {
+          "object_pose": {
+            "inside": 0,
+            "successes_inside": 0
+          },
+          "image_augmentation": {
+            "inside": 4,
+            "successes_inside": 2
+          },
+          "object_property": {
+            "inside": 4,
+            "successes_inside": 2
+          }
+        }
+      },
+      "collection_support": {
+        "inside": 4,
+        "successes_inside": 2,
+        "outside": 0,
+        "successes_outside": 0,
+        "inside_95pct_wilson": [
+          0.15003898915214947,
+          0.8499610108478506
+        ],
+        "outside_95pct_wilson": null,
+        "axes": {
+          "object_pose_collection_reference": {
+            "inside": 4,
+            "successes_inside": 2
+          },
+          "image_augmentation": {
+            "inside": 4,
+            "successes_inside": 2
+          },
+          "object_property": {
+            "inside": 4,
+            "successes_inside": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "A_diag_trainpos_h100",
+    "category": "diagnostic",
+    "finished": 5,
+    "successes": 1,
+    "aborted": 0,
+    "coverage": {
+      "official_support": {
+        "inside": 0,
+        "successes_inside": 0,
+        "outside": 5,
+        "successes_outside": 1,
+        "inside_95pct_wilson": null,
+        "outside_95pct_wilson": [
+          0.03622410863243014,
+          0.6244653702374747
+        ],
+        "axes": {
+          "object_pose": {
+            "inside": 0,
+            "successes_inside": 0
+          },
+          "image_augmentation": {
+            "inside": 5,
+            "successes_inside": 1
+          },
+          "object_property": {
+            "inside": 5,
+            "successes_inside": 1
+          }
+        }
+      },
+      "collection_support": {
+        "inside": 5,
+        "successes_inside": 1,
+        "outside": 0,
+        "successes_outside": 0,
+        "inside_95pct_wilson": [
+          0.03622410863243014,
+          0.6244653702374747
+        ],
+        "outside_95pct_wilson": null,
+        "axes": {
+          "object_pose_collection_reference": {
+            "inside": 5,
+            "successes_inside": 1
+          },
+          "image_augmentation": {
+            "inside": 5,
+            "successes_inside": 1
+          },
+          "object_property": {
+            "inside": 5,
+            "successes_inside": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "B_public_h100",
+    "category": "official",
+    "finished": 10,
+    "successes": 0,
+    "aborted": 0,
+    "coverage": {
+      "official_support": {
+        "inside": 0,
+        "successes_inside": 0,
+        "outside": 10,
+        "successes_outside": 0,
+        "inside_95pct_wilson": null,
+        "outside_95pct_wilson": [
+          0.0,
+          0.2775327998628892
+        ],
+        "axes": {
+          "object_pose": {
+            "inside": 0,
+            "successes_inside": 0
+          },
+          "image_augmentation": {
+            "inside": 10,
+            "successes_inside": 0
+          },
+          "object_property": {
+            "inside": 10,
+            "successes_inside": 0
+          }
+        }
+      },
+      "collection_support": {
+        "inside": 0,
+        "successes_inside": 0,
+        "outside": 10,
+        "successes_outside": 0,
+        "inside_95pct_wilson": null,
+        "outside_95pct_wilson": [
+          0.0,
+          0.2775327998628892
+        ],
+        "axes": {
+          "object_pose_collection_reference": {
+            "inside": 0,
+            "successes_inside": 0
+          },
+          "image_augmentation": {
+            "inside": 10,
+            "successes_inside": 0
+          },
+          "object_property": {
+            "inside": 10,
+            "successes_inside": 0
+          }
+        }
+      }
+    }
+  }
+]

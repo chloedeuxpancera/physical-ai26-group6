@@ -1,0 +1,2 @@
+Wrote reports/data_verification/v1/stores/toyblocks-v1-train/dataset.ttl: 74 episode(s), objects blue_block, green_block, red_block
+Next: verify --store reports/data_verification/v1/stores/toyblocks-v1-train --spec <your spec>.ttl (one --spec per axis; copies of specs/<task>/*.ttl, filled in)

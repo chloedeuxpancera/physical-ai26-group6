@@ -1,0 +1,207 @@
+{
+  "status": "PROPOSAL ONLY: point-separated XY layouts; GPU simulation and collision/reachability validation required",
+  "seed": 42,
+  "candidate_draws": 20000,
+  "point_separated_candidates": 17201,
+  "training_demonstration_target": 180,
+  "validation_demonstration_target": 30,
+  "minimum_successful_training_demos_per_marginal_2cm_cell": 15,
+  "budget_rationale": {
+    "training": "9 marginal cells per block x 20 planned placements = 180 joint demonstrations; each demonstration contributes to all three blocks. Not a learned sample-complexity bound.",
+    "validation": "9 marginal cells x 3 held-out placements = 27; 30 allows 3-4 per cell and is 14.3% of 210 total. A practical loss/coverage check, not 30 policy evaluation rollouts or a powered success-rate benchmark.",
+    "limited_time_alternative": {
+      "training_demonstrations": 60,
+      "validation_demonstrations": 15,
+      "training_target_per_marginal_cell": "6-7",
+      "training_minimum_per_marginal_cell": 5,
+      "status": "Budget recommendation only; not included in candidate_initial_xy.csv. Needs joint stratification and simulator validation. The official >=3 screen stays unchanged."
+    }
+  },
+  "proposed_train_cell_counts_x_plus_3y": {
+    "green_block": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "blue_block": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "red_block": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ]
+  },
+  "proposed_validation_cell_counts_x_plus_3y": {
+    "green_block": [
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      3,
+      3
+    ],
+    "blue_block": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      3,
+      4,
+      4
+    ],
+    "red_block": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      4,
+      3,
+      4,
+      3
+    ]
+  },
+  "initial_positions": {
+    "green_block": [
+      3.45,
+      0.82,
+      0.45
+    ],
+    "blue_block": [
+      3.33,
+      0.82,
+      0.45
+    ],
+    "red_block": [
+      3.39,
+      0.72,
+      0.45
+    ]
+  },
+  "pose_ranges": {
+    "green_block": {
+      "x": [
+        -0.03,
+        0.03
+      ],
+      "y": [
+        -0.03,
+        0.03
+      ],
+      "z": [
+        0.0,
+        0.0
+      ]
+    },
+    "blue_block": {
+      "x": [
+        -0.03,
+        0.03
+      ],
+      "y": [
+        -0.03,
+        0.03
+      ],
+      "z": [
+        0.0,
+        0.0
+      ]
+    },
+    "red_block": {
+      "x": [
+        -0.03,
+        0.03
+      ],
+      "y": [
+        -0.03,
+        0.03
+      ],
+      "z": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "absolute_xy_ranges": {
+    "green_block": {
+      "x": [
+        3.42,
+        3.48
+      ],
+      "y": [
+        0.79,
+        0.85
+      ]
+    },
+    "blue_block": {
+      "x": [
+        3.3,
+        3.36
+      ],
+      "y": [
+        0.79,
+        0.85
+      ]
+    },
+    "red_block": {
+      "x": [
+        3.36,
+        3.42
+      ],
+      "y": [
+        0.69,
+        0.75
+      ]
+    }
+  },
+  "min_distance": 0.08,
+  "lighting_intensity_range": [
+    2500,
+    8000
+  ],
+  "lighting_temperature_range_K": [
+    3000,
+    6500
+  ],
+  "reference_weights": {
+    "name": 0.5,
+    "color": 0.5
+  },
+  "collection_strategy": "Fill training marginal deficits jointly; replace failed/rejected candidates and recompute observed coverage. Do not count planned layouts as recorded demonstrations.",
+  "validation_strategy": "Separate candidate layouts and recorded episodes; never train on held-out trajectories. Use a separate unseen evaluation seed for teammate-run policy assessment.",
+  "primary_experiment": "Match official positional support while holding lighting, reference forms and scripted behavior stable. The quotas intentionally stratify the empirical sample; they are not an IID uniform sample.",
+  "later_extension": "After validating primary support, add a separately tagged exploratory collection component spanning collection and official layouts. For a 3:1 primary/exploratory budget, add about 60 training successes to the 180 primary successes. Validate the reachable workspace before defining wider numeric bounds; cover feasible intermediate layouts and alternate object orderings.",
+  "gpu_validation": [
+    "Robot reachability and complete collision geometry, including storage box/table edges",
+    "Initial settling and camera visibility at every cell and boundary",
+    "8 cm root separation is only the official point proxy, not a collision guarantee",
+    "Successful complete scripted demonstrations in the new blue-red-green X ordering",
+    "Compare recorded first-frame positions against proposed positions after reset/settling"
+  ]
+}

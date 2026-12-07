@@ -1,0 +1,136 @@
+{
+  "path": "datasets/pai26-group6/toyblocks-eval-results/act_v1/eval_files/diag_train_positions_eval.py",
+  "sha256": "5f81dabb60107460ae55dedb2880f655482351cd8b617a42f590508ae4572c9d",
+  "initial_positions": {
+    "green_block": [
+      3.25,
+      0.95,
+      0.45
+    ],
+    "blue_block": [
+      3.4,
+      0.8,
+      0.45
+    ],
+    "red_block": [
+      3.5,
+      0.9,
+      0.45
+    ],
+    "storage_box": [
+      3.0,
+      0.8,
+      0.36348
+    ]
+  },
+  "object_references": {
+    "green_block": {
+      "name": "bridge",
+      "color": "green object"
+    },
+    "blue_block": {
+      "name": "cylinder",
+      "color": "blue object"
+    },
+    "red_block": {
+      "name": "triangle",
+      "color": "red object"
+    }
+  },
+  "reference_weights": {
+    "name": 0.5,
+    "color": 0.5
+  },
+  "task_description_template": "pick up the {green_block}, the {blue_block} and the {red_block} and place them into the storage box.",
+  "position_randomization": {
+    "pose_ranges": {
+      "green_block": {
+        "x": [
+          -0.05,
+          0.05
+        ],
+        "y": [
+          -0.05,
+          0.05
+        ],
+        "z": [
+          0.0,
+          0.0
+        ]
+      },
+      "blue_block": {
+        "x": [
+          -0.05,
+          0.05
+        ],
+        "y": [
+          -0.05,
+          0.05
+        ],
+        "z": [
+          0.0,
+          0.0
+        ]
+      },
+      "red_block": {
+        "x": [
+          -0.05,
+          0.05
+        ],
+        "y": [
+          -0.05,
+          0.05
+        ],
+        "z": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "min_distance": 0.08
+  },
+  "lighting": {
+    "intensity_range": [
+      2500.0,
+      8000.0
+    ],
+    "color_variation": 0.0,
+    "textures": [],
+    "color_temperature_range": [
+      3000.0,
+      6500.0
+    ]
+  },
+  "absolute_xy_ranges": {
+    "green_block": {
+      "x": [
+        3.2,
+        3.3
+      ],
+      "y": [
+        0.9,
+        1.0
+      ]
+    },
+    "blue_block": {
+      "x": [
+        3.35,
+        3.45
+      ],
+      "y": [
+        0.75,
+        0.85
+      ]
+    },
+    "red_block": {
+      "x": [
+        3.45,
+        3.55
+      ],
+      "y": [
+        0.85,
+        0.95
+      ]
+    }
+  }
+}

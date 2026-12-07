@@ -1,0 +1,91 @@
+Store   : reports/data_verification/v1/stores/toyblocks-v1-train
+Spec    : object_pose_collection_reference
+Rollout : 20261205-083016  (eval/diag_train_positions_eval.py, seed 42)
+Runs    : 5 finished, 1 succeeded
+
+[blue_block] your area x=3.350..3.450 y=0.750..0.850, cell 0.03333 x 0.03333, 3x3 cells, >= 3 episodes each
+  covered: 4/4 sampled cells, 5/5 runs (100%)
+  success: 1/5 covered vs 0/0 not covered
+
+[green_block] your area x=3.200..3.300 y=0.900..1.000, cell 0.03333 x 0.03333, 3x3 cells, >= 3 episodes each
+  covered: 5/5 sampled cells, 5/5 runs (100%)
+  success: 1/5 covered vs 0/0 not covered
+
+[red_block] your area x=3.450..3.550 y=0.850..0.950, cell 0.03333 x 0.03333, 3x3 cells, >= 3 episodes each
+  covered: 4/4 sampled cells, 5/5 runs (100%)
+  success: 1/5 covered vs 0/0 not covered
+
+In distribution (covered on every axis: object_pose): 5/5 runs (100%)
+  success 1/5 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+Store   : reports/data_verification/v1/stores/toyblocks-v1-train
+Spec    : image_augmentation
+Rollout : 20261205-083016  (eval/diag_train_positions_eval.py, seed 42)
+Runs    : 5 finished, 1 succeeded
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K, 3x3 cells, >= 3 episodes each
+  covered: 5/5 runs (100%)
+  success: 1/5 covered vs 0/0 not covered
+
+In distribution (covered on every axis: image_augmentation): 5/5 runs (100%)
+  success 1/5 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+Store   : reports/data_verification/v1/stores/toyblocks-v1-train
+Spec    : object_property
+Rollout : 20261205-083016  (eval/diag_train_positions_eval.py, seed 42)
+Runs    : 5 finished, 1 succeeded
+
+[blue_block] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "cylinder" (name)               37 / 20   seen    1/2
+  "blue object" (color)           37 / 20   seen    0/3
+  (unrecognized)                            -       0/0
+  covered: 5/5 runs (100%)
+  success: 1/5 seen vs 0/0 unseen or unrecognized references
+
+[green_block] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "bridge" (name)                 37 / 20   seen    1/2
+  "green object" (color)          37 / 20   seen    0/3
+  (unrecognized)                            -       0/0
+  covered: 5/5 runs (100%)
+  success: 1/5 seen vs 0/0 unseen or unrecognized references
+
+[red_block] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "triangle" (name)               37 / 20   seen    1/2
+  "red object" (color)            37 / 20   seen    0/3
+  (unrecognized)                            -       0/0
+  covered: 5/5 runs (100%)
+  success: 1/5 seen vs 0/0 unseen or unrecognized references
+
+In distribution (covered on every axis: object_property): 5/5 runs (100%)
+  success 1/5 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+COMBINED (all spec files together)
+Rollout : 20261205-083016
+Specs   : object_pose_collection_reference, image_augmentation, object_property
+
+In distribution on every axis (object_pose, image_augmentation, object_property): 5/5 runs (100%)
+  success 1/5 in distribution vs 0/0 outside
+
+RESULT: the dataset covers every rollout run on every axis
+
+Findings written to reports/data_verification/v1/stores/toyblocks-v1-train/findings/
+Figures written to reports/data_verification/v1/stores/toyblocks-v1-train/figures/compare/ (4):
+  reports/data_verification/v1/stores/toyblocks-v1-train/figures/compare/object_pose_collection_reference__20261205-083016__blue_block.png
+  reports/data_verification/v1/stores/toyblocks-v1-train/figures/compare/object_pose_collection_reference__20261205-083016__green_block.png
+  reports/data_verification/v1/stores/toyblocks-v1-train/figures/compare/object_pose_collection_reference__20261205-083016__red_block.png
+  reports/data_verification/v1/stores/toyblocks-v1-train/figures/compare/image_augmentation__20261205-083016__rect_light.png
