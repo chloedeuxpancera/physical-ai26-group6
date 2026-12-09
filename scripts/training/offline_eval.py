@@ -3,7 +3,7 @@
 The policy is driven exactly like in scripts/rollout.py (same processors, select_action with its
 action queue), but observations come from the recorded episode instead of the simulator.
 
-usage: python slurm/offline_eval.py --run outputs/train/<job> [--episodes 74-82] [--steps 50000,100000]
+usage: python scripts/training/offline_eval.py --run outputs/train/<job> [--episodes 74-82] [--steps 50000,100000]
 """
 
 import argparse
@@ -22,6 +22,9 @@ import torch
 from lerobot.async_inference.helpers import raw_observation_to_observation
 from lerobot.datasets.lerobot_dataset import LeRobotDataset
 from lerobot.policies.factory import get_policy_class, make_pre_post_processors
+
+import act_aux  # noqa: F401  registers act_aux
+import act_gw  # noqa: F401  registers act_gw
 
 JOINTS = [f"panda_joint{i}" for i in range(1, 8)] + ["panda_finger_joint1", "panda_finger_joint2"]
 GRASP_WINDOW = 30  # frames (0.5 s) around each gripper switch

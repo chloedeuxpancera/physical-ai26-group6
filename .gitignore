@@ -45,3 +45,5 @@ private_tasks/*
 
 slurm/logs/
 log.*.out
+
+report_drafts/

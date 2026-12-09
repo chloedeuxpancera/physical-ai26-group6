@@ -22,4 +22,4 @@ export HF_HUB_OFFLINE=1
 cd "$PAI/physical-ai26-group6"
 source .venv/bin/activate
 
-python -u slurm/offline_eval.py --run "outputs/train/$JOB" "$@"
+python -u scripts/training/offline_eval.py --run "outputs/train/$JOB" "$@"

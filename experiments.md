@@ -10,6 +10,7 @@ Full training config: `train_config.json` in the checkpoint. Download a checkpoi
 | name | source on the Hub | commit | episodes | notes |
 |---|---|---|---|---|
 | toyblocks-v1 | `sophieh123/toy-blocks-demos` | 8aa58ae | 83 | state machine; eps 74-82 held out for offline eval |
+| toyblocks-v2 | `pai26-group6/toyblocks-v2` | cd28ac1 | 420 | wide area x 3.20-3.55, y 0.68-1.00, yaw ±45°; eps 402-419 (stage s23) held out |
 
 ## Checkpoints
 

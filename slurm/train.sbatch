@@ -26,6 +26,8 @@ module purge
 source ~/pai_env.sh
 export HF_HUB_OFFLINE=1      # compute nodes have no internet
 export WANDB_MODE=offline
+# torchcodec needs shared FFmpeg libs; the cluster modules are static builds
+export LD_LIBRARY_PATH=$PAI/ffmpeg-shared/ffmpeg-n7.1.5-12-g1fdbca85aa-linux64-gpl-shared-7.1/lib:${LD_LIBRARY_PATH:-}
 
 cd "$PAI/physical-ai26-group6"
 source .venv/bin/activate
@@ -34,6 +36,9 @@ OUT=outputs/train/$JOB
 DATA=datasets/$HF_USER/$DATASET
 CFG=$OUT/checkpoints/last/pretrained_model/train_config.json
 WORKERS=$(( ${SLURM_CPUS_PER_TASK:-8} - 2 ))
+TRAIN=lerobot-train
+# custom policies live in scripts/training and need a wrapper that registers them
+case $POLICY in act_aux|act_gw) TRAIN="python -u scripts/training/train_custom.py" ;; esac
 
 mkdir -p "$OUT.meta"
 {
@@ -47,7 +52,7 @@ mkdir -p "$OUT.meta"
 
 if [ -f "$CFG" ]; then
     echo "Resuming $JOB from $(readlink -f "$OUT/checkpoints/last")"
-    lerobot-train --resume=true --config_path="$CFG" "$@"
+    $TRAIN --resume=true --config_path="$CFG" "$@"
 else
     if [ -d "$OUT" ]; then
         echo "ERROR: $OUT exists but has no checkpoint (crashed before the first save?). Remove it or pick a new job_name."
@@ -55,10 +60,10 @@ else
     fi
     [ -d "$DATA" ] || { echo "ERROR: dataset not found at $DATA (download it on the login node first)"; exit 1; }
 
-    lerobot-train \
+    $TRAIN \
         --dataset.repo_id="$HF_USER/$DATASET" \
         --dataset.root="$DATA" \
-        --dataset.video_backend=pyav \
+        --dataset.video_backend=torchcodec \
         --policy.type="$POLICY" \
         --policy.device=cuda \
         --policy.push_to_hub=false \
@@ -74,8 +79,9 @@ else
 fi
 
 # optimizer state is only needed to resume, so keep it for the newest checkpoint only
-last=$(readlink -f "$OUT/checkpoints/last")
+last=$(readlink -f "$OUT/checkpoints/last" || true)
 for d in "$OUT"/checkpoints/[0-9]*; do
+    [ -d "$d" ] || continue
     if [ "$(readlink -f "$d")" != "$last" ]; then rm -rf "$d/training_state"; fi
 done
 
