@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "artifacts_parsed": {
+    "json": 8,
+    "png": 6,
+    "ttl": 1
+  },
+  "checks": [
+    "Pinned input sizes and SHA-256/LFS hashes match",
+    "Full-frame numeric integrity audit passes",
+    "Official verifier and independent position/lighting counts agree",
+    "Published V1 artifacts, original specs, package/simulator/evaluation sources and dependency locks unchanged",
+    "Six compact PNGs and all JSON/Turtle parse",
+    "No raw data, videos, environments or token patterns in report",
+    "Git whitespace check passes"
+  ],
+  "limitations": "Numeric/metadata verification only; no simulator, video, rotation or policy-performance validation",
+  "report_bytes_excluding_validation": 977523
+}

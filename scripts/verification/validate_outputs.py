@@ -19,7 +19,11 @@ def main():
     for file in manifest["files"]:
         assert sha256(source / file["path"]) == file["sha256"], file["path"]
     assert manifest["git_branch"] == "chloe/data-verification"
-    assert manifest["workflow_sha256"] == sha256("scripts/verification/verify_dataset.py")
+    # V1 is an immutable historical report; reusable scripts may evolve for V2.
+    import hashlib
+    published_ref = "95e5c66216ee2e19b7f0586f62e4209c05288881"
+    published_script = subprocess.check_output(["git", "show", f"{published_ref}:scripts/verification/verify_dataset.py"])
+    assert manifest["workflow_sha256"] == hashlib.sha256(published_script).hexdigest()
     assert not list(source.rglob("*.mp4"))
     for label in ("full", "train"):
         result = json.loads((report / f"{label}_verification.json").read_text())
@@ -56,9 +60,8 @@ def main():
         validation_counts = np.histogram2d(layouts[180:, j, 0], layouts[180:, j, 1],
                                 bins=[np.linspace(*ranges["x"], 4), np.linspace(*ranges["y"], 4)])[0]
         assert np.all(validation_counts >= 3)
-    root = Path("reports/data_verification")
     parsed = {"json": 0, "turtle": 0, "png": 0}
-    for path in root.rglob("*"):
+    for path in [*report.rglob("*"), *proposal.rglob("*")]:
         if path.suffix == ".json":
             json.loads(path.read_text()); parsed["json"] += 1
         elif path.suffix == ".ttl":

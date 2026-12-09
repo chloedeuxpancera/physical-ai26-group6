@@ -1,0 +1,3102 @@
+{
+  "v1": {
+    "official": {
+      "episodes": 83,
+      "objects": {
+        "green_block": {
+          "min_xy": [
+            3.202731132507324,
+            0.9012562036514282
+          ],
+          "max_xy": [
+            3.2992703914642334,
+            0.9982632994651794
+          ],
+          "mean_xy": [
+            3.2601213397749937,
+            0.9512120887457606
+          ],
+          "std_xy": [
+            0.02691632464583947,
+            0.030174205525005427
+          ],
+          "inside_eval_range": 0,
+          "outside_eval_range": 83,
+          "eval_grid_counts_x_y": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "covered_cells_at_3": 0,
+          "mean_distance_to_eval_center_m": 0.23254190441865807,
+          "unique_xy_at_1mm": 83
+        },
+        "blue_block": {
+          "min_xy": [
+            3.3507535457611084,
+            0.750624418258667
+          ],
+          "max_xy": [
+            3.4499857425689697,
+            0.8468098640441895
+          ],
+          "mean_xy": [
+            3.398705617491021,
+            0.7970452717987888
+          ],
+          "std_xy": [
+            0.028476949619968165,
+            0.02749815460795436
+          ],
+          "inside_eval_range": 3,
+          "outside_eval_range": 80,
+          "eval_grid_counts_x_y": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          "covered_cells_at_3": 0,
+          "mean_distance_to_eval_center_m": 0.07817090374834616,
+          "unique_xy_at_1mm": 83
+        },
+        "red_block": {
+          "min_xy": [
+            3.4502251148223877,
+            0.8502311706542969
+          ],
+          "max_xy": [
+            3.548469305038452,
+            0.9493231773376465
+          ],
+          "mean_xy": [
+            3.5004759093365037,
+            0.896030558879117
+          ],
+          "std_xy": [
+            0.027741547542517557,
+            0.02612818993556237
+          ],
+          "inside_eval_range": 0,
+          "outside_eval_range": 83,
+          "eval_grid_counts_x_y": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "covered_cells_at_3": 0,
+          "mean_distance_to_eval_center_m": 0.210220847678876,
+          "unique_xy_at_1mm": 83
+        }
+      },
+      "pairwise_distances_m": {
+        "green_block--blue_block": {
+          "min": 0.13238634498706173,
+          "median": 0.2160624597779566,
+          "max": 0.3019066579160555,
+          "std": 0.03917846582047881,
+          "below_8cm": 0,
+          "second_right_of_first": 83,
+          "second_above_first": 0
+        },
+        "green_block--red_block": {
+          "min": 0.17262461794920048,
+          "median": 0.25120048628269553,
+          "max": 0.3427028244561335,
+          "std": 0.04282916059884876,
+          "below_8cm": 0,
+          "second_right_of_first": 83,
+          "second_above_first": 8
+        },
+        "blue_block--red_block": {
+          "min": 0.08195606454406677,
+          "median": 0.1496400752851037,
+          "max": 0.2176325091953165,
+          "std": 0.028866789020122515,
+          "below_8cm": 0,
+          "second_right_of_first": 83,
+          "second_above_first": 83
+        }
+      },
+      "orders": {
+        "x": {
+          "green_block < blue_block < red_block": 83
+        },
+        "y": {
+          "blue_block < red_block < green_block": 75,
+          "blue_block < green_block < red_block": 8
+        }
+      },
+      "joint_layouts": {
+        "rounded_0.001m": {
+          "unique": 83,
+          "largest_group": 1
+        },
+        "rounded_0.01m": {
+          "unique": 83,
+          "largest_group": 1
+        },
+        "rounded_0.02m": {
+          "unique": 82,
+          "largest_group": 2
+        }
+      },
+      "lighting": {
+        "min": [
+          2531.491455078125,
+          3038.124267578125
+        ],
+        "max": [
+          7996.06005859375,
+          6497.9921875
+        ],
+        "mean": [
+          5496.718138177711,
+          4749.720376623683
+        ],
+        "grid_counts_intensity_temperature": [
+          [
+            10,
+            8,
+            8
+          ],
+          [
+            8,
+            8,
+            7
+          ],
+          [
+            10,
+            13,
+            11
+          ]
+        ],
+        "covered_cells_at_3": 9,
+        "outside_eval_ranges": 0
+      },
+      "instructions": {
+        "pick up the green object, the blue object and the red object and place them into the storage box.": 40,
+        "pick up the bridge, the cylinder and the triangle and place them into the storage box.": 43
+      },
+      "lighting_instruction_joint": {
+        "counts_intensity_temperature_color_then_name": [
+          [
+            [
+              7,
+              3
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          [
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          [
+            [
+              4,
+              6
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              6,
+              5
+            ]
+          ]
+        ],
+        "occupied_of_18": 18,
+        "minimum_count": 1,
+        "note": "Supplementary joint strata; no claim that marginal spec passes ensure joint sufficiency"
+      },
+      "colors": {
+        "green_block": {
+          "min": [
+            0.0,
+            1.0099999904632568,
+            0.0
+          ],
+          "max": [
+            0.0,
+            1.0099999904632568,
+            0.0
+          ]
+        },
+        "blue_block": {
+          "min": [
+            0.20000000298023224,
+            0.20000000298023224,
+            2.0
+          ],
+          "max": [
+            0.20000000298023224,
+            0.20000000298023224,
+            2.0
+          ]
+        },
+        "red_block": {
+          "min": [
+            2.0,
+            0.20000000298023224,
+            0.20000000298023224
+          ],
+          "max": [
+            2.0,
+            0.20000000298023224,
+            0.20000000298023224
+          ]
+        }
+      }
+    },
+    "extra": {
+      "wide": {
+        "green_block": {
+          "bounds": {
+            "x": [
+              3.2,
+              3.55
+            ],
+            "y": [
+              0.68,
+              1.0
+            ]
+          },
+          "bins_x_y": [
+            7,
+            8
+          ],
+          "cell_size_m": [
+            0.04999999999999982,
+            0.040000000000000036
+          ],
+          "minimum": 3,
+          "counts_x_y": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              5,
+              15
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              14,
+              19,
+              25
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "inside": 83,
+          "outside": 0,
+          "outside_beyond_1um": 0,
+          "empty": 50,
+          "insufficient_nonempty": 0,
+          "covered": 6,
+          "cells": 56,
+          "count_min": 0,
+          "count_max": 25,
+          "uniform_mean_reference": 1.4821428571428572,
+          "occupancy_cv": 3.2929939220750244,
+          "normalized_occupancy_entropy": 0.409110700857537,
+          "density_episodes_per_m2_x_y": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2500.0000000000064,
+              2500.0000000000064,
+              7500.000000000019
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              7000.000000000018,
+              9500.000000000024,
+              12500.000000000033
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "top_cells": [
+            {
+              "i": 1,
+              "j": 7,
+              "episodes": 25,
+              "ratio_to_uniform_mean": 16.867469879518072
+            },
+            {
+              "i": 1,
+              "j": 6,
+              "episodes": 19,
+              "ratio_to_uniform_mean": 12.819277108433734
+            },
+            {
+              "i": 0,
+              "j": 7,
+              "episodes": 15,
+              "ratio_to_uniform_mean": 10.120481927710843
+            },
+            {
+              "i": 1,
+              "j": 5,
+              "episodes": 14,
+              "ratio_to_uniform_mean": 9.44578313253012
+            },
+            {
+              "i": 0,
+              "j": 5,
+              "episodes": 5,
+              "ratio_to_uniform_mean": 3.373493975903614
+            }
+          ],
+          "interpretation": "Descriptive equal-area reference; conditional separation and successful-only retention need not yield uniform marginals. No uniformity p-value or causal inference."
+        },
+        "blue_block": {
+          "bounds": {
+            "x": [
+              3.2,
+              3.55
+            ],
+            "y": [
+              0.68,
+              1.0
+            ]
+          },
+          "bins_x_y": [
+            7,
+            8
+          ],
+          "cell_size_m": [
+            0.04999999999999982,
+            0.040000000000000036
+          ],
+          "minimum": 3,
+          "counts_x_y": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              9,
+              18,
+              16,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              17,
+              14,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "inside": 83,
+          "outside": 0,
+          "outside_beyond_1um": 0,
+          "empty": 48,
+          "insufficient_nonempty": 2,
+          "covered": 6,
+          "cells": 56,
+          "count_min": 0,
+          "count_max": 18,
+          "uniform_mean_reference": 1.4821428571428572,
+          "occupancy_cv": 2.9298420524023077,
+          "normalized_occupancy_entropy": 0.4629377145850945,
+          "density_episodes_per_m2_x_y": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              4500.000000000012,
+              9000.000000000024,
+              8000.000000000021,
+              2500.0000000000064,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1000.0000000000026,
+              8500.000000000022,
+              7000.000000000018,
+              1000.0000000000026,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "top_cells": [
+            {
+              "i": 3,
+              "j": 2,
+              "episodes": 18,
+              "ratio_to_uniform_mean": 12.144578313253012
+            },
+            {
+              "i": 4,
+              "j": 2,
+              "episodes": 17,
+              "ratio_to_uniform_mean": 11.469879518072288
+            },
+            {
+              "i": 3,
+              "j": 3,
+              "episodes": 16,
+              "ratio_to_uniform_mean": 10.795180722891565
+            },
+            {
+              "i": 4,
+              "j": 3,
+              "episodes": 14,
+              "ratio_to_uniform_mean": 9.44578313253012
+            },
+            {
+              "i": 3,
+              "j": 1,
+              "episodes": 9,
+              "ratio_to_uniform_mean": 6.072289156626506
+            }
+          ],
+          "interpretation": "Descriptive equal-area reference; conditional separation and successful-only retention need not yield uniform marginals. No uniformity p-value or causal inference."
+        },
+        "red_block": {
+          "bounds": {
+            "x": [
+              3.2,
+              3.55
+            ],
+            "y": [
+              0.68,
+              1.0
+            ]
+          },
+          "bins_x_y": [
+            7,
+            8
+          ],
+          "cell_size_m": [
+            0.04999999999999982,
+            0.040000000000000036
+          ],
+          "minimum": 3,
+          "counts_x_y": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              9,
+              17,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20,
+              17,
+              4,
+              0
+            ]
+          ],
+          "inside": 83,
+          "outside": 0,
+          "outside_beyond_1um": 0,
+          "empty": 50,
+          "insufficient_nonempty": 0,
+          "covered": 6,
+          "cells": 56,
+          "count_min": 0,
+          "count_max": 20,
+          "uniform_mean_reference": 1.4821428571428572,
+          "occupancy_cv": 3.133618902536145,
+          "normalized_occupancy_entropy": 0.42153991825797626,
+          "density_episodes_per_m2_x_y": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              4500.000000000012,
+              8500.000000000022,
+              8000.000000000021,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              10000.000000000025,
+              8500.000000000022,
+              2000.0000000000052,
+              0.0
+            ]
+          ],
+          "top_cells": [
+            {
+              "i": 6,
+              "j": 4,
+              "episodes": 20,
+              "ratio_to_uniform_mean": 13.493975903614457
+            },
+            {
+              "i": 6,
+              "j": 5,
+              "episodes": 17,
+              "ratio_to_uniform_mean": 11.469879518072288
+            },
+            {
+              "i": 5,
+              "j": 5,
+              "episodes": 17,
+              "ratio_to_uniform_mean": 11.469879518072288
+            },
+            {
+              "i": 5,
+              "j": 6,
+              "episodes": 16,
+              "ratio_to_uniform_mean": 10.795180722891565
+            },
+            {
+              "i": 5,
+              "j": 4,
+              "episodes": 9,
+              "ratio_to_uniform_mean": 6.072289156626506
+            }
+          ],
+          "interpretation": "Descriptive equal-area reference; conditional separation and successful-only retention need not yield uniform marginals. No uniformity p-value or causal inference."
+        }
+      },
+      "pairwise": {
+        "green_block--blue_block": {
+          "min_m": 0.13238634498706173,
+          "median_m": 0.2160624597779566,
+          "max_m": 0.3019066579160555,
+          "below_8cm_strict": 0,
+          "below_8cm_beyond_1um": 0
+        },
+        "green_block--red_block": {
+          "min_m": 0.17262461794920048,
+          "median_m": 0.25120048628269553,
+          "max_m": 0.3427028244561335,
+          "below_8cm_strict": 0,
+          "below_8cm_beyond_1um": 0
+        },
+        "blue_block--red_block": {
+          "min_m": 0.08195606454406677,
+          "median_m": 0.1496400752851037,
+          "max_m": 0.2176325091953165,
+          "below_8cm_strict": 0,
+          "below_8cm_beyond_1um": 0
+        }
+      },
+      "orders": {
+        "x": {
+          "green_block < blue_block < red_block": 83
+        },
+        "y": {
+          "blue_block < red_block < green_block": 75,
+          "blue_block < green_block < red_block": 8
+        }
+      },
+      "initial_z": {
+        "green_block": {
+          "min": 0.39277383685112,
+          "median": 0.39277383685112,
+          "max": 0.39277383685112,
+          "std": 0.0,
+          "unique": 1
+        },
+        "blue_block": {
+          "min": 0.392776757478714,
+          "median": 0.392776757478714,
+          "max": 0.392776757478714,
+          "std": 0.0,
+          "unique": 1
+        },
+        "red_block": {
+          "min": 0.3927750289440155,
+          "median": 0.3927750289440155,
+          "max": 0.3927750289440155,
+          "std": 0.0,
+          "unique": 1
+        }
+      },
+      "joint_layouts": {
+        "exact_unique": 83,
+        "exact_duplicate_count": 0,
+        "rounded_0.001m_unique": 83,
+        "rounded_0.01m_unique": 83,
+        "rounded_0.02m_unique": 82
+      },
+      "relative_layouts_blue_origin": {
+        "rounded_0.001m_unique": 83,
+        "rounded_0.01m_unique": 83,
+        "rounded_0.02m_unique": 82
+      },
+      "joint_xy_orderings": {
+        "X: green_block < blue_block < red_block; Y: blue_block < red_block < green_block": 75,
+        "X: green_block < blue_block < red_block; Y: blue_block < green_block < red_block": 8
+      },
+      "nearest_other_joint_layout_max_block_gap_m": {
+        "min": 0.011150827078012534,
+        "median": 0.027729143835116717,
+        "max": 0.0471096590346217,
+        "within_2cm": 21,
+        "note": "One actual joint layout, all three blocks simultaneously; descriptive and sample-size dependent."
+      },
+      "all_three_inside_public_rectangles": 0
+    }
+  },
+  "v1_train": {
+    "official": {
+      "episodes": 74,
+      "objects": {
+        "green_block": {
+          "min_xy": [
+            3.202731132507324,
+            0.9012562036514282
+          ],
+          "max_xy": [
+            3.2992703914642334,
+            0.9982632994651794
+          ],
+          "mean_xy": [
+            3.260523283803785,
+            0.9513223227616903
+          ],
+          "std_xy": [
+            0.02757469671216903,
+            0.030707179328092325
+          ],
+          "inside_eval_range": 0,
+          "outside_eval_range": 74,
+          "eval_grid_counts_x_y": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "covered_cells_at_3": 0,
+          "mean_distance_to_eval_center_m": 0.23236963768268967,
+          "unique_xy_at_1mm": 74
+        },
+        "blue_block": {
+          "min_xy": [
+            3.3507535457611084,
+            0.750624418258667
+          ],
+          "max_xy": [
+            3.4499857425689697,
+            0.8468098640441895
+          ],
+          "mean_xy": [
+            3.399292440027804,
+            0.7963959598863447
+          ],
+          "std_xy": [
+            0.028455486975149602,
+            0.02733363232742026
+          ],
+          "inside_eval_range": 1,
+          "outside_eval_range": 73,
+          "eval_grid_counts_x_y": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "covered_cells_at_3": 0,
+          "mean_distance_to_eval_center_m": 0.07906551831507129,
+          "unique_xy_at_1mm": 74
+        },
+        "red_block": {
+          "min_xy": [
+            3.4502251148223877,
+            0.8502311706542969
+          ],
+          "max_xy": [
+            3.548469305038452,
+            0.9493231773376465
+          ],
+          "mean_xy": [
+            3.5018433880161597,
+            0.8930267852705878
+          ],
+          "std_xy": [
+            0.027293435095389156,
+            0.025142109066809182
+          ],
+          "inside_eval_range": 0,
+          "outside_eval_range": 74,
+          "eval_grid_counts_x_y": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "covered_cells_at_3": 0,
+          "mean_distance_to_eval_center_m": 0.20825330814105672,
+          "unique_xy_at_1mm": 74
+        }
+      },
+      "pairwise_distances_m": {
+        "green_block--blue_block": {
+          "min": 0.13238634498706173,
+          "median": 0.21744052486700907,
+          "max": 0.3019066579160555,
+          "std": 0.03851724754935748,
+          "below_8cm": 0,
+          "second_right_of_first": 74,
+          "second_above_first": 0
+        },
+        "green_block--red_block": {
+          "min": 0.17262461794920048,
+          "median": 0.25340035503961267,
+          "max": 0.3427028244561335,
+          "std": 0.04310620932255456,
+          "below_8cm": 0,
+          "second_right_of_first": 74,
+          "second_above_first": 6
+        },
+        "blue_block--red_block": {
+          "min": 0.08195606454406677,
+          "median": 0.14948722356539945,
+          "max": 0.2176325091953165,
+          "std": 0.029321965319022158,
+          "below_8cm": 0,
+          "second_right_of_first": 74,
+          "second_above_first": 74
+        }
+      },
+      "orders": {
+        "x": {
+          "green_block < blue_block < red_block": 74
+        },
+        "y": {
+          "blue_block < red_block < green_block": 68,
+          "blue_block < green_block < red_block": 6
+        }
+      },
+      "joint_layouts": {
+        "rounded_0.001m": {
+          "unique": 74,
+          "largest_group": 1
+        },
+        "rounded_0.01m": {
+          "unique": 74,
+          "largest_group": 1
+        },
+        "rounded_0.02m": {
+          "unique": 73,
+          "largest_group": 2
+        }
+      },
+      "lighting": {
+        "min": [
+          2531.491455078125,
+          3038.124267578125
+        ],
+        "max": [
+          7996.06005859375,
+          6497.9921875
+        ],
+        "mean": [
+          5444.7694652660475,
+          4767.304845861487
+        ],
+        "grid_counts_intensity_temperature": [
+          [
+            8,
+            8,
+            7
+          ],
+          [
+            8,
+            7,
+            7
+          ],
+          [
+            9,
+            11,
+            9
+          ]
+        ],
+        "covered_cells_at_3": 9,
+        "outside_eval_ranges": 0
+      },
+      "instructions": {
+        "pick up the green object, the blue object and the red object and place them into the storage box.": 37,
+        "pick up the bridge, the cylinder and the triangle and place them into the storage box.": 37
+      },
+      "lighting_instruction_joint": {
+        "counts_intensity_temperature_color_then_name": [
+          [
+            [
+              5,
+              3
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          [
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          [
+            [
+              4,
+              5
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              6,
+              3
+            ]
+          ]
+        ],
+        "occupied_of_18": 18,
+        "minimum_count": 1,
+        "note": "Supplementary joint strata; no claim that marginal spec passes ensure joint sufficiency"
+      },
+      "colors": {
+        "green_block": {
+          "min": [
+            0.0,
+            1.0099999904632568,
+            0.0
+          ],
+          "max": [
+            0.0,
+            1.0099999904632568,
+            0.0
+          ]
+        },
+        "blue_block": {
+          "min": [
+            0.20000000298023224,
+            0.20000000298023224,
+            2.0
+          ],
+          "max": [
+            0.20000000298023224,
+            0.20000000298023224,
+            2.0
+          ]
+        },
+        "red_block": {
+          "min": [
+            2.0,
+            0.20000000298023224,
+            0.20000000298023224
+          ],
+          "max": [
+            2.0,
+            0.20000000298023224,
+            0.20000000298023224
+          ]
+        }
+      }
+    },
+    "extra": {
+      "wide": {
+        "green_block": {
+          "bounds": {
+            "x": [
+              3.2,
+              3.55
+            ],
+            "y": [
+              0.68,
+              1.0
+            ]
+          },
+          "bins_x_y": [
+            7,
+            8
+          ],
+          "cell_size_m": [
+            0.04999999999999982,
+            0.040000000000000036
+          ],
+          "minimum": 3,
+          "counts_x_y": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              4,
+              14
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              13,
+              15,
+              23
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "inside": 74,
+          "outside": 0,
+          "outside_beyond_1um": 0,
+          "empty": 50,
+          "insufficient_nonempty": 0,
+          "covered": 6,
+          "cells": 56,
+          "count_min": 0,
+          "count_max": 23,
+          "uniform_mean_reference": 1.3214285714285714,
+          "occupancy_cv": 3.295857018181326,
+          "normalized_occupancy_entropy": 0.40916413329717455,
+          "density_episodes_per_m2_x_y": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2500.0000000000064,
+              2000.0000000000052,
+              7000.000000000018
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              6500.000000000016,
+              7500.000000000019,
+              11500.00000000003
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "top_cells": [
+            {
+              "i": 1,
+              "j": 7,
+              "episodes": 23,
+              "ratio_to_uniform_mean": 17.405405405405407
+            },
+            {
+              "i": 1,
+              "j": 6,
+              "episodes": 15,
+              "ratio_to_uniform_mean": 11.35135135135135
+            },
+            {
+              "i": 0,
+              "j": 7,
+              "episodes": 14,
+              "ratio_to_uniform_mean": 10.594594594594595
+            },
+            {
+              "i": 1,
+              "j": 5,
+              "episodes": 13,
+              "ratio_to_uniform_mean": 9.837837837837839
+            },
+            {
+              "i": 0,
+              "j": 5,
+              "episodes": 5,
+              "ratio_to_uniform_mean": 3.7837837837837838
+            }
+          ],
+          "interpretation": "Descriptive equal-area reference; conditional separation and successful-only retention need not yield uniform marginals. No uniformity p-value or causal inference."
+        },
+        "blue_block": {
+          "bounds": {
+            "x": [
+              3.2,
+              3.55
+            ],
+            "y": [
+              0.68,
+              1.0
+            ]
+          },
+          "bins_x_y": [
+            7,
+            8
+          ],
+          "cell_size_m": [
+            0.04999999999999982,
+            0.040000000000000036
+          ],
+          "minimum": 3,
+          "counts_x_y": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              18,
+              12,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              15,
+              13,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "inside": 74,
+          "outside": 0,
+          "outside_beyond_1um": 0,
+          "empty": 48,
+          "insufficient_nonempty": 2,
+          "covered": 6,
+          "cells": 56,
+          "count_min": 0,
+          "count_max": 18,
+          "uniform_mean_reference": 1.3214285714285714,
+          "occupancy_cv": 2.952138297223106,
+          "normalized_occupancy_entropy": 0.4623965699855561,
+          "density_episodes_per_m2_x_y": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              4000.0000000000105,
+              9000.000000000024,
+              6000.0000000000155,
+              2000.0000000000052,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1000.0000000000026,
+              7500.000000000019,
+              6500.000000000016,
+              1000.0000000000026,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "top_cells": [
+            {
+              "i": 3,
+              "j": 2,
+              "episodes": 18,
+              "ratio_to_uniform_mean": 13.621621621621623
+            },
+            {
+              "i": 4,
+              "j": 2,
+              "episodes": 15,
+              "ratio_to_uniform_mean": 11.35135135135135
+            },
+            {
+              "i": 4,
+              "j": 3,
+              "episodes": 13,
+              "ratio_to_uniform_mean": 9.837837837837839
+            },
+            {
+              "i": 3,
+              "j": 3,
+              "episodes": 12,
+              "ratio_to_uniform_mean": 9.08108108108108
+            },
+            {
+              "i": 3,
+              "j": 1,
+              "episodes": 8,
+              "ratio_to_uniform_mean": 6.054054054054054
+            }
+          ],
+          "interpretation": "Descriptive equal-area reference; conditional separation and successful-only retention need not yield uniform marginals. No uniformity p-value or causal inference."
+        },
+        "red_block": {
+          "bounds": {
+            "x": [
+              3.2,
+              3.55
+            ],
+            "y": [
+              0.68,
+              1.0
+            ]
+          },
+          "bins_x_y": [
+            7,
+            8
+          ],
+          "cell_size_m": [
+            0.04999999999999982,
+            0.040000000000000036
+          ],
+          "minimum": 3,
+          "counts_x_y": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              9,
+              15,
+              11,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              19,
+              17,
+              3,
+              0
+            ]
+          ],
+          "inside": 74,
+          "outside": 0,
+          "outside_beyond_1um": 0,
+          "empty": 50,
+          "insufficient_nonempty": 0,
+          "covered": 6,
+          "cells": 56,
+          "count_min": 0,
+          "count_max": 19,
+          "uniform_mean_reference": 1.3214285714285714,
+          "occupancy_cv": 3.178980454098192,
+          "normalized_occupancy_entropy": 0.4173662191070861,
+          "density_episodes_per_m2_x_y": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              4500.000000000012,
+              7500.000000000019,
+              5500.000000000015,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9500.000000000024,
+              8500.000000000022,
+              1500.0000000000039,
+              0.0
+            ]
+          ],
+          "top_cells": [
+            {
+              "i": 6,
+              "j": 4,
+              "episodes": 19,
+              "ratio_to_uniform_mean": 14.378378378378379
+            },
+            {
+              "i": 6,
+              "j": 5,
+              "episodes": 17,
+              "ratio_to_uniform_mean": 12.864864864864865
+            },
+            {
+              "i": 5,
+              "j": 5,
+              "episodes": 15,
+              "ratio_to_uniform_mean": 11.35135135135135
+            },
+            {
+              "i": 5,
+              "j": 6,
+              "episodes": 11,
+              "ratio_to_uniform_mean": 8.324324324324325
+            },
+            {
+              "i": 5,
+              "j": 4,
+              "episodes": 9,
+              "ratio_to_uniform_mean": 6.810810810810811
+            }
+          ],
+          "interpretation": "Descriptive equal-area reference; conditional separation and successful-only retention need not yield uniform marginals. No uniformity p-value or causal inference."
+        }
+      },
+      "pairwise": {
+        "green_block--blue_block": {
+          "min_m": 0.13238634498706173,
+          "median_m": 0.21744052486700907,
+          "max_m": 0.3019066579160555,
+          "below_8cm_strict": 0,
+          "below_8cm_beyond_1um": 0
+        },
+        "green_block--red_block": {
+          "min_m": 0.17262461794920048,
+          "median_m": 0.25340035503961267,
+          "max_m": 0.3427028244561335,
+          "below_8cm_strict": 0,
+          "below_8cm_beyond_1um": 0
+        },
+        "blue_block--red_block": {
+          "min_m": 0.08195606454406677,
+          "median_m": 0.14948722356539945,
+          "max_m": 0.2176325091953165,
+          "below_8cm_strict": 0,
+          "below_8cm_beyond_1um": 0
+        }
+      },
+      "orders": {
+        "x": {
+          "green_block < blue_block < red_block": 74
+        },
+        "y": {
+          "blue_block < red_block < green_block": 68,
+          "blue_block < green_block < red_block": 6
+        }
+      },
+      "initial_z": {
+        "green_block": {
+          "min": 0.39277383685112,
+          "median": 0.39277383685112,
+          "max": 0.39277383685112,
+          "std": 0.0,
+          "unique": 1
+        },
+        "blue_block": {
+          "min": 0.392776757478714,
+          "median": 0.392776757478714,
+          "max": 0.392776757478714,
+          "std": 0.0,
+          "unique": 1
+        },
+        "red_block": {
+          "min": 0.3927750289440155,
+          "median": 0.3927750289440155,
+          "max": 0.3927750289440155,
+          "std": 0.0,
+          "unique": 1
+        }
+      },
+      "joint_layouts": {
+        "exact_unique": 74,
+        "exact_duplicate_count": 0,
+        "rounded_0.001m_unique": 74,
+        "rounded_0.01m_unique": 74,
+        "rounded_0.02m_unique": 73
+      },
+      "relative_layouts_blue_origin": {
+        "rounded_0.001m_unique": 74,
+        "rounded_0.01m_unique": 74,
+        "rounded_0.02m_unique": 73
+      },
+      "joint_xy_orderings": {
+        "X: green_block < blue_block < red_block; Y: blue_block < red_block < green_block": 68,
+        "X: green_block < blue_block < red_block; Y: blue_block < green_block < red_block": 6
+      },
+      "nearest_other_joint_layout_max_block_gap_m": {
+        "min": 0.011150827078012534,
+        "median": 0.027203159725914364,
+        "max": 0.0471096590346217,
+        "within_2cm": 21,
+        "note": "One actual joint layout, all three blocks simultaneously; descriptive and sample-size dependent."
+      },
+      "all_three_inside_public_rectangles": 0
+    }
+  },
+  "v2": {
+    "official": {
+      "episodes": 420,
+      "objects": {
+        "green_block": {
+          "min_xy": [
+            3.2000374794006348,
+            0.680687427520752
+          ],
+          "max_xy": [
+            3.5495970249176025,
+            0.9993352890014648
+          ],
+          "mean_xy": [
+            3.3677017637661524,
+            0.8424736692791893
+          ],
+          "std_xy": [
+            0.09824126885673398,
+            0.09730131504172147
+          ],
+          "inside_eval_range": 11,
+          "outside_eval_range": 409,
+          "eval_grid_counts_x_y": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ],
+          "covered_cells_at_3": 1,
+          "mean_distance_to_eval_center_m": 0.15004426461334366,
+          "unique_xy_at_1mm": 420
+        },
+        "blue_block": {
+          "min_xy": [
+            3.2004716396331787,
+            0.680351197719574
+          ],
+          "max_xy": [
+            3.5480399131774902,
+            0.9990846514701843
+          ],
+          "mean_xy": [
+            3.375543436549959,
+            0.8372891555229823
+          ],
+          "std_xy": [
+            0.10560842882225359,
+            0.09674725739632956
+          ],
+          "inside_eval_range": 18,
+          "outside_eval_range": 402,
+          "eval_grid_counts_x_y": [
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              2,
+              1,
+              4
+            ],
+            [
+              0,
+              4,
+              1
+            ]
+          ],
+          "covered_cells_at_3": 3,
+          "mean_distance_to_eval_center_m": 0.1402492040279952,
+          "unique_xy_at_1mm": 420
+        },
+        "red_block": {
+          "min_xy": [
+            3.200023651123047,
+            0.6811436414718628
+          ],
+          "max_xy": [
+            3.5493438243865967,
+            0.999613881111145
+          ],
+          "mean_xy": [
+            3.3731984785624913,
+            0.8490746275300072
+          ],
+          "std_xy": [
+            0.10482660338486388,
+            0.09304088885655801
+          ],
+          "inside_eval_range": 8,
+          "outside_eval_range": 412,
+          "eval_grid_counts_x_y": [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ],
+          "covered_cells_at_3": 1,
+          "mean_distance_to_eval_center_m": 0.17639870992447407,
+          "unique_xy_at_1mm": 420
+        }
+      },
+      "pairwise_distances_m": {
+        "green_block--blue_block": {
+          "min": 0.08021738476379327,
+          "median": 0.19743772788545133,
+          "max": 0.4020749032098098,
+          "std": 0.07380475045600679,
+          "below_8cm": 0,
+          "second_right_of_first": 227,
+          "second_above_first": 204
+        },
+        "green_block--red_block": {
+          "min": 0.08011762482325667,
+          "median": 0.1909625326204204,
+          "max": 0.37001485687325314,
+          "std": 0.06959968514368903,
+          "below_8cm": 0,
+          "second_right_of_first": 218,
+          "second_above_first": 226
+        },
+        "blue_block--red_block": {
+          "min": 0.08124234480066289,
+          "median": 0.19353665672308357,
+          "max": 0.39181340244907986,
+          "std": 0.07337118510920883,
+          "below_8cm": 0,
+          "second_right_of_first": 207,
+          "second_above_first": 227
+        }
+      },
+      "orders": {
+        "x": {
+          "blue_block < red_block < green_block": 63,
+          "red_block < green_block < blue_block": 81,
+          "green_block < red_block < blue_block": 74,
+          "green_block < blue_block < red_block": 72,
+          "blue_block < green_block < red_block": 72,
+          "red_block < blue_block < green_block": 58
+        },
+        "y": {
+          "blue_block < green_block < red_block": 77,
+          "green_block < blue_block < red_block": 80,
+          "green_block < red_block < blue_block": 69,
+          "blue_block < red_block < green_block": 70,
+          "red_block < blue_block < green_block": 69,
+          "red_block < green_block < blue_block": 55
+        }
+      },
+      "joint_layouts": {
+        "rounded_0.001m": {
+          "unique": 420,
+          "largest_group": 1
+        },
+        "rounded_0.01m": {
+          "unique": 420,
+          "largest_group": 1
+        },
+        "rounded_0.02m": {
+          "unique": 420,
+          "largest_group": 1
+        }
+      },
+      "lighting": {
+        "min": [
+          2510.81298828125,
+          3008.181884765625
+        ],
+        "max": [
+          7955.9111328125,
+          6497.22265625
+        ],
+        "mean": [
+          5249.607092285156,
+          4746.660053943452
+        ],
+        "grid_counts_intensity_temperature": [
+          [
+            38,
+            39,
+            49
+          ],
+          [
+            59,
+            54,
+            48
+          ],
+          [
+            47,
+            43,
+            43
+          ]
+        ],
+        "covered_cells_at_3": 9,
+        "outside_eval_ranges": 0
+      },
+      "instructions": {
+        "pick up the green object, the blue object and the red object and place them into the storage box.": 194,
+        "pick up the bridge, the cylinder and the triangle and place them into the storage box.": 226
+      },
+      "lighting_instruction_joint": {
+        "counts_intensity_temperature_color_then_name": [
+          [
+            [
+              19,
+              19
+            ],
+            [
+              20,
+              19
+            ],
+            [
+              22,
+              27
+            ]
+          ],
+          [
+            [
+              31,
+              28
+            ],
+            [
+              23,
+              31
+            ],
+            [
+              25,
+              23
+            ]
+          ],
+          [
+            [
+              18,
+              29
+            ],
+            [
+              15,
+              28
+            ],
+            [
+              21,
+              22
+            ]
+          ]
+        ],
+        "occupied_of_18": 18,
+        "minimum_count": 15,
+        "note": "Supplementary joint strata; no claim that marginal spec passes ensure joint sufficiency"
+      },
+      "colors": {
+        "green_block": {
+          "min": [
+            0.0,
+            1.0099999904632568,
+            0.0
+          ],
+          "max": [
+            0.0,
+            1.0099999904632568,
+            0.0
+          ]
+        },
+        "blue_block": {
+          "min": [
+            0.20000000298023224,
+            0.20000000298023224,
+            2.0
+          ],
+          "max": [
+            0.20000000298023224,
+            0.20000000298023224,
+            2.0
+          ]
+        },
+        "red_block": {
+          "min": [
+            2.0,
+            0.20000000298023224,
+            0.20000000298023224
+          ],
+          "max": [
+            2.0,
+            0.20000000298023224,
+            0.20000000298023224
+          ]
+        }
+      }
+    },
+    "extra": {
+      "wide": {
+        "green_block": {
+          "bounds": {
+            "x": [
+              3.2,
+              3.55
+            ],
+            "y": [
+              0.68,
+              1.0
+            ]
+          },
+          "bins_x_y": [
+            7,
+            8
+          ],
+          "cell_size_m": [
+            0.04999999999999982,
+            0.040000000000000036
+          ],
+          "minimum": 3,
+          "counts_x_y": [
+            [
+              7,
+              11,
+              6,
+              7,
+              7,
+              2,
+              8,
+              9
+            ],
+            [
+              11,
+              4,
+              12,
+              3,
+              6,
+              10,
+              13,
+              11
+            ],
+            [
+              7,
+              9,
+              5,
+              6,
+              6,
+              9,
+              13,
+              7
+            ],
+            [
+              10,
+              10,
+              8,
+              10,
+              6,
+              8,
+              14,
+              8
+            ],
+            [
+              10,
+              9,
+              7,
+              6,
+              6,
+              5,
+              4,
+              9
+            ],
+            [
+              11,
+              6,
+              5,
+              2,
+              11,
+              4,
+              2,
+              7
+            ],
+            [
+              2,
+              8,
+              5,
+              6,
+              4,
+              6,
+              11,
+              11
+            ]
+          ],
+          "inside": 420,
+          "outside": 0,
+          "outside_beyond_1um": 0,
+          "empty": 0,
+          "insufficient_nonempty": 4,
+          "covered": 52,
+          "cells": 56,
+          "count_min": 2,
+          "count_max": 14,
+          "uniform_mean_reference": 7.5,
+          "occupancy_cv": 0.3952094080237415,
+          "normalized_occupancy_entropy": 0.9792501400702576,
+          "density_episodes_per_m2_x_y": [
+            [
+              3500.000000000009,
+              5500.000000000015,
+              3000.0000000000077,
+              3500.000000000009,
+              3500.000000000009,
+              1000.0000000000026,
+              4000.0000000000105,
+              4500.000000000012
+            ],
+            [
+              5500.000000000015,
+              2000.0000000000052,
+              6000.0000000000155,
+              1500.0000000000039,
+              3000.0000000000077,
+              5000.000000000013,
+              6500.000000000016,
+              5500.000000000015
+            ],
+            [
+              3500.000000000009,
+              4500.000000000012,
+              2500.0000000000064,
+              3000.0000000000077,
+              3000.0000000000077,
+              4500.000000000012,
+              6500.000000000016,
+              3500.000000000009
+            ],
+            [
+              5000.000000000013,
+              5000.000000000013,
+              4000.0000000000105,
+              5000.000000000013,
+              3000.0000000000077,
+              4000.0000000000105,
+              7000.000000000018,
+              4000.0000000000105
+            ],
+            [
+              5000.000000000013,
+              4500.000000000012,
+              3500.000000000009,
+              3000.0000000000077,
+              3000.0000000000077,
+              2500.0000000000064,
+              2000.0000000000052,
+              4500.000000000012
+            ],
+            [
+              5500.000000000015,
+              3000.0000000000077,
+              2500.0000000000064,
+              1000.0000000000026,
+              5500.000000000015,
+              2000.0000000000052,
+              1000.0000000000026,
+              3500.000000000009
+            ],
+            [
+              1000.0000000000026,
+              4000.0000000000105,
+              2500.0000000000064,
+              3000.0000000000077,
+              2000.0000000000052,
+              3000.0000000000077,
+              5500.000000000015,
+              5500.000000000015
+            ]
+          ],
+          "top_cells": [
+            {
+              "i": 3,
+              "j": 6,
+              "episodes": 14,
+              "ratio_to_uniform_mean": 1.8666666666666667
+            },
+            {
+              "i": 1,
+              "j": 6,
+              "episodes": 13,
+              "ratio_to_uniform_mean": 1.7333333333333334
+            },
+            {
+              "i": 2,
+              "j": 6,
+              "episodes": 13,
+              "ratio_to_uniform_mean": 1.7333333333333334
+            },
+            {
+              "i": 1,
+              "j": 2,
+              "episodes": 12,
+              "ratio_to_uniform_mean": 1.6
+            },
+            {
+              "i": 6,
+              "j": 7,
+              "episodes": 11,
+              "ratio_to_uniform_mean": 1.4666666666666666
+            }
+          ],
+          "interpretation": "Descriptive equal-area reference; conditional separation and successful-only retention need not yield uniform marginals. No uniformity p-value or causal inference."
+        },
+        "blue_block": {
+          "bounds": {
+            "x": [
+              3.2,
+              3.55
+            ],
+            "y": [
+              0.68,
+              1.0
+            ]
+          },
+          "bins_x_y": [
+            7,
+            8
+          ],
+          "cell_size_m": [
+            0.04999999999999982,
+            0.040000000000000036
+          ],
+          "minimum": 3,
+          "counts_x_y": [
+            [
+              10,
+              12,
+              10,
+              9,
+              7,
+              8,
+              8,
+              11
+            ],
+            [
+              8,
+              8,
+              7,
+              3,
+              9,
+              8,
+              3,
+              5
+            ],
+            [
+              8,
+              10,
+              10,
+              6,
+              9,
+              6,
+              5,
+              7
+            ],
+            [
+              3,
+              4,
+              8,
+              7,
+              2,
+              4,
+              7,
+              10
+            ],
+            [
+              8,
+              4,
+              5,
+              7,
+              4,
+              5,
+              9,
+              8
+            ],
+            [
+              14,
+              6,
+              12,
+              9,
+              1,
+              9,
+              14,
+              10
+            ],
+            [
+              7,
+              10,
+              11,
+              8,
+              5,
+              2,
+              12,
+              8
+            ]
+          ],
+          "inside": 420,
+          "outside": 0,
+          "outside_beyond_1um": 0,
+          "empty": 0,
+          "insufficient_nonempty": 3,
+          "covered": 53,
+          "cells": 56,
+          "count_min": 1,
+          "count_max": 14,
+          "uniform_mean_reference": 7.5,
+          "occupancy_cv": 0.3911724338650067,
+          "normalized_occupancy_entropy": 0.9790940266286831,
+          "density_episodes_per_m2_x_y": [
+            [
+              5000.000000000013,
+              6000.0000000000155,
+              5000.000000000013,
+              4500.000000000012,
+              3500.000000000009,
+              4000.0000000000105,
+              4000.0000000000105,
+              5500.000000000015
+            ],
+            [
+              4000.0000000000105,
+              4000.0000000000105,
+              3500.000000000009,
+              1500.0000000000039,
+              4500.000000000012,
+              4000.0000000000105,
+              1500.0000000000039,
+              2500.0000000000064
+            ],
+            [
+              4000.0000000000105,
+              5000.000000000013,
+              5000.000000000013,
+              3000.0000000000077,
+              4500.000000000012,
+              3000.0000000000077,
+              2500.0000000000064,
+              3500.000000000009
+            ],
+            [
+              1500.0000000000039,
+              2000.0000000000052,
+              4000.0000000000105,
+              3500.000000000009,
+              1000.0000000000026,
+              2000.0000000000052,
+              3500.000000000009,
+              5000.000000000013
+            ],
+            [
+              4000.0000000000105,
+              2000.0000000000052,
+              2500.0000000000064,
+              3500.000000000009,
+              2000.0000000000052,
+              2500.0000000000064,
+              4500.000000000012,
+              4000.0000000000105
+            ],
+            [
+              7000.000000000018,
+              3000.0000000000077,
+              6000.0000000000155,
+              4500.000000000012,
+              500.0000000000013,
+              4500.000000000012,
+              7000.000000000018,
+              5000.000000000013
+            ],
+            [
+              3500.000000000009,
+              5000.000000000013,
+              5500.000000000015,
+              4000.0000000000105,
+              2500.0000000000064,
+              1000.0000000000026,
+              6000.0000000000155,
+              4000.0000000000105
+            ]
+          ],
+          "top_cells": [
+            {
+              "i": 5,
+              "j": 0,
+              "episodes": 14,
+              "ratio_to_uniform_mean": 1.8666666666666667
+            },
+            {
+              "i": 5,
+              "j": 6,
+              "episodes": 14,
+              "ratio_to_uniform_mean": 1.8666666666666667
+            },
+            {
+              "i": 5,
+              "j": 2,
+              "episodes": 12,
+              "ratio_to_uniform_mean": 1.6
+            },
+            {
+              "i": 6,
+              "j": 6,
+              "episodes": 12,
+              "ratio_to_uniform_mean": 1.6
+            },
+            {
+              "i": 0,
+              "j": 1,
+              "episodes": 12,
+              "ratio_to_uniform_mean": 1.6
+            }
+          ],
+          "interpretation": "Descriptive equal-area reference; conditional separation and successful-only retention need not yield uniform marginals. No uniformity p-value or causal inference."
+        },
+        "red_block": {
+          "bounds": {
+            "x": [
+              3.2,
+              3.55
+            ],
+            "y": [
+              0.68,
+              1.0
+            ]
+          },
+          "bins_x_y": [
+            7,
+            8
+          ],
+          "cell_size_m": [
+            0.04999999999999982,
+            0.040000000000000036
+          ],
+          "minimum": 3,
+          "counts_x_y": [
+            [
+              7,
+              6,
+              8,
+              5,
+              10,
+              10,
+              8,
+              12
+            ],
+            [
+              4,
+              9,
+              4,
+              16,
+              6,
+              13,
+              5,
+              11
+            ],
+            [
+              4,
+              11,
+              8,
+              9,
+              6,
+              7,
+              7,
+              6
+            ],
+            [
+              5,
+              2,
+              6,
+              5,
+              5,
+              6,
+              8,
+              9
+            ],
+            [
+              6,
+              6,
+              3,
+              6,
+              2,
+              11,
+              10,
+              8
+            ],
+            [
+              16,
+              5,
+              9,
+              7,
+              10,
+              7,
+              10,
+              4
+            ],
+            [
+              7,
+              4,
+              6,
+              7,
+              11,
+              10,
+              7,
+              10
+            ]
+          ],
+          "inside": 420,
+          "outside": 0,
+          "outside_beyond_1um": 0,
+          "empty": 0,
+          "insufficient_nonempty": 2,
+          "covered": 54,
+          "cells": 56,
+          "count_min": 2,
+          "count_max": 16,
+          "uniform_mean_reference": 7.5,
+          "occupancy_cv": 0.39920556028827975,
+          "normalized_occupancy_entropy": 0.9803939795507722,
+          "density_episodes_per_m2_x_y": [
+            [
+              3500.000000000009,
+              3000.0000000000077,
+              4000.0000000000105,
+              2500.0000000000064,
+              5000.000000000013,
+              5000.000000000013,
+              4000.0000000000105,
+              6000.0000000000155
+            ],
+            [
+              2000.0000000000052,
+              4500.000000000012,
+              2000.0000000000052,
+              8000.000000000021,
+              3000.0000000000077,
+              6500.000000000016,
+              2500.0000000000064,
+              5500.000000000015
+            ],
+            [
+              2000.0000000000052,
+              5500.000000000015,
+              4000.0000000000105,
+              4500.000000000012,
+              3000.0000000000077,
+              3500.000000000009,
+              3500.000000000009,
+              3000.0000000000077
+            ],
+            [
+              2500.0000000000064,
+              1000.0000000000026,
+              3000.0000000000077,
+              2500.0000000000064,
+              2500.0000000000064,
+              3000.0000000000077,
+              4000.0000000000105,
+              4500.000000000012
+            ],
+            [
+              3000.0000000000077,
+              3000.0000000000077,
+              1500.0000000000039,
+              3000.0000000000077,
+              1000.0000000000026,
+              5500.000000000015,
+              5000.000000000013,
+              4000.0000000000105
+            ],
+            [
+              8000.000000000021,
+              2500.0000000000064,
+              4500.000000000012,
+              3500.000000000009,
+              5000.000000000013,
+              3500.000000000009,
+              5000.000000000013,
+              2000.0000000000052
+            ],
+            [
+              3500.000000000009,
+              2000.0000000000052,
+              3000.0000000000077,
+              3500.000000000009,
+              5500.000000000015,
+              5000.000000000013,
+              3500.000000000009,
+              5000.000000000013
+            ]
+          ],
+          "top_cells": [
+            {
+              "i": 5,
+              "j": 0,
+              "episodes": 16,
+              "ratio_to_uniform_mean": 2.1333333333333333
+            },
+            {
+              "i": 1,
+              "j": 3,
+              "episodes": 16,
+              "ratio_to_uniform_mean": 2.1333333333333333
+            },
+            {
+              "i": 1,
+              "j": 5,
+              "episodes": 13,
+              "ratio_to_uniform_mean": 1.7333333333333334
+            },
+            {
+              "i": 0,
+              "j": 7,
+              "episodes": 12,
+              "ratio_to_uniform_mean": 1.6
+            },
+            {
+              "i": 2,
+              "j": 1,
+              "episodes": 11,
+              "ratio_to_uniform_mean": 1.4666666666666666
+            }
+          ],
+          "interpretation": "Descriptive equal-area reference; conditional separation and successful-only retention need not yield uniform marginals. No uniformity p-value or causal inference."
+        }
+      },
+      "pairwise": {
+        "green_block--blue_block": {
+          "min_m": 0.08021738476379327,
+          "median_m": 0.19743772788545133,
+          "max_m": 0.4020749032098098,
+          "below_8cm_strict": 0,
+          "below_8cm_beyond_1um": 0
+        },
+        "green_block--red_block": {
+          "min_m": 0.08011762482325667,
+          "median_m": 0.1909625326204204,
+          "max_m": 0.37001485687325314,
+          "below_8cm_strict": 0,
+          "below_8cm_beyond_1um": 0
+        },
+        "blue_block--red_block": {
+          "min_m": 0.08124234480066289,
+          "median_m": 0.19353665672308357,
+          "max_m": 0.39181340244907986,
+          "below_8cm_strict": 0,
+          "below_8cm_beyond_1um": 0
+        }
+      },
+      "orders": {
+        "x": {
+          "blue_block < red_block < green_block": 63,
+          "red_block < green_block < blue_block": 81,
+          "green_block < red_block < blue_block": 74,
+          "green_block < blue_block < red_block": 72,
+          "blue_block < green_block < red_block": 72,
+          "red_block < blue_block < green_block": 58
+        },
+        "y": {
+          "blue_block < green_block < red_block": 77,
+          "green_block < blue_block < red_block": 80,
+          "green_block < red_block < blue_block": 69,
+          "blue_block < red_block < green_block": 70,
+          "red_block < blue_block < green_block": 69,
+          "red_block < green_block < blue_block": 55
+        }
+      },
+      "initial_z": {
+        "green_block": {
+          "min": 0.39276522397994995,
+          "median": 0.39277383685112,
+          "max": 0.3930490016937256,
+          "std": 1.3418742236457896e-05,
+          "unique": 4
+        },
+        "blue_block": {
+          "min": 0.3919523060321808,
+          "median": 0.392776757478714,
+          "max": 0.3929086923599243,
+          "std": 4.613377842752559e-05,
+          "unique": 9
+        },
+        "red_block": {
+          "min": 0.3927749693393707,
+          "median": 0.3927750289440155,
+          "max": 0.3960300385951996,
+          "std": 0.00041562694891408353,
+          "unique": 17
+        }
+      },
+      "joint_layouts": {
+        "exact_unique": 420,
+        "exact_duplicate_count": 0,
+        "rounded_0.001m_unique": 420,
+        "rounded_0.01m_unique": 420,
+        "rounded_0.02m_unique": 420
+      },
+      "relative_layouts_blue_origin": {
+        "rounded_0.001m_unique": 420,
+        "rounded_0.01m_unique": 420,
+        "rounded_0.02m_unique": 419
+      },
+      "joint_xy_orderings": {
+        "X: blue_block < red_block < green_block; Y: blue_block < green_block < red_block": 13,
+        "X: red_block < green_block < blue_block; Y: green_block < blue_block < red_block": 12,
+        "X: green_block < red_block < blue_block; Y: blue_block < green_block < red_block": 13,
+        "X: green_block < blue_block < red_block; Y: green_block < red_block < blue_block": 17,
+        "X: green_block < red_block < blue_block; Y: blue_block < red_block < green_block": 7,
+        "X: green_block < blue_block < red_block; Y: blue_block < green_block < red_block": 14,
+        "X: green_block < blue_block < red_block; Y: green_block < blue_block < red_block": 11,
+        "X: blue_block < green_block < red_block; Y: green_block < blue_block < red_block": 14,
+        "X: green_block < red_block < blue_block; Y: green_block < red_block < blue_block": 9,
+        "X: green_block < blue_block < red_block; Y: red_block < blue_block < green_block": 10,
+        "X: blue_block < green_block < red_block; Y: blue_block < red_block < green_block": 13,
+        "X: blue_block < red_block < green_block; Y: green_block < red_block < blue_block": 9,
+        "X: red_block < blue_block < green_block; Y: green_block < blue_block < red_block": 8,
+        "X: red_block < green_block < blue_block; Y: red_block < green_block < blue_block": 9,
+        "X: red_block < blue_block < green_block; Y: red_block < green_block < blue_block": 15,
+        "X: blue_block < green_block < red_block; Y: blue_block < green_block < red_block": 15,
+        "X: green_block < red_block < blue_block; Y: green_block < blue_block < red_block": 18,
+        "X: blue_block < green_block < red_block; Y: red_block < blue_block < green_block": 17,
+        "X: red_block < blue_block < green_block; Y: blue_block < green_block < red_block": 8,
+        "X: blue_block < green_block < red_block; Y: green_block < red_block < blue_block": 7,
+        "X: red_block < blue_block < green_block; Y: red_block < blue_block < green_block": 7,
+        "X: green_block < red_block < blue_block; Y: red_block < green_block < blue_block": 12,
+        "X: red_block < green_block < blue_block; Y: green_block < red_block < blue_block": 22,
+        "X: red_block < green_block < blue_block; Y: blue_block < green_block < red_block": 14,
+        "X: red_block < blue_block < green_block; Y: blue_block < red_block < green_block": 15,
+        "X: blue_block < red_block < green_block; Y: green_block < blue_block < red_block": 17,
+        "X: blue_block < red_block < green_block; Y: red_block < blue_block < green_block": 11,
+        "X: green_block < red_block < blue_block; Y: red_block < blue_block < green_block": 15,
+        "X: red_block < green_block < blue_block; Y: red_block < blue_block < green_block": 9,
+        "X: red_block < green_block < blue_block; Y: blue_block < red_block < green_block": 15,
+        "X: green_block < blue_block < red_block; Y: red_block < green_block < blue_block": 8,
+        "X: blue_block < green_block < red_block; Y: red_block < green_block < blue_block": 6,
+        "X: blue_block < red_block < green_block; Y: red_block < green_block < blue_block": 5,
+        "X: blue_block < red_block < green_block; Y: blue_block < red_block < green_block": 8,
+        "X: red_block < blue_block < green_block; Y: green_block < red_block < blue_block": 5,
+        "X: green_block < blue_block < red_block; Y: blue_block < red_block < green_block": 12
+      },
+      "nearest_other_joint_layout_max_block_gap_m": {
+        "min": 0.01745035831876395,
+        "median": 0.0684580714759391,
+        "max": 0.12441270280086701,
+        "within_2cm": 4,
+        "note": "One actual joint layout, all three blocks simultaneously; descriptive and sample-size dependent."
+      },
+      "all_three_inside_public_rectangles": 0
+    }
+  }
+}

@@ -159,20 +159,22 @@ def make_subset(source, dest, table, ids, info):
     return subset
 
 
-def make_specs(dest, config, pose_name="object_pose", include_other_axes=True):
+def make_specs(dest, config, pose_name="object_pose", include_other_axes=True, bins=(3, 3), minimum=3):
     dest.mkdir(parents=True, exist_ok=True)
     prefix = '@prefix cp: <http://taica.course/cp/ontology#> .\n@prefix spec: <http://taica.course/cp/spec/verification#> .\n\n'
-    pose = prefix + '# Configured XY support; 3 x 3 cells; >= 3 episodes/cell.\n'
+    if len(bins) != 2 or any(type(n) is not int or n < 1 for n in (*bins, minimum)):
+        raise ValueError("Grid dimensions and minimum must be positive integers")
+    pose = prefix + f'# Configured XY support; {bins[0]} x {bins[1]} cells; >= {minimum} episodes/cell.\n'
     pose += 'spec:object_pose_axis a cp:ObjectPoseAxis .\n'
     for obj in OBJECTS:
         x, y = (config["absolute_xy_ranges"][obj][a] for a in ("x", "y"))
         pose += f'''spec:object_pose_axis cp:hasRequirement spec:{obj}_requirement .
 spec:{obj}_requirement a cp:ObjectPositionRequirement ;
-    cp:hasTaskObject spec:{obj} ; cp:hasAreaConfiguration spec:{obj}_area ; cp:minEpisodesPerCell 3 .
+    cp:hasTaskObject spec:{obj} ; cp:hasAreaConfiguration spec:{obj}_area ; cp:minEpisodesPerCell {minimum} .
 spec:{obj} a cp:TaskObject ; cp:name "{obj}" .
 spec:{obj}_area a cp:AreaConfiguration ; cp:hasCoverageGrid spec:{obj}_grid ;
     cp:areaXMin {x[0]} ; cp:areaXMax {x[1]} ; cp:areaYMin {y[0]} ; cp:areaYMax {y[1]} .
-spec:{obj}_grid a cp:CoverageGrid ; cp:numCellW 3 ; cp:numCellH 3 .
+spec:{obj}_grid a cp:CoverageGrid ; cp:numCellW {bins[0]} ; cp:numCellH {bins[1]} .
 '''
     (dest / f"{pose_name}.ttl").write_text(pose)
     if not include_other_axes:
@@ -267,12 +269,13 @@ def figures(out, groups, config):
 
     out.mkdir(parents=True, exist_ok=True)
     fig, axes = plt.subplots(1, 3, figsize=(12, 4), constrained_layout=True)
-    full, train = groups["full"], groups["train"]
+    full, train = groups["full"], groups.get("train", [])
     for ax, obj in zip(axes, OBJECTS):
         xy = np.array([r[f"object_position.{obj}"][:2] for r in full])
         training = np.array([r[f"object_position.{obj}"][:2] for r in train])
-        ax.scatter(*xy.T, s=30, facecolors="none", edgecolors="#888", label="All V1")
-        ax.scatter(*training.T, s=12, color=COLORS[obj], label="Training")
+        ax.scatter(*xy.T, s=30, facecolors="none", edgecolors="#888", label="Full dataset")
+        if len(training):
+            ax.scatter(*training.T, s=12, color=COLORS[obj], label="Training")
         x, y = (config["absolute_xy_ranges"][obj][a] for a in ("x", "y"))
         ax.add_patch(Rectangle((x[0], y[0]), x[1]-x[0], y[1]-y[0], fill=False, edgecolor="black", lw=2, label="Official eval support"))
         ax.set(title=obj, xlabel="Initial X (m)", ylabel="Initial Y (m)", aspect="equal")
@@ -325,7 +328,7 @@ def download(repo, revision, root, authenticated=False):
     files = []
     for f in info.siblings:
         name = f.rfilename
-        if (name.startswith("meta/") and name.endswith((".json", ".jsonl", ".parquet"))) or (name.startswith("data/") and name.endswith(".parquet")):
+        if name == "README.md" or (name.startswith("meta/") and name.endswith((".json", ".jsonl", ".parquet"))) or (name.startswith("data/") and name.endswith(".parquet")):
             hf_hub_download(repo, name, repo_type="dataset", revision=info.sha, local_dir=root, token=token)
             files.append(name)
     return info.sha, files
@@ -354,19 +357,37 @@ def probe_evaluation(out, authenticated=False, revision=None):
     write_json(out / "evaluation_access.json", result)
 
 
+def resolve_training_ids(repo, explicit_ids=None, full_only=False):
+    """Preserve the documented V1 default; never invent a split for later versions."""
+    if full_only and explicit_ids is not None:
+        raise ValueError("--full-only and explicit training IDs are mutually exclusive")
+    if full_only:
+        return None
+    if explicit_ids is not None:
+        if not explicit_ids or any(type(i) is not int for i in explicit_ids) or len(set(explicit_ids)) != len(explicit_ids):
+            raise ValueError("Training IDs must be a nonempty list of unique integers")
+        return sorted(explicit_ids)
+    return list(range(74)) if repo == "pai26-group6/toyblocks-v1" else None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", default="pai26-group6/toyblocks-v1")
-    parser.add_argument("--revision", default=V1_REVISION)
-    parser.add_argument("--dataset", type=Path, default=Path("datasets/pai26-group6/toyblocks-v1"))
+    parser.add_argument("--revision", help="Immutable dataset revision; required for offline non-V1 runs")
+    parser.add_argument("--dataset", type=Path)
     parser.add_argument("--training-ids", type=Path, help="JSON array of explicit episode IDs; V1 default is 0..73")
-    parser.add_argument("--output", type=Path, default=Path("reports/data_verification/v1"))
+    parser.add_argument("--full-only", action="store_true", help="Verify all episodes without claiming a policy training split")
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--download", action="store_true")
     parser.add_argument("--probe-eval", action="store_true")
     parser.add_argument("--authenticated", action="store_true", help="Use locally saved HF credentials; never put a token on the command line")
     args = parser.parse_args()
-    if args.repo != "pai26-group6/toyblocks-v1" and not args.training_ids:
-        parser.error("V2/V3 require --training-ids to avoid silently reusing the V1 split")
+    args.dataset = args.dataset or Path("datasets") / args.repo
+    args.output = args.output or Path("reports/data_verification") / args.repo.split("/")[-1].removeprefix("toyblocks-")
+    if args.revision is None and args.repo == "pai26-group6/toyblocks-v1":
+        args.revision = V1_REVISION
+    if args.revision is None and not args.download:
+        parser.error("Offline non-V1 verification requires --revision")
     out = args.output; out.mkdir(parents=True, exist_ok=True)
     if args.download:
         args.revision, _ = download(args.repo, args.revision, args.dataset, args.authenticated)
@@ -375,18 +396,18 @@ def main():
     config = inspect_config(EVAL_CONFIG)
     write_json(out / "configurations.json", {"official_evaluation": config, "current_collection": inspect_config(COLLECTION_CONFIG)})
     info, table, rows, frame_counts = read_factors(args.dataset)
-    ids = json.loads(args.training_ids.read_text()) if args.training_ids else list(range(74))
-    if len(ids) != len(set(ids)) or not all(type(i) is int for i in ids):
-        raise ValueError("Training IDs must be unique integers")
+    ids = resolve_training_ids(args.repo, json.loads(args.training_ids.read_text()) if args.training_ids else None, args.full_only)
     subset_path = Path("datasets/verification_views") / f"{args.dataset.name}-train"
-    subset = make_subset(args.dataset, subset_path, table, ids, info)
-    groups = {"full": rows, "train": [r for r in rows if r["episode_index"] in ids]}
+    subset = make_subset(args.dataset, subset_path, table, ids, info) if ids is not None else None
+    groups = {"full": rows}
+    if ids is not None:
+        groups["train"] = [r for r in rows if r["episode_index"] in ids]
     summaries = {label: summarize(group, config) for label, group in groups.items()}
     write_json(out / "analysis.json", summaries)
-    write_json(out / "training_episode_ids.json", sorted(ids))
+    write_json(out / "training_episode_ids.json", ids)
     facts = []
     for row in rows:
-        flat = {"episode_index": row["episode_index"], "training": row["episode_index"] in ids,
+        flat = {"episode_index": row["episode_index"], "training": row["episode_index"] in ids if ids is not None else None,
                 "frames": frame_counts[row["episode_index"]], "task_index": row["task_index"], "instruction": row["instruction"]}
         for key, value in row.items():
             if key.startswith(FACTOR_PREFIXES):
@@ -407,9 +428,9 @@ def main():
     csv_rows(out / "position_cell_deficits.csv", grid_rows)
     figures(out / "figures", groups, config)
     spec_dir = Path("specs/data_verification")
-    make_specs(spec_dir, config)
+    # Existing official specifications are the fixed audit contract across versions.
     specs = [spec_dir / f"{axis}.ttl" for axis in ("object_pose", "image_augmentation", "object_property")]
-    if Path("logs/collect100.log").is_file():
+    if args.repo == "pai26-group6/toyblocks-v1" and Path("logs/collect100.log").is_file():
         import re
         attempts = re.findall(r"\[Data Usage\](\d+)/100 (success|fail)\.", Path("logs/collect100.log").read_text())
         write_json(out / "collection_log_summary.json", {
@@ -418,7 +439,8 @@ def main():
             "failures": sum(s == "fail" for _, s in attempts),
             "limitation": "Historical V1 collection log reports outcomes; no physical success replay. Not evidence about V2/V3 collection."})
     statuses = {}
-    for label, root in (("full", args.dataset), ("train", subset_path)):
+    sources = [("full", args.dataset)] + ([("train", subset_path)] if ids is not None else [])
+    for label, root in sources:
         store_name = f"{args.dataset.name}-{label}"
         store = out / "stores" / store_name
         run_command([sys.executable, "scripts/store.py", "ingest", "--dataset", root, "--stores", out / "stores",
@@ -432,11 +454,11 @@ def main():
         run_command([sys.executable, "scripts/store.py", "query", "--store", store,
                      "--query-file", "queries/uncovered_cells.rq", "--format", "csv"], out / f"{label}_uncovered_cells.csv")
     paths = [p for p in args.dataset.rglob("*") if p.is_file() and ".cache" not in p.parts]
-    split_provenance = "User-supplied episode IDs; HF meta/info.json labels all 0:83 as train for V1."
+    split_provenance = "Explicit training IDs supplied" if ids is not None else "No actual policy split supplied; full dataset only. HF storage split labels are not evidence of a policy split."
     training_metadata = out / "training_configuration.json"
-    if training_metadata.is_file():
+    if training_metadata.is_file() and ids is not None:
         training_config = json.loads(training_metadata.read_text())
-        matching = [f for f in training_config["files"] if f["dataset"]["episodes"] == sorted(ids)
+        matching = [f for f in training_config["files"] if f["dataset"]["episodes"] == ids
                     and f["dataset"]["repo_id"] == args.repo]
         if not matching:
             raise ValueError("Published training configuration does not match selected episode IDs/repository")
@@ -450,14 +472,14 @@ def main():
             "tests/test_rollout_comparison.py"], text=True).splitlines(),
         "workflow_sha256": sha256(__file__),
         "files": [{"path": str(p.relative_to(args.dataset)), "bytes": p.stat().st_size, "sha256": sha256(p)} for p in sorted(paths)],
-        "training_ids": sorted(ids), "held_out_ids": sorted(set(frame_counts)-set(ids)),
+        "training_ids": ids, "held_out_ids": sorted(set(frame_counts)-set(ids)) if ids is not None else None,
         "split_provenance": split_provenance,
-        "episode_count": len(rows), "frames": len(table), "training_frames": len(subset),
+        "episode_count": len(rows), "frames": len(table), "training_frames": len(subset) if subset is not None else None,
         "frame_counts": frame_counts, "official_commands": statuses,
         "dataset_meta_episode_schema": str(pq.read_schema(next((args.dataset / "meta/episodes").rglob("*.parquet"))))
             if (args.dataset / "meta/episodes").exists() else None,
     })
-    print(json.dumps({"episodes": len(rows), "training": len(ids), "official": statuses}, indent=2))
+    print(json.dumps({"episodes": len(rows), "training": len(ids) if ids is not None else None, "official": statuses}, indent=2))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Reproduce Group 6 verification on a CPU
 
-Run commands from the repository root, on `chloe/data-verification`. This workflow
+Run commands from the repository root on your verification branch. This workflow
 uses the existing RDF/OWL, SHACL, SPARQL and axis verifiers. It neither imports
 the simulator nor installs the root training workspace. Existing Conda environments
 and shell configuration are untouched. Python, uv, dependency caches and the
@@ -188,14 +188,15 @@ offset parsing, and the CLI JSON fix. Existing verification tests run without
 training or simulation dependencies. Simulator tests requiring their environment
 are outside this CPU run.
 
-For V2/V3, provide an exact revision, explicit JSON array of training episode IDs,
-new dataset destination and report output:
+For later versions, provide an exact revision, new dataset destination and report
+output. Supply an explicit JSON array only when actual policy training membership
+is known; otherwise use full-dataset verification without inventing a split:
 
 ```sh
 .venv-verification/bin/python scripts/verification/verify_dataset.py --download \
   --repo pai26-group6/toyblocks-v2 --revision EXACT_HUB_COMMIT \
   --dataset datasets/pai26-group6/toyblocks-v2 \
-  --training-ids PATH_TO_TRAIN_IDS.json --output reports/data_verification/v2
+  --full-only --output reports/data_verification/NEW_VERSION
 ```
 
 Add `--authenticated` only when that dataset requires locally saved credentials.
@@ -204,7 +205,69 @@ evaluation protocol before changing them. Evaluation comparison accepts
 `--evaluation`, `--report`, `--store` and `--training-dataset` for later runs.
 Record each new evaluation revision and keep official/diagnostic settings distinct.
 
+The original `validate_outputs.py` validates historical V1 against the published
+V1 workflow at commit `95e5c66216ee2e19b7f0586f62e4209c05288881`; later reusable
+script changes do not invalidate or rewrite the historical V1 manifest. Running
+the V1 workflow regenerates V1 reports, so use the V2 commands below for this audit.
+
+## V2 wide-only audit
+
+Canonical V2 is `pai26-group6/toyblocks-v2`, revision
+`cd28ac1bab4948c3e8f6da11c0debd7835a9ff94`. Reuse `.venv-verification`;
+no new packages, Conda changes or root-workspace installation are needed.
+The V2 driver extends the existing factor extraction and official verifier with
+streaming integrity checks, the declared broad grid and aggregate comparisons.
+It preserves official specs and writes a separate wide spec under the V2 report.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR="$PWD/.cache/verification/matplotlib" MPLBACKEND=Agg \
+  .venv-verification/bin/python scripts/verification/verify_v2.py --download
+```
+
+Only README, metadata and data Parquet are selected: seven files, 96,679,000 bytes,
+including two data shards. Existing local HF auth can be used with
+`--authenticated` if needed; the canonical dataset was publicly readable.
+No videos, checkpoints or evaluation results are needed. Without `--download`,
+the driver verifies local inputs against the saved `download_manifest.json`:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR="$PWD/.cache/verification/matplotlib" MPLBACKEND=Agg \
+  .venv-verification/bin/python scripts/verification/verify_v2.py
+PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR="$PWD/.cache/verification/matplotlib" MPLBACKEND=Agg \
+  .venv-verification/bin/python -m pytest -q \
+  tests/test_verification_workflow.py tests/test_v2_verification.py \
+  tests/test_object_position_coverage.py tests/test_image_augmentation_and_object_property.py \
+  tests/test_rollout_comparison.py tests/test_figures.py tests/test_render.py
+PYTHONDONTWRITEBYTECODE=1 .venv-verification/bin/python scripts/verification/validate_v2.py
+```
+
+Outputs are in `reports/data_verification/v2/`; start with `README.md`,
+`recommendations.md`, `v1_v2_summary.csv` and `figures/`. Source snapshot sizes and
+SHA-256/LFS hashes are checked. Full-frame audit checks every numeric column,
+width, dtype, parent/child null, nonfinite value, frame/task/global key, timestamp,
+episode metadata range and duplicate numeric trajectory across shard boundaries.
+Coverage uses one frame-zero factor row per episode, never frame-weighted counts.
+Tests exercise corruption in noninitial frames, duplicate payloads across shards,
+unknown splits, boundary inclusion, tie handling and the additional grid.
+Raw RDF/verbose verifier files remain in ignored `.cache/verification/v2`;
+only compact aggregate verification JSON is public. A coverage exit code 1 means
+requirements were not met; any verifier execution error stops the driver.
+
+The current V2 run is **full-dataset only**: HF `train: 0:420` and the card's
+example holdout do not establish actual policy membership. After freezing actual
+training IDs, pass `--training-ids PATH_TO_TRAIN_IDS.json` to add a separately
+marked training-factor view and repeat the same screens. Supplying training IDs
+does not invent validation membership; record that explicitly with the training
+run. Keep ID files local until their disclosure is appropriate. The historical
+V1 default of IDs0–73 applies only to the canonical V1 repository.
+
+The report does not validate images, rotations, surfaces, physical feasibility or
+policy quality. Object quaternions are absent, so no rotation plot is fabricated.
+The documented ±45° yaw setting is uploader evidence, separate from recorded XYZ.
+No GPU or simulation job is part of these commands. V1 results and the old
+`v2_proposal` remain historical; that targeted 180+30 plan was not used for V2.
+
 Generated environments, caches, source datasets, credential stores and verification
-views are ignored. Reports, tables, small RDF results, proposed configurations,
-tests and scripts are maintained on `chloe/data-verification`. Publishing that
-branch is separate from merging it into `main`.
+views are ignored. V2 figures are six compact PNGs; reports contain aggregate
+values rather than raw episode factors. The V2 audit does not commit, push or
+merge any changes.
