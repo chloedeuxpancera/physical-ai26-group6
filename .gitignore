@@ -5,6 +5,9 @@ __pycache__/
 .ruff_cache/
 .venv/
 .venv-sim/
+.venv-verification/
+.tools/
+.cache/
 build/
 dist/
 *.egg-info/
@@ -12,6 +15,9 @@ dist/
 # IDE
 .idea/
 .vscode/
+
+# macOS folder-view metadata
+.DS_Store
 
 # Runtime directories
 data/*

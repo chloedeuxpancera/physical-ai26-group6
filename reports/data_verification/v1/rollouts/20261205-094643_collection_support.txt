@@ -1,0 +1,102 @@
+Store   : reports/data_verification/v1/stores/toyblocks-v1-train
+Spec    : object_pose_collection_reference
+Rollout : 20261205-094643  (eval/toy_blocks_collection_eval.py, seed 42)
+Runs    : 10 finished, 0 succeeded
+
+[blue_block] your area x=3.350..3.450 y=0.750..0.850, cell 0.03333 x 0.03333, 3x3 cells, >= 3 episodes each
+  8 run(s) started outside your area, in 4 cell(s) of the same size
+  covered: 2/6 sampled cells, 2/10 runs (20%)
+  success: 0/2 covered vs 0/8 not covered
+
+[green_block] your area x=3.200..3.300 y=0.900..1.000, cell 0.03333 x 0.03333, 3x3 cells, >= 3 episodes each
+  10 run(s) started outside your area, in 5 cell(s) of the same size
+  covered: 0/5 sampled cells, 0/10 runs (0%)
+  success: 0/0 covered vs 0/10 not covered
+
+[red_block] your area x=3.450..3.550 y=0.850..0.950, cell 0.03333 x 0.03333, 3x3 cells, >= 3 episodes each
+  10 run(s) started outside your area, in 4 cell(s) of the same size
+  covered: 0/4 sampled cells, 0/10 runs (0%)
+  success: 0/0 covered vs 0/10 not covered
+
+In distribution (covered on every axis: object_pose): 0/10 runs (0%)
+  success 0/0 in distribution vs 0/10 outside
+
+Rollout runs started outside your area. Grow it by whole cells (same cell size), then record there:
+  blue_block: area x=[3.350, 3.450] y=[0.750, 0.850] -> areaXMin 3.28333 ; areaXMax 3.45 ; areaYMin 0.75 ; areaYMax 0.85 ; numCellW 5 ; numCellH 3
+  green_block: area x=[3.200, 3.300] y=[0.900, 1.000] -> areaXMin 3.2 ; areaXMax 3.5 ; areaYMin 0.766667 ; areaYMax 1 ; numCellW 9 ; numCellH 7
+  red_block: area x=[3.450, 3.550] y=[0.850, 0.950] -> areaXMin 3.35 ; areaXMax 3.55 ; areaYMin 0.683333 ; areaYMax 0.95 ; numCellW 6 ; numCellH 8
+
+WARNING   'blue_block': 4 of 6 sampled cell(s) are not covered by the dataset (8 run(s), 8 failed)  [blue_block/cell/(-2, 1), blue_block/cell/(-1, 1), blue_block/cell/(-2, 2) (+1 more)]
+WARNING   'green_block': 5 of 5 sampled cell(s) are not covered by the dataset (10 run(s), 10 failed)  [green_block/cell/(7, -4), green_block/cell/(6, -3), green_block/cell/(7, -3) (+2 more)]
+WARNING   'red_block': 4 of 4 sampled cell(s) are not covered by the dataset (10 run(s), 10 failed)  [red_block/cell/(-3, -5), red_block/cell/(-2, -5), red_block/cell/(-3, -4) (+1 more)]
+
+RESULT: the dataset does NOT cover every rollout run; see above
+
+================================================================================
+
+Store   : reports/data_verification/v1/stores/toyblocks-v1-train
+Spec    : image_augmentation
+Rollout : 20261205-094643  (eval/toy_blocks_collection_eval.py, seed 42)
+Runs    : 10 finished, 0 succeeded
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K, 3x3 cells, >= 3 episodes each
+  covered: 10/10 runs (100%)
+  success: 0/10 covered vs 0/0 not covered
+
+In distribution (covered on every axis: image_augmentation): 10/10 runs (100%)
+  success 0/10 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+Store   : reports/data_verification/v1/stores/toyblocks-v1-train
+Spec    : object_property
+Rollout : 20261205-094643  (eval/toy_blocks_collection_eval.py, seed 42)
+Runs    : 10 finished, 0 succeeded
+
+[blue_block] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "cylinder" (name)               37 / 20   seen    0/5
+  "blue object" (color)           37 / 20   seen    0/5
+  (unrecognized)                            -       0/0
+  covered: 10/10 runs (100%)
+  success: 0/10 seen vs 0/0 unseen or unrecognized references
+
+[green_block] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "bridge" (name)                 37 / 20   seen    0/5
+  "green object" (color)          37 / 20   seen    0/5
+  (unrecognized)                            -       0/0
+  covered: 10/10 runs (100%)
+  success: 0/10 seen vs 0/0 unseen or unrecognized references
+
+[red_block] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "triangle" (name)               37 / 20   seen    0/5
+  "red object" (color)            37 / 20   seen    0/5
+  (unrecognized)                            -       0/0
+  covered: 10/10 runs (100%)
+  success: 0/10 seen vs 0/0 unseen or unrecognized references
+
+In distribution (covered on every axis: object_property): 10/10 runs (100%)
+  success 0/10 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+COMBINED (all spec files together)
+Rollout : 20261205-094643
+Specs   : object_pose_collection_reference, image_augmentation, object_property
+
+In distribution on every axis (object_pose, image_augmentation, object_property): 0/10 runs (0%)
+  success 0/0 in distribution vs 0/10 outside
+
+RESULT: the dataset does NOT cover every rollout run on every axis
+
+Findings written to reports/data_verification/v1/stores/toyblocks-v1-train/findings/
+Figures written to reports/data_verification/v1/stores/toyblocks-v1-train/figures/compare/ (4):
+  reports/data_verification/v1/stores/toyblocks-v1-train/figures/compare/object_pose_collection_reference__20261205-094643__blue_block.png
+  reports/data_verification/v1/stores/toyblocks-v1-train/figures/compare/object_pose_collection_reference__20261205-094643__green_block.png
+  reports/data_verification/v1/stores/toyblocks-v1-train/figures/compare/object_pose_collection_reference__20261205-094643__red_block.png
+  reports/data_verification/v1/stores/toyblocks-v1-train/figures/compare/image_augmentation__20261205-094643__rect_light.png

@@ -1,0 +1,26 @@
+@prefix cp: <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/data/toyblocks-v1-full/spec/image_augmentation/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://taica.course/cp/data/toyblocks-v1-full> cp:hasGeneralizationAxis spec:image_augmentation_axis .
+
+<http://taica.course/cp/data/toyblocks-v1-full/spec/image_augmentation> a cp:Spec ;
+    cp:declaresAxis spec:image_augmentation_axis ;
+    cp:ingestedAt "2026-12-06T14:49:03+00:00"^^xsd:dateTime ;
+    cp:name "image_augmentation" ;
+    cp:sourcePath "/Users/chloe/Desktop/Physical AI/Final Project/physical-ai26-group6/specs/data_verification/image_augmentation.ttl" ;
+    cp:sourceSha256 "2ba08359615d627ad0e50e4859a990be3a50847731970eb16c9864135e405860" .
+
+spec:rect_light_requirement a cp:LightingRequirement ;
+    cp:colorTemperatureMax 6500.0 ;
+    cp:colorTemperatureMin 3000.0 ;
+    cp:intensityMax 8000.0 ;
+    cp:intensityMin 2500.0 ;
+    cp:lightName "rect_light" ;
+    cp:minEpisodesPerCell 3 ;
+    cp:numBinsColorTemperature 3 ;
+    cp:numBinsIntensity 3 .
+
+spec:image_augmentation_axis a cp:ImageAugmentationAxis ;
+    cp:hasRequirement spec:rect_light_requirement .
+

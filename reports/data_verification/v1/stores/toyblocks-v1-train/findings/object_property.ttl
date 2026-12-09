@@ -1,0 +1,21 @@
+@prefix cp: <http://taica.course/cp/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/object_property/blue_block_by_color> cp:episodeCount "37"^^xsd:nonNegativeInteger .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/object_property/blue_block_by_name> cp:episodeCount "37"^^xsd:nonNegativeInteger .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/object_property/green_block_by_color> cp:episodeCount "37"^^xsd:nonNegativeInteger .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/object_property/green_block_by_name> cp:episodeCount "37"^^xsd:nonNegativeInteger .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/object_property/red_block_by_color> cp:episodeCount "37"^^xsd:nonNegativeInteger .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/object_property/red_block_by_name> cp:episodeCount "37"^^xsd:nonNegativeInteger .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/object_property/verification> a cp:Verification ;
+    cp:ofSpec <http://taica.course/cp/data/toyblocks-v1-train/spec/object_property> ;
+    cp:onDataset <http://taica.course/cp/data/toyblocks-v1-train> ;
+    cp:passed true ;
+    cp:verifiedAt "2026-12-06T14:49:49+00:00"^^xsd:dateTime .
+

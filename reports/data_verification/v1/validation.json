@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "artifacts_parsed": {
+    "json": 23,
+    "turtle": 26,
+    "png": 40
+  },
+  "workflow_file_sha256": {
+    "scripts/verification/compare_rollouts.py": "edef9df10ec67f5f3151d5d86f3b5c608d2a997bdc767424a09eb82b237184ca",
+    "scripts/verification/inspect_training_metadata.py": "1992c6584761e17a906ac1265c02daf7e6fb8dcf8a0cf4207f4be29221d90b55",
+    "scripts/verification/propose_v2.py": "45e097e7e3afb748d72f330b61d922f6d36bf12ac4a5a1c1000f0af5e45d788f",
+    "scripts/verification/validate_outputs.py": "3909bdc158c73de6f85941571e5175b19d0e1c99d1c43bbe62cb01a6483d702d",
+    "scripts/verification/verify_dataset.py": "0c338b8cdc751e9c17723a566fa91e943deac503313c4fd7ec7cd8e5165534e9",
+    "scripts/verification/bootstrap.sh": "c55d5c711773b62035f8f871c80add3113cc8c7178ea53d166f5b6716cbe1691",
+    "scripts/verification/requirements.lock": "02ac6b03314b065802c53cb2b1930429599d2424353d736c00529c914b590381",
+    "scripts/store.py": "0e5978ef832634839363316ce0037b8318cd9c49f6e5f4b745b31bc0d3bbfac2",
+    "tests/test_verification_workflow.py": "d8a8760b87e320f62619910cd590c5c4067a7382fda10700bc0c7bc53df58324",
+    "tests/test_image_augmentation_and_object_property.py": "1453524d755ea121c97d209c15b9c932f8315fa83447b52237525680ea2dbb4d",
+    "tests/test_rollout_comparison.py": "67b8f96557b2c2b5e3f232f5588e29ca3bc0d8365e972230951d9dd6e0e497c5",
+    "specs/data_verification/image_augmentation.ttl": "2ba08359615d627ad0e50e4859a990be3a50847731970eb16c9864135e405860",
+    "specs/data_verification/object_pose.ttl": "eeb120290a4c7b19584ddf19d659776bef491a5a8a0416b4add52dcfabf7f05f",
+    "specs/data_verification/object_pose_collection_reference.ttl": "deb77db8e7fbea1eaf743f2d887a94c39a3a5bd745e7a6e2ea840b113f0523d6",
+    "specs/data_verification/object_property.ttl": "050bea42fae07f94fb78b93804722d3485ddf9dac38466227a8db6241b30b2af"
+  },
+  "checks": [
+    "Canonical input SHA-256 unchanged",
+    "Official and independent position/lighting counts agree",
+    "Both subset checks have zero execution/spec errors",
+    "Rollout config hashes match; 19 finished, one aborted",
+    "Proposal: 180 train + 30 validation, unique, in range, point separated; every train cell has 20 placements; every validation cell has at least 3",
+    "All saved JSON/Turtle/PNG files parse",
+    "Git whitespace check passes",
+    "Simulator, official eval and training configuration unchanged"
+  ],
+  "gpu_validation": "not performed; proposal remains unvalidated in simulator"
+}

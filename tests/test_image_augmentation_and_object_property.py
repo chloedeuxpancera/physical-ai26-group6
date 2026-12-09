@@ -298,7 +298,11 @@ def test_log_rejects_bad_lighting_and_instruction(tmp_path: Path) -> None:
 
 # ---- Shipped specs ----------------------------------------------------------------------
 
-SHIPPED = sorted((Path(__file__).resolve().parents[1] / "specs").glob("*/*.ttl"))
+_SPECS_ROOT = Path(__file__).resolve().parents[1] / "specs"
+# Completed project specs may also live under specs/. Only task templates
+# intentionally lack values and should be required to contain TODO literals.
+SHIPPED = sorted(p for task in ("cup_stacking", "cutlery_arrangement", "toy_blocks_collection")
+                 for p in (_SPECS_ROOT / task).glob("*.ttl"))
 
 
 @pytest.mark.parametrize("path", SHIPPED, ids=[f"{p.parent.name}/{p.name}" for p in SHIPPED])

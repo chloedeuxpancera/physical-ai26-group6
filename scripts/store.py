@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 from rdflib import RDF, URIRef
@@ -72,7 +73,25 @@ def _write_figures(args: argparse.Namespace, store, result, **kinds) -> None:
 def _write_json(args: argparse.Namespace, result) -> None:
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
-        args.json.write_text(json.dumps(result.to_dict(), indent=2) + "\n")
+        args.json.write_text(json.dumps(_json_keys(result.to_dict()), indent=2, default=_json_default) + "\n")
+
+
+def _json_keys(value):
+    # Position/lighting comparisons index cells by (i, j). JSON object keys
+    # encode these as compact JSON arrays, e.g. "[-1,2]"; counts stay numeric.
+    if isinstance(value, dict):
+        return {(json.dumps(k, separators=(",", ":")) if isinstance(k, tuple) else k): _json_keys(v)
+                for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_keys(v) for v in value]
+    return value
+
+
+def _json_default(value):
+    # RDF xsd:decimal bounds remain Decimal objects in axis report tables.
+    if isinstance(value, Decimal):
+        return float(value)
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
 
 
 def _print_reports(args: argparse.Namespace, reports: list[tuple[str, object]]) -> None:

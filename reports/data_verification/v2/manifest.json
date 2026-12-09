@@ -1,0 +1,97 @@
+{
+  "generated_utc": "2026-12-09T01:59:57.765520+00:00",
+  "repo": "pai26-group6/toyblocks-v2",
+  "revision": "cd28ac1bab4948c3e8f6da11c0debd7835a9ff94",
+  "git_commit": "95e5c66216ee2e19b7f0586f62e4209c05288881",
+  "branch": "chloe/v2-verification",
+  "input_files": [
+    {
+      "path": "README.md",
+      "bytes": 2779,
+      "sha256": "c6c54fbd5a07f3c1bec1357eae3a9da98078bc3437e541392792220d0eb73ea8",
+      "hub_lfs_sha256": null
+    },
+    {
+      "path": "data/chunk-000/file-000.parquet",
+      "bytes": 76074004,
+      "sha256": "f29deea573f77f1bb1bb9b6cfff1444de68c65b60114807eea067671d3431c8f",
+      "hub_lfs_sha256": "f29deea573f77f1bb1bb9b6cfff1444de68c65b60114807eea067671d3431c8f"
+    },
+    {
+      "path": "data/chunk-000/file-001.parquet",
+      "bytes": 19406548,
+      "sha256": "841c7f660954e21a9c6f7e0d098e10045a6e363533e12807af384c46c2ddc165",
+      "hub_lfs_sha256": "841c7f660954e21a9c6f7e0d098e10045a6e363533e12807af384c46c2ddc165"
+    },
+    {
+      "path": "meta/episodes/chunk-000/file-000.parquet",
+      "bytes": 1163724,
+      "sha256": "d0126e6e574fb3e3f661ebba6c73ed548e932b8bdc495bcf92ff1ba1c8590f2d",
+      "hub_lfs_sha256": "d0126e6e574fb3e3f661ebba6c73ed548e932b8bdc495bcf92ff1ba1c8590f2d"
+    },
+    {
+      "path": "meta/info.json",
+      "bytes": 5934,
+      "sha256": "196a831d16d19f42b87b3c1b8fdf12d744150ae54be19c42f070ecd70410b330",
+      "hub_lfs_sha256": null
+    },
+    {
+      "path": "meta/stats.json",
+      "bytes": 23485,
+      "sha256": "3029e68097b6fef131e517e74af844bd266a1f7e96ffcfc5f3222591a61e2edf",
+      "hub_lfs_sha256": null
+    },
+    {
+      "path": "meta/tasks.parquet",
+      "bytes": 2526,
+      "sha256": "9fa7a8ccbbf9ebb131686db0a005d82d6d2384fdb741b92528185594d7b67ebd",
+      "hub_lfs_sha256": "9fa7a8ccbbf9ebb131686db0a005d82d6d2384fdb741b92528185594d7b67ebd"
+    }
+  ],
+  "input_bytes": 96679000,
+  "baseline_v1_revision": "2ff1b2828562881fa210df36388b948af655494b",
+  "baseline_factor_sha256": "66862530c63002109a76415d8a23a3f48bb17731bdfa71245e3726be3a348858",
+  "actual_training_ids": null,
+  "actual_validation_ids": null,
+  "full_dataset_only": true,
+  "official_specs_sha256": {
+    "specs/data_verification/object_pose.ttl": "eeb120290a4c7b19584ddf19d659776bef491a5a8a0416b4add52dcfabf7f05f",
+    "specs/data_verification/image_augmentation.ttl": "2ba08359615d627ad0e50e4859a990be3a50847731970eb16c9864135e405860",
+    "specs/data_verification/object_property.ttl": "050bea42fae07f94fb78b93804722d3485ddf9dac38466227a8db6241b30b2af"
+  },
+  "workflow_sha256": {
+    "scripts/verification/verify_v2.py": "06a20535fa3dcce8531aed5334f94eeddaf89510cec8d9733f647fb56c54dc16",
+    "scripts/verification/dataset_integrity.py": "bcbe4ef490fe2feeab46f81e964ae6bbcfec974698b5f7c706715a1e5a9ea606",
+    "scripts/verification/verify_dataset.py": "b7f890362bd898c8424a6a559e0fa31d28b52c3984615615ed1de368b706f08e",
+    "scripts/verification/validate_v2.py": "55683049b7c1600eb34e315202bbd1a0e389784eb82b5fc698a2642856ba282e",
+    "scripts/verification/requirements.lock": "02ac6b03314b065802c53cb2b1930429599d2424353d736c00529c914b590381"
+  },
+  "wide_screen": {
+    "bounds": {
+      "x": [
+        3.2,
+        3.55
+      ],
+      "y": [
+        0.68,
+        1.0
+      ]
+    },
+    "bins": [
+      7,
+      8
+    ],
+    "minimum": 3,
+    "rationale": "5 x 4 cm cells give 56 equal-area cells per object. 420/56=7.5 mean reference; minimum 3 is a coarse occupancy screen, not a learning guarantee. Bounds declared before inspecting distributions."
+  },
+  "screens": {
+    "full": {
+      "passed": false,
+      "exit_code": 1
+    }
+  },
+  "privacy": "Public outputs are aggregate metrics, figures and specifications. Raw metadata/Parquet and per-episode RDF facts/verbose verifier output remain ignored. No evaluation logs or private-test data accessed.",
+  "precommit_review_corrections": [
+    "Workflow paths normalized to repository-relative paths; validation byte total excludes its own file. Numerical audit outputs and figures unchanged."
+  ]
+}

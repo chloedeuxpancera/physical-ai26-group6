@@ -1,0 +1,156 @@
+{
+  "passed": true,
+  "audit_complete": true,
+  "errors": [],
+  "shards": [
+    {
+      "path": "data/chunk-000/file-000.parquet",
+      "rows": 826925,
+      "missing_declared_nonvideo_columns": []
+    },
+    {
+      "path": "data/chunk-000/file-001.parquet",
+      "rows": 191575,
+      "missing_declared_nonvideo_columns": []
+    }
+  ],
+  "columns": {
+    "action": {
+      "dtype": "list<element: float>",
+      "rows": 1018500,
+      "null_rows": 0,
+      "null_elements": 0,
+      "nonfinite_elements": 0,
+      "wrong_width_rows": 0
+    },
+    "observation.state": {
+      "dtype": "list<element: float>",
+      "rows": 1018500,
+      "null_rows": 0,
+      "null_elements": 0,
+      "nonfinite_elements": 0,
+      "wrong_width_rows": 0
+    },
+    "object_position.green_block": {
+      "dtype": "list<element: float>",
+      "rows": 1018500,
+      "null_rows": 0,
+      "null_elements": 0,
+      "nonfinite_elements": 0,
+      "wrong_width_rows": 0
+    },
+    "object_position.blue_block": {
+      "dtype": "list<element: float>",
+      "rows": 1018500,
+      "null_rows": 0,
+      "null_elements": 0,
+      "nonfinite_elements": 0,
+      "wrong_width_rows": 0
+    },
+    "object_position.red_block": {
+      "dtype": "list<element: float>",
+      "rows": 1018500,
+      "null_rows": 0,
+      "null_elements": 0,
+      "nonfinite_elements": 0,
+      "wrong_width_rows": 0
+    },
+    "lighting.rect_light": {
+      "dtype": "list<element: float>",
+      "rows": 1018500,
+      "null_rows": 0,
+      "null_elements": 0,
+      "nonfinite_elements": 0,
+      "wrong_width_rows": 0
+    },
+    "object_color.green_block": {
+      "dtype": "list<element: float>",
+      "rows": 1018500,
+      "null_rows": 0,
+      "null_elements": 0,
+      "nonfinite_elements": 0,
+      "wrong_width_rows": 0
+    },
+    "object_color.blue_block": {
+      "dtype": "list<element: float>",
+      "rows": 1018500,
+      "null_rows": 0,
+      "null_elements": 0,
+      "nonfinite_elements": 0,
+      "wrong_width_rows": 0
+    },
+    "object_color.red_block": {
+      "dtype": "list<element: float>",
+      "rows": 1018500,
+      "null_rows": 0,
+      "null_elements": 0,
+      "nonfinite_elements": 0,
+      "wrong_width_rows": 0
+    },
+    "timestamp": {
+      "dtype": "float",
+      "rows": 1018500,
+      "null_rows": 0,
+      "null_elements": 0,
+      "nonfinite_elements": 0,
+      "wrong_width_rows": 0
+    },
+    "frame_index": {
+      "dtype": "int64",
+      "rows": 1018500,
+      "null_rows": 0,
+      "null_elements": 0,
+      "nonfinite_elements": 0,
+      "wrong_width_rows": 0
+    },
+    "episode_index": {
+      "dtype": "int64",
+      "rows": 1018500,
+      "null_rows": 0,
+      "null_elements": 0,
+      "nonfinite_elements": 0,
+      "wrong_width_rows": 0
+    },
+    "index": {
+      "dtype": "int64",
+      "rows": 1018500,
+      "null_rows": 0,
+      "null_elements": 0,
+      "nonfinite_elements": 0,
+      "wrong_width_rows": 0
+    },
+    "task_index": {
+      "dtype": "int64",
+      "rows": 1018500,
+      "null_rows": 0,
+      "null_elements": 0,
+      "nonfinite_elements": 0,
+      "wrong_width_rows": 0
+    }
+  },
+  "orientation_fields": [],
+  "episodes": 420,
+  "frames": 1018500,
+  "episode_ids_contiguous": true,
+  "frames_per_episode": {
+    "min": 2425,
+    "max": 2425
+  },
+  "duplicate_episode_frame_keys": 0,
+  "noncontiguous_episode_ids": [],
+  "duplicate_global_indices": 0,
+  "global_indices_contiguous": true,
+  "global_rows_ordered": true,
+  "timestamp_mismatches": 0,
+  "timestamp_tolerance_seconds": 0.0001,
+  "unknown_task_rows": 0,
+  "episodes_with_changing_task": [],
+  "episode_metadata_verified": true,
+  "numeric_trajectory_duplicate_check_complete": true,
+  "duplicate_numeric_trajectory_groups": [],
+  "trajectory_digest_method": "SHA256 over stable row-major little-endian float64 numeric payload; excludes global/episode IDs and videos",
+  "hf_declared_splits": {
+    "train": "0:420"
+  },
+  "actual_policy_split": "not established by default HF storage split labels"
+}

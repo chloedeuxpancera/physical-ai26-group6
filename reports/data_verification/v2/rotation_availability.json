@@ -1,0 +1,8 @@
+{
+  "available": false,
+  "fields": [],
+  "reported_randomization": "Dataset card: yaw offsets +/-45 degrees",
+  "convention_evidence": "Repository recorder describes internal root poses as [x,y,z,qw,qx,qy,qz] but keeps only XYZ. No object quaternion is present in V2 schema.",
+  "verified_rotation_diversity": false,
+  "symmetry_analysis": "Unverifiable without orientations, local axes and verified geometry/texture symmetries. Robot joint state is not an object quaternion; initial Z is not a rotation proxy."
+}

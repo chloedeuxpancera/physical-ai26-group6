@@ -1,0 +1,32 @@
+[
+  {
+    "path": "data/chunk-000/file-000.parquet",
+    "bytes": 25700100,
+    "sha256": "9437d6a1bd7969d2b54c3dcb1ec49798be556cbdf6ecababf50763df26b761fe",
+    "hub_lfs_sha256": "9437d6a1bd7969d2b54c3dcb1ec49798be556cbdf6ecababf50763df26b761fe"
+  },
+  {
+    "path": "meta/episodes/chunk-000/file-000.parquet",
+    "bytes": 647312,
+    "sha256": "6df6ab0e40d5851f0e457e3e25e0c79084b1239b5af85647355cbbda3ef3461f",
+    "hub_lfs_sha256": "6df6ab0e40d5851f0e457e3e25e0c79084b1239b5af85647355cbbda3ef3461f"
+  },
+  {
+    "path": "meta/info.json",
+    "bytes": 5931,
+    "sha256": "e30eccf08c1e609f0b31feae86eed819a19bf59e07c30ce94a921323e694fcd9",
+    "hub_lfs_sha256": null
+  },
+  {
+    "path": "meta/stats.json",
+    "bytes": 23467,
+    "sha256": "847d47cd70660f25369e5add75548160c6cfb1ec1da2b7bbb56a10717cbd64c6",
+    "hub_lfs_sha256": null
+  },
+  {
+    "path": "meta/tasks.parquet",
+    "bytes": 2526,
+    "sha256": "9fa7a8ccbbf9ebb131686db0a005d82d6d2384fdb741b92528185594d7b67ebd",
+    "hub_lfs_sha256": "9fa7a8ccbbf9ebb131686db0a005d82d6d2384fdb741b92528185594d7b67ebd"
+  }
+]

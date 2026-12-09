@@ -1,0 +1,7 @@
+run,category,horizon,reference,finished,successes,aborted,inside,successes_inside,outside,successes_outside
+A2_diag_trainpos_h20,diagnostic,20,official_support,4,2,1,0,0,4,2
+A2_diag_trainpos_h20,diagnostic,20,collection_support,4,2,1,4,2,0,0
+A_diag_trainpos_h100,diagnostic,100,official_support,5,1,0,0,0,5,1
+A_diag_trainpos_h100,diagnostic,100,collection_support,5,1,0,5,1,0,0
+B_public_h100,official,100,official_support,10,0,0,0,0,10,0
+B_public_h100,official,100,collection_support,10,0,0,0,0,10,0

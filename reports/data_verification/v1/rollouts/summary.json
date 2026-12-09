@@ -1,0 +1,367 @@
+[
+  {
+    "name": "A2_diag_trainpos_h20",
+    "log": "datasets/pai26-group6/toyblocks-eval-results/act_v1/A2_diag_trainpos_h20/20261205-091100.jsonl",
+    "log_sha256": "67e407d53b4dac0bc37baad70f7c384d10ecdc9cf263482f002d1b54c2acdc09",
+    "evaluation_repo_revision": "65d6d4ec0a2f3aca422df6c0c5473988fc082dea",
+    "category": "diagnostic",
+    "eval_file": "eval/diag_train_positions_eval.py",
+    "eval_sha256": "5f81dabb60107460ae55dedb2880f655482351cd8b617a42f590508ae4572c9d",
+    "configuration_hash_verified": true,
+    "horizon": 20,
+    "seed": 42,
+    "finished": 4,
+    "successes": 2,
+    "failures": 2,
+    "aborted": 1,
+    "success_rate_finished": 0.5,
+    "success_rate_95pct_wilson": [
+      0.15003898915214947,
+      0.8499610108478506
+    ],
+    "coverage": {
+      "official_support": {
+        "inside": 0,
+        "successes_inside": 0,
+        "outside": 4,
+        "successes_outside": 2,
+        "inside_95pct_wilson": null,
+        "outside_95pct_wilson": [
+          0.15003898915214947,
+          0.8499610108478506
+        ],
+        "axes": {
+          "object_pose": {
+            "inside": 0,
+            "successes_inside": 0
+          },
+          "image_augmentation": {
+            "inside": 4,
+            "successes_inside": 2
+          },
+          "object_property": {
+            "inside": 4,
+            "successes_inside": 2
+          }
+        }
+      },
+      "collection_support": {
+        "inside": 4,
+        "successes_inside": 2,
+        "outside": 0,
+        "successes_outside": 0,
+        "inside_95pct_wilson": [
+          0.15003898915214947,
+          0.8499610108478506
+        ],
+        "outside_95pct_wilson": null,
+        "axes": {
+          "object_pose_collection_reference": {
+            "inside": 4,
+            "successes_inside": 2
+          },
+          "image_augmentation": {
+            "inside": 4,
+            "successes_inside": 2
+          },
+          "object_property": {
+            "inside": 4,
+            "successes_inside": 2
+          }
+        }
+      }
+    },
+    "nearest_training_layout": [
+      {
+        "episode": 0,
+        "status": "failed",
+        "training_episode": 53,
+        "max_block_xy_distance_m": 0.0336961146749096,
+        "rms_block_xy_distance_m": 0.029556334430156775
+      },
+      {
+        "episode": 1,
+        "status": "aborted",
+        "training_episode": 30,
+        "max_block_xy_distance_m": 0.03332257199508322,
+        "rms_block_xy_distance_m": 0.02564583269717907
+      },
+      {
+        "episode": 2,
+        "status": "succeeded",
+        "training_episode": 38,
+        "max_block_xy_distance_m": 0.031023770744174957,
+        "rms_block_xy_distance_m": 0.023872922070699007
+      },
+      {
+        "episode": 3,
+        "status": "failed",
+        "training_episode": 61,
+        "max_block_xy_distance_m": 0.025998439188136373,
+        "rms_block_xy_distance_m": 0.021427915378147592
+      },
+      {
+        "episode": 4,
+        "status": "succeeded",
+        "training_episode": 12,
+        "max_block_xy_distance_m": 0.036638402755228124,
+        "rms_block_xy_distance_m": 0.02424557959739607
+      }
+    ]
+  },
+  {
+    "name": "A_diag_trainpos_h100",
+    "log": "datasets/pai26-group6/toyblocks-eval-results/act_v1/A_diag_trainpos_h100/20261205-083016.jsonl",
+    "log_sha256": "839add2ec449b2b6a33a86a77837b47a2ecf9abcdb63aada1c096ee70f8d3c68",
+    "evaluation_repo_revision": "65d6d4ec0a2f3aca422df6c0c5473988fc082dea",
+    "category": "diagnostic",
+    "eval_file": "eval/diag_train_positions_eval.py",
+    "eval_sha256": "5f81dabb60107460ae55dedb2880f655482351cd8b617a42f590508ae4572c9d",
+    "configuration_hash_verified": true,
+    "horizon": 100,
+    "seed": 42,
+    "finished": 5,
+    "successes": 1,
+    "failures": 4,
+    "aborted": 0,
+    "success_rate_finished": 0.2,
+    "success_rate_95pct_wilson": [
+      0.03622410863243014,
+      0.6244653702374747
+    ],
+    "coverage": {
+      "official_support": {
+        "inside": 0,
+        "successes_inside": 0,
+        "outside": 5,
+        "successes_outside": 1,
+        "inside_95pct_wilson": null,
+        "outside_95pct_wilson": [
+          0.03622410863243014,
+          0.6244653702374747
+        ],
+        "axes": {
+          "object_pose": {
+            "inside": 0,
+            "successes_inside": 0
+          },
+          "image_augmentation": {
+            "inside": 5,
+            "successes_inside": 1
+          },
+          "object_property": {
+            "inside": 5,
+            "successes_inside": 1
+          }
+        }
+      },
+      "collection_support": {
+        "inside": 5,
+        "successes_inside": 1,
+        "outside": 0,
+        "successes_outside": 0,
+        "inside_95pct_wilson": [
+          0.03622410863243014,
+          0.6244653702374747
+        ],
+        "outside_95pct_wilson": null,
+        "axes": {
+          "object_pose_collection_reference": {
+            "inside": 5,
+            "successes_inside": 1
+          },
+          "image_augmentation": {
+            "inside": 5,
+            "successes_inside": 1
+          },
+          "object_property": {
+            "inside": 5,
+            "successes_inside": 1
+          }
+        }
+      }
+    },
+    "nearest_training_layout": [
+      {
+        "episode": 0,
+        "status": "succeeded",
+        "training_episode": 53,
+        "max_block_xy_distance_m": 0.0336961146749096,
+        "rms_block_xy_distance_m": 0.029556334430156775
+      },
+      {
+        "episode": 1,
+        "status": "failed",
+        "training_episode": 30,
+        "max_block_xy_distance_m": 0.03332257199508322,
+        "rms_block_xy_distance_m": 0.02564583269717907
+      },
+      {
+        "episode": 2,
+        "status": "failed",
+        "training_episode": 62,
+        "max_block_xy_distance_m": 0.03362615256435029,
+        "rms_block_xy_distance_m": 0.030800234467686968
+      },
+      {
+        "episode": 3,
+        "status": "failed",
+        "training_episode": 18,
+        "max_block_xy_distance_m": 0.01720730963388021,
+        "rms_block_xy_distance_m": 0.013542974244172869
+      },
+      {
+        "episode": 4,
+        "status": "failed",
+        "training_episode": 38,
+        "max_block_xy_distance_m": 0.03629011289489988,
+        "rms_block_xy_distance_m": 0.029398220732591015
+      }
+    ]
+  },
+  {
+    "name": "B_public_h100",
+    "log": "datasets/pai26-group6/toyblocks-eval-results/act_v1/B_public_h100/20261205-094643.jsonl",
+    "log_sha256": "f60718496113665a65b30802f346526b0b59333174dcbb458d1a1d4b0864d80b",
+    "evaluation_repo_revision": "65d6d4ec0a2f3aca422df6c0c5473988fc082dea",
+    "category": "official",
+    "eval_file": "eval/toy_blocks_collection_eval.py",
+    "eval_sha256": "e14a0997c2c786ecbf1511824ad2f3ed17d164f7793d1e38441e28088ddb0813",
+    "configuration_hash_verified": true,
+    "horizon": 100,
+    "seed": 42,
+    "finished": 10,
+    "successes": 0,
+    "failures": 10,
+    "aborted": 0,
+    "success_rate_finished": 0.0,
+    "success_rate_95pct_wilson": [
+      0.0,
+      0.2775327998628892
+    ],
+    "coverage": {
+      "official_support": {
+        "inside": 0,
+        "successes_inside": 0,
+        "outside": 10,
+        "successes_outside": 0,
+        "inside_95pct_wilson": null,
+        "outside_95pct_wilson": [
+          0.0,
+          0.2775327998628892
+        ],
+        "axes": {
+          "object_pose": {
+            "inside": 0,
+            "successes_inside": 0
+          },
+          "image_augmentation": {
+            "inside": 10,
+            "successes_inside": 0
+          },
+          "object_property": {
+            "inside": 10,
+            "successes_inside": 0
+          }
+        }
+      },
+      "collection_support": {
+        "inside": 0,
+        "successes_inside": 0,
+        "outside": 10,
+        "successes_outside": 0,
+        "inside_95pct_wilson": null,
+        "outside_95pct_wilson": [
+          0.0,
+          0.2775327998628892
+        ],
+        "axes": {
+          "object_pose_collection_reference": {
+            "inside": 0,
+            "successes_inside": 0
+          },
+          "image_augmentation": {
+            "inside": 10,
+            "successes_inside": 0
+          },
+          "object_property": {
+            "inside": 10,
+            "successes_inside": 0
+          }
+        }
+      }
+    },
+    "nearest_training_layout": [
+      {
+        "episode": 0,
+        "status": "failed",
+        "training_episode": 65,
+        "max_block_xy_distance_m": 0.2119867408158619,
+        "rms_block_xy_distance_m": 0.17127450421245127
+      },
+      {
+        "episode": 1,
+        "status": "failed",
+        "training_episode": 11,
+        "max_block_xy_distance_m": 0.18454904623590898,
+        "rms_block_xy_distance_m": 0.1503524080784584
+      },
+      {
+        "episode": 2,
+        "status": "failed",
+        "training_episode": 54,
+        "max_block_xy_distance_m": 0.2079207545795034,
+        "rms_block_xy_distance_m": 0.17054343621822599
+      },
+      {
+        "episode": 3,
+        "status": "failed",
+        "training_episode": 11,
+        "max_block_xy_distance_m": 0.18806313321213253,
+        "rms_block_xy_distance_m": 0.15149098367399172
+      },
+      {
+        "episode": 4,
+        "status": "failed",
+        "training_episode": 65,
+        "max_block_xy_distance_m": 0.20053682305054482,
+        "rms_block_xy_distance_m": 0.16785860261224342
+      },
+      {
+        "episode": 5,
+        "status": "failed",
+        "training_episode": 65,
+        "max_block_xy_distance_m": 0.19553052294330323,
+        "rms_block_xy_distance_m": 0.16578099942022287
+      },
+      {
+        "episode": 6,
+        "status": "failed",
+        "training_episode": 11,
+        "max_block_xy_distance_m": 0.19838822293544195,
+        "rms_block_xy_distance_m": 0.16072333715638829
+      },
+      {
+        "episode": 7,
+        "status": "failed",
+        "training_episode": 22,
+        "max_block_xy_distance_m": 0.21019045581381082,
+        "rms_block_xy_distance_m": 0.1659470761241507
+      },
+      {
+        "episode": 8,
+        "status": "failed",
+        "training_episode": 65,
+        "max_block_xy_distance_m": 0.2067019268246592,
+        "rms_block_xy_distance_m": 0.16999834254443236
+      },
+      {
+        "episode": 9,
+        "status": "failed",
+        "training_episode": 11,
+        "max_block_xy_distance_m": 0.191037992960394,
+        "rms_block_xy_distance_m": 0.15415264044749516
+      }
+    ]
+  }
+]

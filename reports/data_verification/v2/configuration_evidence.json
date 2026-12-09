@@ -1,0 +1,172 @@
+{
+  "dataset_card": {
+    "revision": "cd28ac1bab4948c3e8f6da11c0debd7835a9ff94",
+    "sha256": "c6c54fbd5a07f3c1bec1357eae3a9da98078bc3437e541392792220d0eb73ea8",
+    "reported_region": {
+      "x": [
+        3.2,
+        3.55
+      ],
+      "y": [
+        0.68,
+        1.0
+      ]
+    },
+    "reported_yaw_offset_degrees": [
+      -45,
+      45
+    ],
+    "reported_min_root_separation_m": 0.08,
+    "reported_attempts": 575,
+    "reported_successes": 420,
+    "reported_stages": 23,
+    "status": "Uploader declarations; source collector/configuration and original logs not included"
+  },
+  "repository_collection_reference": {
+    "path": "packages/simulator/src/simulator/tasks/toy_blocks_collection/toy_blocks_collection_env_cfg.py",
+    "sha256": "52e59bc689b37952d5f2fcface3e553d497d8649e5c2c31f5e55128913812ce0",
+    "initial_positions": {
+      "green_block": [
+        3.25,
+        0.95,
+        0.45
+      ],
+      "blue_block": [
+        3.4,
+        0.8,
+        0.45
+      ],
+      "red_block": [
+        3.5,
+        0.9,
+        0.45
+      ],
+      "storage_box": [
+        3.0,
+        0.8,
+        0.36348
+      ]
+    },
+    "object_references": {
+      "green_block": {
+        "name": "bridge",
+        "color": "green object"
+      },
+      "blue_block": {
+        "name": "cylinder",
+        "color": "blue object"
+      },
+      "red_block": {
+        "name": "triangle",
+        "color": "red object"
+      }
+    },
+    "reference_weights": {
+      "name": 0.5,
+      "color": 0.5
+    },
+    "task_description_template": "pick up the {green_block}, the {blue_block} and the {red_block} and place them into the storage box.",
+    "position_randomization": {
+      "pose_ranges": {
+        "green_block": {
+          "x": [
+            -0.05,
+            0.05
+          ],
+          "y": [
+            -0.05,
+            0.05
+          ],
+          "z": [
+            0.0,
+            0.0
+          ]
+        },
+        "blue_block": {
+          "x": [
+            -0.05,
+            0.05
+          ],
+          "y": [
+            -0.05,
+            0.05
+          ],
+          "z": [
+            0.0,
+            0.0
+          ]
+        },
+        "red_block": {
+          "x": [
+            -0.05,
+            0.05
+          ],
+          "y": [
+            -0.05,
+            0.05
+          ],
+          "z": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "min_distance": 0.08
+    },
+    "lighting": {
+      "intensity_range": [
+        2500.0,
+        8000.0
+      ],
+      "color_variation": 0.0,
+      "textures": [],
+      "color_temperature_range": [
+        3000.0,
+        6500.0
+      ]
+    },
+    "absolute_xy_ranges": {
+      "green_block": {
+        "x": [
+          3.2,
+          3.3
+        ],
+        "y": [
+          0.9,
+          1.0
+        ]
+      },
+      "blue_block": {
+        "x": [
+          3.35,
+          3.45
+        ],
+        "y": [
+          0.75,
+          0.85
+        ]
+      },
+      "red_block": {
+        "x": [
+          3.45,
+          3.55
+        ],
+        "y": [
+          0.85,
+          0.95
+        ]
+      }
+    }
+  },
+  "actual_v2_collector_source": "Unavailable in dataset upload and inspected repository branches; checked-in collection config is V1",
+  "coordinate_frame": "Repository recorder writes env-local positions; uploader calls bounds world-frame. Observed numeric ranges can be compared; V2 collector transform provenance is unavailable.",
+  "split": {
+    "hf_storage_splits": {
+      "train": "0:420"
+    },
+    "actual_training_ids": null,
+    "actual_validation_ids": null,
+    "status": "Unknown policy split. Card holdout example is a suggestion, not an actual split."
+  },
+  "public_evaluation_config_sha256": "e14a0997c2c786ecbf1511824ad2f3ed17d164f7793d1e38441e28088ddb0813"
+}

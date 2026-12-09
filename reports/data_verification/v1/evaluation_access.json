@@ -1,0 +1,51 @@
+{
+  "repo": "pai26-group6/toyblocks-eval-results",
+  "accessible": true,
+  "revision": "65d6d4ec0a2f3aca422df6c0c5473988fc082dea",
+  "authentication_used": true,
+  "files": [
+    ".gitattributes",
+    "README.md",
+    "act_v1/A2_diag_trainpos_h20/20261205-091100.jsonl",
+    "act_v1/A2_diag_trainpos_h20/run.log",
+    "act_v1/A_diag_trainpos_h100/20261205-083016.jsonl",
+    "act_v1/A_diag_trainpos_h100/run.log",
+    "act_v1/B_public_h100/20261205-094643.jsonl",
+    "act_v1/B_public_h100/run.log",
+    "act_v1/eval_files/diag_train_positions_eval.py"
+  ],
+  "downloaded": [
+    {
+      "path": "/Users/chloe/Desktop/Physical AI/Final Project/physical-ai26-group6/datasets/pai26-group6/toyblocks-eval-results/README.md",
+      "sha256": "d270145755b237ec69389110858c47668419262031ffe91ef0ac11d8ee1ef64b"
+    },
+    {
+      "path": "/Users/chloe/Desktop/Physical AI/Final Project/physical-ai26-group6/datasets/pai26-group6/toyblocks-eval-results/act_v1/A2_diag_trainpos_h20/20261205-091100.jsonl",
+      "sha256": "67e407d53b4dac0bc37baad70f7c384d10ecdc9cf263482f002d1b54c2acdc09"
+    },
+    {
+      "path": "/Users/chloe/Desktop/Physical AI/Final Project/physical-ai26-group6/datasets/pai26-group6/toyblocks-eval-results/act_v1/A2_diag_trainpos_h20/run.log",
+      "sha256": "d64de1f9b4748000130564e118846a03fc4b0889fb689db407214ea85315ad07"
+    },
+    {
+      "path": "/Users/chloe/Desktop/Physical AI/Final Project/physical-ai26-group6/datasets/pai26-group6/toyblocks-eval-results/act_v1/A_diag_trainpos_h100/20261205-083016.jsonl",
+      "sha256": "839add2ec449b2b6a33a86a77837b47a2ecf9abcdb63aada1c096ee70f8d3c68"
+    },
+    {
+      "path": "/Users/chloe/Desktop/Physical AI/Final Project/physical-ai26-group6/datasets/pai26-group6/toyblocks-eval-results/act_v1/A_diag_trainpos_h100/run.log",
+      "sha256": "af20f73f012dc364e540b1f72597a219ac1cc8c8fe132ec1a36762c00f6cda1b"
+    },
+    {
+      "path": "/Users/chloe/Desktop/Physical AI/Final Project/physical-ai26-group6/datasets/pai26-group6/toyblocks-eval-results/act_v1/B_public_h100/20261205-094643.jsonl",
+      "sha256": "f60718496113665a65b30802f346526b0b59333174dcbb458d1a1d4b0864d80b"
+    },
+    {
+      "path": "/Users/chloe/Desktop/Physical AI/Final Project/physical-ai26-group6/datasets/pai26-group6/toyblocks-eval-results/act_v1/B_public_h100/run.log",
+      "sha256": "b4eb7f3a23aeaf2a3741ca20760f7b61c0049d40b8e2f07e1c543bcde4544871"
+    },
+    {
+      "path": "/Users/chloe/Desktop/Physical AI/Final Project/physical-ai26-group6/datasets/pai26-group6/toyblocks-eval-results/act_v1/eval_files/diag_train_positions_eval.py",
+      "sha256": "5f81dabb60107460ae55dedb2880f655482351cd8b617a42f590508ae4572c9d"
+    }
+  ]
+}

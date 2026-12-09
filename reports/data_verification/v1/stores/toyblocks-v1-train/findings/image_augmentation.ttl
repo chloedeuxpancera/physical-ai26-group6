@@ -1,0 +1,108 @@
+@prefix cp: <http://taica.course/cp/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement/cell/0> a cp:LightingCell ;
+    cp:cellColorTemperatureMax 4166.666667 ;
+    cp:cellColorTemperatureMin 3000.0 ;
+    cp:cellI 0 ;
+    cp:cellIntensityMax 4333.333333 ;
+    cp:cellIntensityMin 2500.0 ;
+    cp:cellJ 0 ;
+    cp:episodeCount "8"^^xsd:nonNegativeInteger ;
+    cp:index "0"^^xsd:nonNegativeInteger ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement/cell/1> a cp:LightingCell ;
+    cp:cellColorTemperatureMax 4166.666667 ;
+    cp:cellColorTemperatureMin 3000.0 ;
+    cp:cellI 1 ;
+    cp:cellIntensityMax 6166.666667 ;
+    cp:cellIntensityMin 4333.333333 ;
+    cp:cellJ 0 ;
+    cp:episodeCount "8"^^xsd:nonNegativeInteger ;
+    cp:index "1"^^xsd:nonNegativeInteger ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement/cell/2> a cp:LightingCell ;
+    cp:cellColorTemperatureMax 4166.666667 ;
+    cp:cellColorTemperatureMin 3000.0 ;
+    cp:cellI 2 ;
+    cp:cellIntensityMax 8000.0 ;
+    cp:cellIntensityMin 6166.666667 ;
+    cp:cellJ 0 ;
+    cp:episodeCount "9"^^xsd:nonNegativeInteger ;
+    cp:index "2"^^xsd:nonNegativeInteger ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement/cell/3> a cp:LightingCell ;
+    cp:cellColorTemperatureMax 5333.333333 ;
+    cp:cellColorTemperatureMin 4166.666667 ;
+    cp:cellI 0 ;
+    cp:cellIntensityMax 4333.333333 ;
+    cp:cellIntensityMin 2500.0 ;
+    cp:cellJ 1 ;
+    cp:episodeCount "8"^^xsd:nonNegativeInteger ;
+    cp:index "3"^^xsd:nonNegativeInteger ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement/cell/4> a cp:LightingCell ;
+    cp:cellColorTemperatureMax 5333.333333 ;
+    cp:cellColorTemperatureMin 4166.666667 ;
+    cp:cellI 1 ;
+    cp:cellIntensityMax 6166.666667 ;
+    cp:cellIntensityMin 4333.333333 ;
+    cp:cellJ 1 ;
+    cp:episodeCount "7"^^xsd:nonNegativeInteger ;
+    cp:index "4"^^xsd:nonNegativeInteger ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement/cell/5> a cp:LightingCell ;
+    cp:cellColorTemperatureMax 5333.333333 ;
+    cp:cellColorTemperatureMin 4166.666667 ;
+    cp:cellI 2 ;
+    cp:cellIntensityMax 8000.0 ;
+    cp:cellIntensityMin 6166.666667 ;
+    cp:cellJ 1 ;
+    cp:episodeCount "11"^^xsd:nonNegativeInteger ;
+    cp:index "5"^^xsd:nonNegativeInteger ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement/cell/6> a cp:LightingCell ;
+    cp:cellColorTemperatureMax 6500.0 ;
+    cp:cellColorTemperatureMin 5333.333333 ;
+    cp:cellI 0 ;
+    cp:cellIntensityMax 4333.333333 ;
+    cp:cellIntensityMin 2500.0 ;
+    cp:cellJ 2 ;
+    cp:episodeCount "7"^^xsd:nonNegativeInteger ;
+    cp:index "6"^^xsd:nonNegativeInteger ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement/cell/7> a cp:LightingCell ;
+    cp:cellColorTemperatureMax 6500.0 ;
+    cp:cellColorTemperatureMin 5333.333333 ;
+    cp:cellI 1 ;
+    cp:cellIntensityMax 6166.666667 ;
+    cp:cellIntensityMin 4333.333333 ;
+    cp:cellJ 2 ;
+    cp:episodeCount "7"^^xsd:nonNegativeInteger ;
+    cp:index "7"^^xsd:nonNegativeInteger ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement/cell/8> a cp:LightingCell ;
+    cp:cellColorTemperatureMax 6500.0 ;
+    cp:cellColorTemperatureMin 5333.333333 ;
+    cp:cellI 2 ;
+    cp:cellIntensityMax 8000.0 ;
+    cp:cellIntensityMin 6166.666667 ;
+    cp:cellJ 2 ;
+    cp:episodeCount "9"^^xsd:nonNegativeInteger ;
+    cp:index "8"^^xsd:nonNegativeInteger ;
+    cp:ofRequirement <http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/rect_light_requirement> .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation/verification> a cp:Verification ;
+    cp:ofSpec <http://taica.course/cp/data/toyblocks-v1-train/spec/image_augmentation> ;
+    cp:onDataset <http://taica.course/cp/data/toyblocks-v1-train> ;
+    cp:passed true ;
+    cp:verifiedAt "2026-12-06T14:49:48+00:00"^^xsd:dateTime .
+

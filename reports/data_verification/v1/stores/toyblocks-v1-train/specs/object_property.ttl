@@ -1,0 +1,63 @@
+@prefix cp: <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/data/toyblocks-v1-train/spec/object_property/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://taica.course/cp/data/toyblocks-v1-train> cp:hasGeneralizationAxis spec:object_property_axis .
+
+<http://taica.course/cp/data/toyblocks-v1-train/spec/object_property> a cp:Spec ;
+    cp:declaresAxis spec:object_property_axis ;
+    cp:ingestedAt "2026-12-06T14:49:44+00:00"^^xsd:dateTime ;
+    cp:name "object_property" ;
+    cp:sourcePath "/Users/chloe/Desktop/Physical AI/Final Project/physical-ai26-group6/specs/data_verification/object_property.ttl" ;
+    cp:sourceSha256 "050bea42fae07f94fb78b93804722d3485ddf9dac38466227a8db6241b30b2af" .
+
+spec:blue_block a cp:TaskObject ;
+    cp:name "blue_block" .
+
+spec:blue_block_by_color a cp:ColorReference ;
+    cp:phrase "blue object" .
+
+spec:blue_block_by_name a cp:NameReference ;
+    cp:phrase "cylinder" .
+
+spec:blue_block_reference_requirement a cp:ColorReferenceRequirement ;
+    cp:hasReference spec:blue_block_by_color,
+        spec:blue_block_by_name ;
+    cp:hasTaskObject spec:blue_block ;
+    cp:minEpisodesPerReference 20 .
+
+spec:green_block a cp:TaskObject ;
+    cp:name "green_block" .
+
+spec:green_block_by_color a cp:ColorReference ;
+    cp:phrase "green object" .
+
+spec:green_block_by_name a cp:NameReference ;
+    cp:phrase "bridge" .
+
+spec:green_block_reference_requirement a cp:ColorReferenceRequirement ;
+    cp:hasReference spec:green_block_by_color,
+        spec:green_block_by_name ;
+    cp:hasTaskObject spec:green_block ;
+    cp:minEpisodesPerReference 20 .
+
+spec:red_block a cp:TaskObject ;
+    cp:name "red_block" .
+
+spec:red_block_by_color a cp:ColorReference ;
+    cp:phrase "red object" .
+
+spec:red_block_by_name a cp:NameReference ;
+    cp:phrase "triangle" .
+
+spec:red_block_reference_requirement a cp:ColorReferenceRequirement ;
+    cp:hasReference spec:red_block_by_color,
+        spec:red_block_by_name ;
+    cp:hasTaskObject spec:red_block ;
+    cp:minEpisodesPerReference 20 .
+
+spec:object_property_axis a cp:ObjectPropertyAxis ;
+    cp:hasRequirement spec:blue_block_reference_requirement,
+        spec:green_block_reference_requirement,
+        spec:red_block_reference_requirement .
+
