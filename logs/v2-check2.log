@@ -1,0 +1,73 @@
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+merged: 420 episodes, 1018500 frames, len 1018500 tasks ['pick up the green object, the blue object and the red object and place them into the storage box.', 'pick up the bridge, the cylinder and the triangle and place them into the storage box.']
+toyblocks-v2-wide-s01 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s02 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s03 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s04 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s05 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s06 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s07 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s08 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s09 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s10 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s11 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s12 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s13 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s14 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s15 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s16 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s17 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s18 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s19 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s20 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s21 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s22 ok so far, problems: 0
+D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\.venv-sim\Lib\site-packages\torchvision\io\_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+toyblocks-v2-wide-s23 ok so far, problems: 0
+decoded camera frames: 1726
+
+NO PROBLEMS FOUND

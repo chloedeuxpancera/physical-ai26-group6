@@ -1,4 +1,5 @@
 import math
+import os
 
 import isaaclab.sim as sim_utils
 import torch
@@ -34,6 +35,41 @@ LIVING_OBJECTS_ROOT = ASSETS_ROOT / "scenes" / "living_room" / "objects"
 TABLE_USD = str(ASSETS_ROOT / "scenes" / "table_0000" / "table_0000.usd")
 TABLE_WORLD_POS: tuple[float, float, float] = (3.3, 1.1, 0.183)
 
+# Group 6 V2: block layout for data collection, chosen with the GROUP6_LAYOUT environment variable.
+#   official (default): each block +-3 cm around its official evaluation position, as in eval/.
+#   wide: every block anywhere in one shared table area, rotated by a random yaw of +-GROUP6_YAW_DEG
+#         degrees (default 45). The official ranges lie inside this area.
+GROUP6_LAYOUT = os.environ.get("GROUP6_LAYOUT", "official")
+if GROUP6_LAYOUT not in ("official", "wide"):
+    raise ValueError(f"GROUP6_LAYOUT must be 'official' or 'wide', got {GROUP6_LAYOUT!r}")
+GROUP6_YAW_RAD = math.radians(float(os.environ.get("GROUP6_YAW_DEG", "45")))
+# Official evaluation positions (eval/toy_blocks_collection_eval.py), V1 used (3.25, 0.95), (3.4, 0.8), (3.5, 0.9).
+BLOCK_NOMINAL_XY: dict[str, tuple[float, float]] = {
+    "green_block": (3.45, 0.82),
+    "blue_block": (3.33, 0.82),
+    "red_block": (3.39, 0.72),
+}
+OFFICIAL_HALF_RANGE = 0.03
+WIDE_AREA_X = (3.20, 3.55)
+WIDE_AREA_Y = (0.68, 1.00)
+
+
+def _block_pose_ranges() -> dict[str, dict[str, tuple[float, float]]]:
+    """Pose offsets from each block's init_state for the selected GROUP6_LAYOUT."""
+    ranges = {}
+    for name, (x0, y0) in BLOCK_NOMINAL_XY.items():
+        if GROUP6_LAYOUT == "official":
+            h = OFFICIAL_HALF_RANGE
+            ranges[name] = {"x": (-h, h), "y": (-h, h), "z": (0.0, 0.0)}
+        else:
+            ranges[name] = {
+                "x": (WIDE_AREA_X[0] - x0, WIDE_AREA_X[1] - x0),
+                "y": (WIDE_AREA_Y[0] - y0, WIDE_AREA_Y[1] - y0),
+                "z": (0.0, 0.0),
+                "yaw": (-GROUP6_YAW_RAD, GROUP6_YAW_RAD),
+            }
+    return ranges
+
 
 # Storage box: 0.36348 (SDF mesh, can't convex hull, object will float on top of the box)
 # Cylinder: 0.3849  => turn the mesh from bounding box to convex hull
@@ -64,7 +100,7 @@ class ToyBlocksCollectionSceneCfg(SingleArmFrankaTaskSceneCfg):
             mass_props=MassPropertiesCfg(mass=0.1),
         ),
         init_state=RigidObjectCfg.InitialStateCfg(
-            pos=(3.25, 0.95, 0.45),
+            pos=(*BLOCK_NOMINAL_XY["green_block"], 0.45),
             rot=(0.707, 0.0, 0.0, 0.707),
         ),
     )
@@ -76,7 +112,7 @@ class ToyBlocksCollectionSceneCfg(SingleArmFrankaTaskSceneCfg):
             mass_props=MassPropertiesCfg(mass=0.1),
         ),
         init_state=RigidObjectCfg.InitialStateCfg(
-            pos=(3.4, 0.8, 0.45),
+            pos=(*BLOCK_NOMINAL_XY["blue_block"], 0.45),
             rot=(0.707, 0.0, 0.0, 0.707),
         ),
     )
@@ -88,7 +124,7 @@ class ToyBlocksCollectionSceneCfg(SingleArmFrankaTaskSceneCfg):
             mass_props=MassPropertiesCfg(mass=0.1),
         ),
         init_state=RigidObjectCfg.InitialStateCfg(
-            pos=(3.5, 0.9, 0.45),
+            pos=(*BLOCK_NOMINAL_XY["red_block"], 0.45),
             rot=(0.26788, -0.2733, 0.65215, 0.65441),
         ),
     )
@@ -214,26 +250,12 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
         domain_randomization(
             self,
             random_options=[
-                # Resample when two blocks land closer than 8 cm (they would overlap).
+                # Group 6 V2: block poses from GROUP6_LAYOUT (see _block_pose_ranges). Resample when two blocks
+                # land closer than 8 cm (they would overlap); the wide layout needs more retries.
                 randomize_objects_apart(
-                    pose_ranges={
-                        "green_block": {
-                            "x": (-0.05, 0.05),
-                            "y": (-0.05, 0.05),
-                            "z": (0.0, 0.0),
-                        },
-                        "blue_block": {
-                            "x": (-0.05, 0.05),
-                            "y": (-0.05, 0.05),
-                            "z": (0.0, 0.0),
-                        },
-                        "red_block": {
-                            "x": (-0.05, 0.05),
-                            "y": (-0.05, 0.05),
-                            "z": (0.0, 0.0),
-                        },
-                    },
+                    pose_ranges=_block_pose_ranges(),
                     min_distance=0.08,
+                    max_retries=5 if GROUP6_LAYOUT == "official" else 30,
                 ),
                 # The scene's RectLight, the light the evaluation files randomize. Choose the ranges your data
                 # should cover; the evaluation files use intensity 2500-8000 and 3000-6500 K.
