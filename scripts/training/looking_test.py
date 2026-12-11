@@ -69,6 +69,7 @@ def main():
     ap.add_argument("--step", default="last")
     ap.add_argument("--episodes", default="74-82")
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--out", type=Path, default=Path("outputs/looking_test.csv"))
     args = ap.parse_args()
 
     episodes = parse_episodes(args.episodes)
@@ -114,7 +115,7 @@ def main():
         del p
         torch.cuda.empty_cache()
 
-    out = Path("outputs/looking_test.csv")
+    out = args.out
     keys = list(dict.fromkeys(kk for r in rows for kk in r))
     with open(out, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=keys)

@@ -10,7 +10,7 @@
 #SBATCH --gpus=a100:1
 #SBATCH --export=NONE
 #
-# usage: sbatch slurm/looking_test.sbatch <job_name> [<job_name> ...]
+# usage: sbatch slurm/looking_test.sbatch <job_name> [<job_name> ...] [--episodes A-B --out file.csv]
 
 set -euo pipefail
 

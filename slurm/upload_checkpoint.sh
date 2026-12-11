@@ -23,6 +23,15 @@ if not model_dir.is_dir():
 step_nr = int(ckpt_dir.name)
 
 cfg = json.loads((model_dir / "train_config.json").read_text())
+policy_type = cfg["policy"]["type"]
+
+# custom ACT variants are uploaded as plain ACT so the rollout needs no extra code
+if policy_type in ("act_aux", "act_gw"):
+    import subprocess
+    export_dir = out.parent / f"{job}.meta" / "export" / f"{step_nr:06d}"
+    subprocess.run([sys.executable, "scripts/training/export_to_act.py", str(model_dir), str(export_dir)], check=True)
+    model_dir = export_dir
+    policy_type = f"act ({policy_type})"
 
 dataset_commit = ""
 info_file = out.parent / f"{job}.meta" / "run_info.txt"
@@ -45,7 +54,7 @@ print(f"uploaded {repo}@{commit.oid} (tag {tag})")
 # short local name; the Datasets table in experiments.md maps it to the source on the Hub
 dataset = cfg["dataset"]["repo_id"].split("/")[-1] + (f"@{dataset_commit}" if dataset_commit else "")
 row = [
-    datetime.date.today().isoformat(), job, cfg["policy"]["type"], dataset,
+    datetime.date.today().isoformat(), job, policy_type, dataset,
     str(step_nr), f"`{repo}@{commit.oid[:7]}` ({tag})", "", "", "", notes,
 ]
 with open("experiments.md", "a") as f:
