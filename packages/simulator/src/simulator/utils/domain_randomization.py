@@ -204,12 +204,47 @@ def _episode_torch_sample(env, factor: str, episode_id: int, low, high) -> torch
     return low + (high - low) * torch.rand((6,), generator=generator, device=env.device)
 
 
+def _box_corners(box, device) -> torch.Tensor:
+    """The 8 corners (8, 3) of an axis-aligned box ``((xmin, ymin, zmin), (xmax, ymax, zmax))``."""
+    lo, hi = box
+    return torch.tensor(
+        [[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])],
+        device=device,
+        dtype=torch.float32,
+    )
+
+
+def _footprint_gap(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
+    """Lower bound on the distance between the convex hulls of two point sets in the plane, per env.
+
+    ``a`` and ``b`` are (n, k, 2). Every axis perpendicular to a segment between two points of the same set is
+    tried (this includes every hull edge normal); the largest gap between the two projections is returned.
+    A gap on any axis never exceeds the true distance, so the result is a safe lower bound; it is negative or
+    zero when the hulls overlap.
+    """
+    axes, valid = [], []
+    for pts in (a, b):
+        d = pts.unsqueeze(2) - pts.unsqueeze(1)  # (n, k, k, 2)
+        normal = torch.stack([-d[..., 1], d[..., 0]], dim=-1).flatten(1, 2)
+        length = normal.norm(dim=-1, keepdim=True)
+        axes.append(normal / length.clamp_min(1e-9))
+        valid.append(length.squeeze(-1) > 1e-6)  # pairs of coinciding points give no axis
+    axes, valid = torch.cat(axes, dim=1), torch.cat(valid, dim=1)  # (n, m, 2), (n, m)
+    pa = torch.einsum("nkd,nmd->nmk", a, axes)
+    pb = torch.einsum("nkd,nmd->nmk", b, axes)
+    gap = torch.maximum(pb.min(-1).values - pa.max(-1).values, pa.min(-1).values - pb.max(-1).values)
+    gap = torch.where(valid, gap, torch.full_like(gap, -float("inf")))
+    return gap.max(dim=1).values
+
+
 def reset_objects_apart(
     env: ManagerBasedEnv,
     env_ids: torch.Tensor,
     pose_ranges: dict[str, dict[str, tuple[float, float]]],
     min_distance: float,
     max_retries: int,
+    body_boxes: dict[str, tuple[tuple[float, float, float], tuple[float, float, float]]] | None = None,
+    min_gap: float = 0.0,
 ):
     """Reset several objects to uniform random poses that keep them apart.
 
@@ -217,6 +252,10 @@ def reset_objects_apart(
     ``reset_root_state_uniform``. An env whose objects end up closer than ``min_distance`` (xy distance
     between root positions) is resampled, up to ``max_retries`` times. If it is still too close after
     that, the last sample is used.
+
+    With ``body_boxes`` (object name -> its box in its own body frame), two objects also count as too close
+    when their footprints on the table (the box posed with the sampled pose, seen from above) are less than
+    ``min_gap`` apart. Objects can then stand close together without overlapping.
     """
     names = list(pose_ranges)
     device = env.device
@@ -252,11 +291,30 @@ def reset_objects_apart(
             result[name] = torch.stack(rows)
         return result
 
+    corners = None
+    if body_boxes:
+        corners = {name: _box_corners(body_boxes[name], device) for name in names}
+
     def too_close(offsets: dict[str, torch.Tensor], idx: torch.Tensor) -> torch.Tensor:
         xy = torch.stack([defaults[name][idx, :2] + offsets[name][:, :2] for name in names], dim=1)
         dist = torch.cdist(xy, xy)
         dist = dist + torch.eye(len(names), device=device) * min_distance
-        return (dist < min_distance).flatten(1).any(dim=1)
+        close = (dist < min_distance).flatten(1).any(dim=1)
+        if corners is None:
+            return close
+        # Footprints: each object's body box, posed like the reset below, projected onto the table.
+        foot = {}
+        for name in names:
+            root = defaults[name][idx]
+            rot = math_utils.quat_from_euler_xyz(offsets[name][:, 3], offsets[name][:, 4], offsets[name][:, 5])
+            quat = math_utils.quat_mul(root[:, 3:7], rot)
+            c = corners[name].unsqueeze(0).expand(len(idx), -1, -1)
+            pts = math_utils.quat_apply(quat.unsqueeze(1).expand(-1, c.shape[1], -1), c)
+            foot[name] = pts[..., :2] + (root[:, :2] + offsets[name][:, :2]).unsqueeze(1)
+        for i, a in enumerate(names):
+            for b in names[i + 1:]:
+                close = close | (_footprint_gap(foot[a], foot[b]) < min_gap)
+        return close
 
     stored = getattr(env, "_rollout_object_offsets", {})
     if rollout_ids and rollout_ids[0] is not None and not _is_explicit_rollout_reset(env):
@@ -281,6 +339,8 @@ def reset_objects_apart(
         for name in names:
             offsets[name][redo] = resampled[name]
         redo = redo[too_close(resampled, redo)]
+    if len(redo) and corners is not None:
+        print(f"[reset_objects_apart] WARNING: {len(redo)} env(s) still too close after {max_retries} retries.")
 
     for name in names:
         asset = env.scene[name]
@@ -302,6 +362,8 @@ def randomize_objects_apart(
     pose_ranges: dict[str, dict[str, tuple[float, float]]],
     min_distance: float,
     max_retries: int = 5,
+    body_boxes: dict[str, tuple[tuple[float, float, float], tuple[float, float, float]]] | None = None,
+    min_gap: float = 0.0,
 ) -> EventTerm:
     """Reset event: uniform random poses for several objects, resampled when two spawn too close.
 
@@ -310,9 +372,11 @@ def randomize_objects_apart(
             from the object's ``init_state``.
         min_distance: Smallest allowed xy distance (m) between any two of these objects' root positions.
         max_retries: How many times an env with objects too close is resampled.
+        body_boxes: Optional object name -> box ``((xmin, ymin, zmin), (xmax, ymax, zmax))`` in the object's body
+            frame. When given, footprints on the table must also be at least ``min_gap`` (m) apart.
+        min_gap: Smallest allowed gap between two footprints, used with ``body_boxes``.
     """
-    return EventTerm(
-        func=reset_objects_apart,
-        mode="reset",
-        params={"pose_ranges": pose_ranges, "min_distance": min_distance, "max_retries": max_retries},
-    )
+    params = {"pose_ranges": pose_ranges, "min_distance": min_distance, "max_retries": max_retries}
+    if body_boxes:
+        params.update(body_boxes=body_boxes, min_gap=min_gap)
+    return EventTerm(func=reset_objects_apart, mode="reset", params=params)

@@ -157,6 +157,11 @@ def _make_recorder_manager_class():
                 if self._env_steps_record[env_id] <= self._skip_frames:
                     continue
                 frame = env.cfg.build_lerobot_frame(self._episodes[env_id], self._dataset_cfg)
+                # DART collection (scripts/datagen/generate.py --dart_noise_file): the env executed a noisy action;
+                # record the supervisor's clean action for this state as the label instead.
+                label = getattr(env, "_dart_label_action", None)
+                if label is not None:
+                    frame["action"] = label[env_id].detach().cpu().numpy().astype(frame["action"].dtype)
                 # Values read from the scene and the episode's own task text, so the frame builder needs no env.
                 frame.update(scene_frame(env, self._light_names, self._color_names, env_id))
                 if hasattr(env.cfg, "task_text"):

@@ -50,6 +50,23 @@ parser.add_argument("--quality", action="store_true", help="Whether to enable qu
 parser.add_argument("--use_lerobot_recorder", action="store_true", help="Whether to use lerobot recorder.")
 parser.add_argument("--lerobot_dataset_repo_id", type=str, default=None, help="Lerobot Dataset repository ID.")
 parser.add_argument("--lerobot_dataset_fps", type=int, default=60, help="Lerobot Dataset frames per second (one frame per env.step at 60 Hz).")
+parser.add_argument(
+    "--dart_noise_file",
+    type=str,
+    default=None,
+    help="DART noise spec (JSON with sigma_arm and rho). When given, the robot executes the state machine's action "
+    "plus time-correlated noise on the arm joints, and the dataset records the clean action as the label. "
+    "See simulator/datagen/dart_noise.py.",
+)
+parser.add_argument(
+    "--dart_scale", type=float, default=1.0, help="Multiplier on the DART noise covariance (the paper's alpha scaling)."
+)
+parser.add_argument(
+    "--dart_fade_grasp",
+    action="store_true",
+    help="Fade the DART noise out at the end of each move above an object, keep it off during the approach and grasp, "
+    "and fade it back in during the lift (pick-and-place state machines only; see dart_noise.grasp_fade_gain).",
+)
 
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
@@ -69,6 +86,7 @@ from leisaac.enhance.managers import EnhanceDatasetExportMode, StreamingRecorder
 from simulator.datagen.state_machine.cup_stacking import CupStackingStateMachine
 from simulator.datagen.state_machine.cutlery_arrangement import CutleryArrangementStateMachine
 from simulator.datagen.state_machine.toy_blocks_collection import ToyBlocksCollectionStateMachine
+from simulator.datagen.dart_noise import DartNoise, grasp_fade_gain
 
 # Maps gym task id → (StateMachineClass, device_type)
 TASK_REGISTRY = {
@@ -308,6 +326,12 @@ def main():
 
     fall_check_object_names = tuple(getattr(sm, "task_object_names", ()))
 
+    dart = None
+    if args_cli.dart_noise_file:
+        dart = DartNoise(args_cli.dart_noise_file, args_cli.dart_scale, env.num_envs, env.device, env_cfg.seed)
+        print(f"[DART] {dart.describe()} (file {args_cli.dart_noise_file}, fade at grasp: {args_cli.dart_fade_grasp})", flush=True)
+    dart_sq_sum, dart_steps, dart_check_steps = 0.0, 0, 0
+
     resume_recorded_demo_count = 0
     if args_cli.record and args_cli.resume:
         resume_recorded_demo_count = env.recorder_manager._dataset_file_handler.get_num_episodes()
@@ -338,6 +362,9 @@ def main():
         while simulation_app.is_running() and not simulation_app.is_exiting() and not interrupted:
             with torch.inference_mode():
                 if sm.is_episode_done:
+                    # Where each task object ended up (world xyz), to tell failure modes apart in the log.
+                    _ends = {n: [round(v, 3) for v in env.scene[n].data.root_pos_w[0].tolist()] for n in fall_check_object_names}
+                    print(f"[END] object positions {_ends}", flush=True)
                     (
                         next_episode_idx,
                         current_recorded_demo_count,
@@ -354,6 +381,11 @@ def main():
                         current_recorded_demo_count,
                         start_record_state,
                     )
+                    if dart is not None:
+                        rms = (dart_sq_sum / max(dart_steps, 1)) ** 0.5
+                        print(f"[DART] episode executed-minus-label arm rms {rms:.4f} rad over {dart_steps} steps", flush=True)
+                        dart.reset()
+                        dart_sq_sum, dart_steps = 0.0, 0
                     for success in successes:
                         if success:
                             print(f"\033[92m[Data Usage]{cnt}/{len(episodes)} success.\033[0m")
@@ -365,13 +397,30 @@ def main():
                         break
                 else:
                     if not start_record_state:
+                        _starts = {n: [round(v, 3) for v in env.scene[n].data.root_pos_w[0].tolist()] for n in fall_check_object_names}
+                        print(f"[START] object positions {_starts}", flush=True)
                         if args_cli.record:
                             print("Start Recording!!!")
                         start_record_state = True
 
                     sm.pre_step(env)
                     actions = sm.get_action(env)
-                    env.step(actions)
+                    if dart is not None:
+                        # DART: execute the noisy action; the recorder saves this clean action as the label.
+                        executed = dart.perturb(actions, grasp_fade_gain(sm) if args_cli.dart_fade_grasp else 1.0)
+                        if hasattr(sm, "_clamp_arm_joint_pos"):
+                            executed[:, :7] = sm._clamp_arm_joint_pos(env.scene["robot"], executed[:, :7])
+                        env._dart_label_action = actions
+                        diff = (executed[:, :7] - actions[:, :7]).float()
+                        dart_sq_sum += float((diff**2).sum(-1).mean())
+                        dart_steps += 1
+                        if dart_check_steps < 8:
+                            print(f"[DART-CHECK] step {dart_check_steps} label {actions[0].tolist()} "
+                                  f"executed {executed[0].tolist()}", flush=True)
+                            dart_check_steps += 1
+                        env.step(executed)
+                    else:
+                        env.step(actions)
                     sm.advance()
 
                     if fall_check_object_names and _any_object_fell(
