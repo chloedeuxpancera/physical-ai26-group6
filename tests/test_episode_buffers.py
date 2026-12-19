@@ -78,3 +78,45 @@ def test_discard_all_removes_unsaved_images(tmp_path: Path) -> None:
     buffers.discard_all()
     assert not list((root / "images").rglob("*.png"))
     assert buffers.frames(0) == buffers.frames(3) == 0
+
+
+def test_failed_episodes_go_to_a_separate_dataset(tmp_path: Path) -> None:
+    root, failed_root = tmp_path / "ds", tmp_path / "ds_failed"
+    dataset = make_dataset(root)
+    failed = lerobot_dataset.LeRobotDataset.create(
+        repo_id="test/multi_env_failed", fps=10, features=FEATURES, root=failed_root, use_videos=True
+    )
+    buffers = EpisodeBuffers(dataset)
+    for step in range(4):
+        buffers.add_frame(0, frame(0, step, "task of env 0"))
+        buffers.add_frame(1, frame(1, step, "task of env 1"))
+    buffers.add_frame(1, frame(1, 4, "task of env 1"))
+    assert buffers.save(1, failed)  # env 1 failed: kept in the failed dataset
+    assert buffers.save(0)  # env 0 succeeded
+    buffers.add_frame(0, frame(0, 0, "task of env 0"))
+    buffers.add_frame(0, frame(0, 1, "task of env 0"))
+    assert buffers.save(0, failed)  # env 0's next attempt failed (the failed dataset now has video info)
+    buffers.add_frame(1, frame(1, 0, "task of env 1"))
+    assert buffers.save(1, failed)
+    dataset.finalize()
+    failed.finalize()
+
+    assert not list(root.rglob("*.png")) and not list(failed_root.rglob("*.png"))
+    ok = lerobot_dataset.LeRobotDataset("test/multi_env", root=root)
+    bad = lerobot_dataset.LeRobotDataset("test/multi_env_failed", root=failed_root, video_backend="pyav")
+    assert ok.meta.total_episodes == 1 and ok.meta.total_frames == 4
+    assert bad.meta.total_episodes == 3 and bad.meta.total_frames == 5 + 2 + 1
+    assert [float(bad[i]["observation.state"][0]) for i in (0, 5)] == [1.0, 0.0]
+    assert int(bad[6]["episode_index"]) == 1
+
+
+def test_save_to_a_dataset_with_other_features_is_refused(tmp_path: Path) -> None:
+    dataset = make_dataset(tmp_path / "ds")
+    other = lerobot_dataset.LeRobotDataset.create(
+        repo_id="test/other", fps=10, root=tmp_path / "other", use_videos=True,
+        features={"observation.state": {"dtype": "float32", "shape": (2,), "names": None}},
+    )
+    buffers = EpisodeBuffers(dataset)
+    buffers.add_frame(0, frame(0, 0, "t"))
+    with pytest.raises(ValueError):
+        buffers.save(0, other)

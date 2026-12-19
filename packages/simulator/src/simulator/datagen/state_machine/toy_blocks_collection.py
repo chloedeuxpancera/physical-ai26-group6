@@ -447,6 +447,10 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         target_pos_root = quat_apply(root_quat_inv, target_pos_w - root_pos_w)
         ee_pos_root = quat_apply(root_quat_inv, self._ee_pos_w(robot) - root_pos_w)
         delta_pos_root = _clamp_delta(target_pos_root - ee_pos_root)
+        # Fraction of the position error this step covers (1 unless the step is capped at _MAX_CARTESIAN_DELTA).
+        # DART noise is scaled by it, see scripts/datagen/generate.py --dart_step_scaled.
+        err_norm = torch.linalg.norm(target_pos_root - ee_pos_root, dim=-1).clamp_min(1e-6)
+        self._step_fraction = torch.clamp(_MAX_CARTESIAN_DELTA / err_norm, max=1.0)
 
         delta_quat_w = _shortest_quat(quat_mul(target_quat_w, quat_inv(self._ee_quat_w(robot))))
         delta_rot_w = axis_angle_from_quat(delta_quat_w)

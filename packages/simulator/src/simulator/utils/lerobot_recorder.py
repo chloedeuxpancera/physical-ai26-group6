@@ -100,7 +100,7 @@ def _make_recorder_manager_class():
     from isaaclab.managers import RecorderManager
     from isaaclab.utils.datasets.episode_data import EpisodeData
 
-    from .episode_buffers import EpisodeBuffers
+    from .episode_buffers import EpisodeBuffers, feature_spec
 
     class LeRobotRecorderManager(leisaac_recorder.LeRobotRecorderManager):
         """leisaac's LeRobot recorder plus the verification columns, recording every env.
@@ -117,7 +117,7 @@ def _make_recorder_manager_class():
         otherwise, so N envs record N episodes per round.
         """
 
-        def __init__(self, cfg, dataset_cfg, env):
+        def __init__(self, cfg, dataset_cfg, env, failed_repo_id: str | None = None):
             object_names = list(getattr(env.cfg, "tracked_object_names", []))
             if not object_names:
                 raise ValueError(
@@ -147,6 +147,19 @@ def _make_recorder_manager_class():
             # leisaac's handler raises NotImplementedError here; the collection scripts read it on resume.
             self._dataset_file_handler.get_num_episodes = lambda: dataset.meta.total_episodes
             self._buffers = EpisodeBuffers(dataset)
+            # Optional second dataset, same features, that keeps the failed attempts apart from the demonstrations.
+            self._failed_dataset = None
+            if failed_repo_id:
+                from lerobot.datasets.lerobot_dataset import LeRobotDataset
+
+                self._failed_dataset = LeRobotDataset.create(
+                    repo_id=failed_repo_id,
+                    fps=dataset_cfg.fps,
+                    robot_type=dataset_cfg.robot_type,
+                    features=dataset_cfg.features,
+                )
+                if feature_spec(self._failed_dataset.features) != feature_spec(dataset.features):
+                    raise ValueError("failed-attempt dataset features differ from the demonstration dataset's")
 
         def record_post_step(self) -> None:
             """Add one frame per env to that env's episode buffer (after the first ``_skip_frames`` steps)."""
@@ -157,6 +170,11 @@ def _make_recorder_manager_class():
                 if self._env_steps_record[env_id] <= self._skip_frames:
                     continue
                 frame = env.cfg.build_lerobot_frame(self._episodes[env_id], self._dataset_cfg)
+                # DART collection (scripts/datagen/generate.py --dart_noise_file): the env executed a noisy action;
+                # record the supervisor's clean action for this state as the label instead.
+                label = getattr(env, "_dart_label_action", None)
+                if label is not None:
+                    frame["action"] = label[env_id].detach().cpu().numpy().astype(frame["action"].dtype)
                 # Values read from the scene and the episode's own task text, so the frame builder needs no env.
                 frame.update(scene_frame(env, self._light_names, self._color_names, env_id))
                 if hasattr(env.cfg, "task_text"):
@@ -165,7 +183,7 @@ def _make_recorder_manager_class():
                 self._episodes[env_id]._data.clear()
 
         def export_episodes(self, env_ids=None) -> None:
-            """Save each given env's episode if it succeeded, drop it otherwise."""
+            """Save each given env's episode if it succeeded; otherwise save it to the failed-attempt dataset, or drop it."""
             if len(self.active_terms) == 0:
                 return
             if env_ids is None:
@@ -179,7 +197,10 @@ def _make_recorder_manager_class():
                             self._exported_successful_episode_count.get(env_id, 0) + 1
                         )
                     else:
-                        self._buffers.discard(env_id)
+                        if self._failed_dataset is not None:
+                            self._buffers.save(env_id, self._failed_dataset)
+                        else:
+                            self._buffers.discard(env_id)
                         self._exported_failed_episode_count[env_id] = (
                             self._exported_failed_episode_count.get(env_id, -1) + 1
                         )  # default -1: the first reset has no episode
@@ -188,6 +209,8 @@ def _make_recorder_manager_class():
         def finalize(self):
             self._buffers.discard_all()  # episodes that never reached a reset
             super().finalize()
+            if self._failed_dataset is not None:
+                self._failed_dataset.finalize()
 
     return LeRobotRecorderManager
 
