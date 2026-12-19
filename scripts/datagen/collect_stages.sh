@@ -35,7 +35,8 @@ PYTHON=${GROUP6_PYTHON:-.venv-sim/Scripts/python.exe}
 [ -x "$PYTHON" ] || PYTHON=.venv-sim/bin/python
 # Import this checkout's simulator package even when the venv's editable install points to another checkout.
 export PYTHONPATH="$REPO_ROOT/packages/simulator/src${PYTHONPATH:+:$PYTHONPATH}"
-mkdir -p logs datasets/group6/_incomplete
+# Each stage gets its own placeholder HDF5 file: two runners sharing the default one can fail to lock it at start.
+mkdir -p logs datasets/group6/_incomplete datasets/_hdf5
 
 # GROUP6_FIRST_STAGE: start at this stage number (default 1), e.g. to split the stages between two runners.
 for i in $(seq "${GROUP6_FIRST_STAGE:-1}" "$NUM_STAGES"); do
@@ -52,16 +53,24 @@ for i in $(seq "${GROUP6_FIRST_STAGE:-1}" "$NUM_STAGES"); do
         echo "$(date) $stage already finished, skipping."
         continue
     fi
+    # GROUP6_RECORD_FAILED=1: also record the failed attempts, into datasets/group6/<NAME>-failed-sNN.
+    failed_stage=$(printf "%s-failed-s%02d" "$NAME" "$i")
+    failed_dir="datasets/group6/$failed_stage"
+    failed_args=""
+    [ "${GROUP6_RECORD_FAILED:-0}" = 1 ] && failed_args="--lerobot_failed_repo_id group6/$failed_stage"
     if [ -d "$dir" ]; then
         echo "$(date) $stage was interrupted; moving it to datasets/group6/_incomplete/."
         mv "$dir" "datasets/group6/_incomplete/$stage-$(date +%Y%m%d%H%M%S)"
     fi
+    if [ -d "$failed_dir" ]; then
+        mv "$failed_dir" "datasets/group6/_incomplete/$failed_stage-$(date +%Y%m%d%H%M%S)"
+    fi
 
     seed=$((SEED_BASE + i))
-    echo "$(date) start $stage (layout $GROUP6_LAYOUT, spacing ${GROUP6_SPACING:-center}, $ATTEMPTS attempts, seed $seed, extra args: ${GROUP6_EXTRA_ARGS:-none})"
+    echo "$(date) start $stage (layout $GROUP6_LAYOUT, spacing ${GROUP6_SPACING:-center}, $ATTEMPTS attempts, seed $seed, record failed: ${GROUP6_RECORD_FAILED:-0}, extra args: ${GROUP6_EXTRA_ARGS:-none})"
     "$PYTHON" scripts/datagen/generate.py --task HCIS-ToyBlocksCollection-SingleArm-v0 \
         --num_demos "$ATTEMPTS" --seed "$seed" --device cuda --enable_cameras --headless \
-        --record --use_lerobot_recorder --lerobot_dataset_repo_id "group6/$stage" ${GROUP6_EXTRA_ARGS:-} > "$log" 2>&1
+        --record --dataset_file "datasets/_hdf5/$stage.hdf5" --use_lerobot_recorder --lerobot_dataset_repo_id "group6/$stage" $failed_args ${GROUP6_EXTRA_ARGS:-} > "$log" 2>&1
     code=$?
     echo "EXIT=$code" >> "$log"
     ok=$(grep -c 'Data Usage.*success' "$log")

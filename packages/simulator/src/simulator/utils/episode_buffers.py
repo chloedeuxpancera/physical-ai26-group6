@@ -24,6 +24,11 @@ TEMP_EPISODE_INDEX = 1_000_000
 """Episode index of environment 0's unsaved buffer; environment ``i`` uses this + ``i``."""
 
 
+def feature_spec(features: dict) -> dict:
+    """Features without the ``info`` entries LeRobot adds to video features once their first episode is encoded."""
+    return {key: {k: v for k, v in ft.items() if k != "info"} for key, ft in features.items()}
+
+
 class EpisodeBuffers:
     def __init__(self, dataset) -> None:
         if getattr(dataset, "_streaming_encoder", None) is not None:
@@ -59,17 +64,24 @@ class EpisodeBuffers:
             self._buffers[env_id] = dataset.episode_buffer
             dataset.episode_buffer = None
 
-    def save(self, env_id: int) -> bool:
-        """Save ``env_id``'s episode as the dataset's next episode; False if it has no frame."""
+    def save(self, env_id: int, target_dataset=None) -> bool:
+        """Save ``env_id``'s episode as the next episode of ``target_dataset`` (default: this buffer's dataset).
+
+        ``target_dataset`` must have the same features as this buffer's dataset; it is used to keep failed attempts
+        in a separate dataset. Returns False if the episode has no frame.
+        """
         buffer = self._buffers.pop(env_id, None)
         if buffer is None or buffer["size"] == 0:
             return False
-        dataset = self.dataset
+        dataset = self.dataset if target_dataset is None else target_dataset
+        if dataset is not self.dataset and feature_spec(dataset.features) != feature_spec(self.dataset.features):
+            raise ValueError("target_dataset must have the same features as the buffer's dataset")
         temp, index = buffer["episode_index"], dataset.meta.total_episodes
-        if dataset.image_writer is not None:
-            dataset._wait_image_writer()
+        if self.dataset.image_writer is not None:
+            self.dataset._wait_image_writer()
         for key in self._camera_keys():
-            source, target = self._image_dir(temp, key), self._image_dir(index, key)
+            source = self._image_dir(temp, key)
+            target = dataset._get_image_file_path(index, key, frame_index=0).parent
             shutil.rmtree(target, ignore_errors=True)
             target.parent.mkdir(parents=True, exist_ok=True)
             source.rename(target)

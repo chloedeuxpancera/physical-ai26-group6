@@ -108,3 +108,42 @@ def grasp_fade_gain(sm) -> float:
     if phase == 3:
         return frac
     return 1.0
+
+
+def grip_reduce_gain(sm, grip_gain: float, descent_gain: float = 1.0, ee_height: float | None = None) -> float:
+    """Noise gain that keeps DART noise on through the descent and lowers it only around the grip.
+
+    Phases per object: 0 move above, 1 approach (descent), 2 grasp, 3 lift, 4 move above the box, 5 lower, 6 release.
+    Moving above the object, the gain is 1. During the descent it is ``descent_gain``, lowered to ``grip_gain`` as
+    the gripper reaches the object: by end-effector height above the object when ``ee_height`` (m) is given (full
+    above FADE_HIGH, ``grip_gain`` below FADE_LOW), otherwise by time over the last 30% of the descent. It stays at
+    ``grip_gain`` while the gripper closes and fades back to 1 during the lift.
+
+    The scripted descent moves at most 1.8 cm per step, so the gripper drops from hover to grasp height in about 16
+    of the descent's 100 steps; only the height-based fade lowers the noise before the fingers reach the object.
+    """
+    events_dt = getattr(sm, "_events_dt", None)
+    event = getattr(sm, "_event", None)
+    if not events_dt or event is None or event >= len(events_dt):
+        return 1.0
+    phases = getattr(sm, "_PHASES_PER_OBJECT", None) or 7
+    phase = event % phases
+    frac = min(getattr(sm, "_step_count", 0) / max(events_dt[event], 1), 1.0)
+    if phase == 1:
+        if ee_height is not None:
+            w = min(max((ee_height - FADE_LOW) / (FADE_HIGH - FADE_LOW), 0.0), 1.0)
+        else:
+            w = 1.0 if frac < 0.7 else (1.0 - frac) / 0.3
+        return grip_gain + (descent_gain - grip_gain) * w
+    if phase == 2:
+        return grip_gain
+    if phase == 3:
+        return grip_gain + (1.0 - grip_gain) * frac
+    return 1.0
+
+
+FADE_HIGH = 0.10
+"""End-effector height (m) above the object's origin above which the descent noise is at full ``descent_gain``."""
+FADE_LOW = 0.04
+"""End-effector height (m) above the object's origin below which the descent noise is at ``grip_gain`` (the
+approach target is 0.02 above it)."""

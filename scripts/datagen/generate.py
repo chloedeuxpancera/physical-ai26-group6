@@ -49,6 +49,12 @@ parser.add_argument(
 parser.add_argument("--quality", action="store_true", help="Whether to enable quality render mode.")
 parser.add_argument("--use_lerobot_recorder", action="store_true", help="Whether to use lerobot recorder.")
 parser.add_argument("--lerobot_dataset_repo_id", type=str, default=None, help="Lerobot Dataset repository ID.")
+parser.add_argument(
+    "--lerobot_failed_repo_id",
+    type=str,
+    default=None,
+    help="Also record the failed attempts, into this separate LeRobot dataset (same features as the demonstrations).",
+)
 parser.add_argument("--lerobot_dataset_fps", type=int, default=60, help="Lerobot Dataset frames per second (one frame per env.step at 60 Hz).")
 parser.add_argument(
     "--dart_noise_file",
@@ -66,6 +72,31 @@ parser.add_argument(
     action="store_true",
     help="Fade the DART noise out at the end of each move above an object, keep it off during the approach and grasp, "
     "and fade it back in during the lift (pick-and-place state machines only; see dart_noise.grasp_fade_gain).",
+)
+parser.add_argument(
+    "--dart_grip_gain",
+    type=float,
+    default=None,
+    help="Keep the DART noise on through the descent to each object and lower it to this gain only around the grip "
+    "(end of the descent, gripper closing, start of the lift; see dart_noise.grip_reduce_gain). "
+    "Cannot be combined with --dart_fade_grasp.",
+)
+parser.add_argument(
+    "--dart_step_scaled", action="store_true",
+    help="Scale the DART noise by the fraction of the position error the state machine's step covers. The scripted "
+    "action is the current joints plus one step toward the target, capped at 1.8 cm, so on a long move only that "
+    "fraction of a sideways drift is corrected per step while unscaled noise pushes in full every step; the drift then "
+    "grows to noise / fraction (about 15 times the noise on a 28 cm descent). Scaled noise keeps the drift at the "
+    "noise's own size on every move.",
+)
+parser.add_argument(
+    "--dart_descent_gain", type=float, default=1.0,
+    help="With --dart_grip_gain: noise gain during the descent to each object, before it is lowered for the grip.",
+)
+parser.add_argument(
+    "--dart_fade_height", action="store_true",
+    help="With --dart_grip_gain: lower the descent noise by the gripper's height above the object (10 cm to 4 cm) "
+    "instead of by time, so it is already low when the fingers reach the object.",
 )
 
 AppLauncher.add_app_launcher_args(parser)
@@ -86,7 +117,7 @@ from leisaac.enhance.managers import EnhanceDatasetExportMode, StreamingRecorder
 from simulator.datagen.state_machine.cup_stacking import CupStackingStateMachine
 from simulator.datagen.state_machine.cutlery_arrangement import CutleryArrangementStateMachine
 from simulator.datagen.state_machine.toy_blocks_collection import ToyBlocksCollectionStateMachine
-from simulator.datagen.dart_noise import DartNoise, grasp_fade_gain
+from simulator.datagen.dart_noise import DartNoise, grasp_fade_gain, grip_reduce_gain
 
 # Maps gym task id → (StateMachineClass, device_type)
 TASK_REGISTRY = {
@@ -187,7 +218,9 @@ def _replace_recorder_manager(env, env_cfg, args_cli):
             repo_id=args_cli.lerobot_dataset_repo_id,
             fps=args_cli.lerobot_dataset_fps,
         )
-        env.recorder_manager = LeRobotRecorderManager(env_cfg.recorders, dataset_cfg, env)
+        env.recorder_manager = LeRobotRecorderManager(
+            env_cfg.recorders, dataset_cfg, env, failed_repo_id=args_cli.lerobot_failed_repo_id
+        )
     else:
         env.recorder_manager = StreamingRecorderManager(env_cfg.recorders, env)
         env.recorder_manager.flush_steps = 100
@@ -329,7 +362,13 @@ def main():
     dart = None
     if args_cli.dart_noise_file:
         dart = DartNoise(args_cli.dart_noise_file, args_cli.dart_scale, env.num_envs, env.device, env_cfg.seed)
-        print(f"[DART] {dart.describe()} (file {args_cli.dart_noise_file}, fade at grasp: {args_cli.dart_fade_grasp})", flush=True)
+        if args_cli.dart_fade_grasp and args_cli.dart_grip_gain is not None:
+            raise ValueError("--dart_fade_grasp and --dart_grip_gain cannot be combined")
+        if args_cli.dart_grip_gain is not None and not 0.0 <= args_cli.dart_grip_gain <= 1.0:
+            raise ValueError(f"--dart_grip_gain must be in [0, 1], got {args_cli.dart_grip_gain}")
+        print(f"[DART] {dart.describe()} (file {args_cli.dart_noise_file}, fade at grasp: {args_cli.dart_fade_grasp}, "
+              f"grip gain: {args_cli.dart_grip_gain}, descent gain: {args_cli.dart_descent_gain}, "
+              f"fade by height: {args_cli.dart_fade_height}, step scaled: {args_cli.dart_step_scaled})", flush=True)
     dart_sq_sum, dart_steps, dart_check_steps = 0.0, 0, 0
 
     resume_recorded_demo_count = 0
@@ -407,7 +446,19 @@ def main():
                     actions = sm.get_action(env)
                     if dart is not None:
                         # DART: execute the noisy action; the recorder saves this clean action as the label.
-                        executed = dart.perturb(actions, grasp_fade_gain(sm) if args_cli.dart_fade_grasp else 1.0)
+                        if args_cli.dart_grip_gain is not None:
+                            ee_height = None
+                            if args_cli.dart_fade_height:
+                                obj = env.scene[sm.task_object_names[sm._current_object_idx]]
+                                ee_height = float(sm._ee_pos_w(env.scene["robot"])[0, 2] - obj.data.root_pos_w[0, 2])
+                            gain = grip_reduce_gain(sm, args_cli.dart_grip_gain, args_cli.dart_descent_gain, ee_height)
+                        elif args_cli.dart_fade_grasp:
+                            gain = grasp_fade_gain(sm)
+                        else:
+                            gain = 1.0
+                        if args_cli.dart_step_scaled and getattr(sm, "_step_fraction", None) is not None:
+                            gain = gain * float(sm._step_fraction[0])
+                        executed = dart.perturb(actions, gain)
                         if hasattr(sm, "_clamp_arm_joint_pos"):
                             executed[:, :7] = sm._clamp_arm_joint_pos(env.scene["robot"], executed[:, :7])
                         env._dart_label_action = actions
