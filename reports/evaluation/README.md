@@ -12,6 +12,9 @@ Because episodes are seeded from (seed, episode index), every model sees exactly
 lighting and instruction in a given episode of a given condition. This was checked episode by episode for every
 comparison below.
 
+A report draft built from these results is in [`REPORT.md`](REPORT.md), with editing notes in
+[`REPORT_NOTES_zh.md`](REPORT_NOTES_zh.md).
+
 **Caveat: these are Windows numbers.** On a Linux Tesla T4 `act_v2_base` scored 2/10 where it scores 10/10 here
 (see `docs/env_check/README.md`). Use the trends, not the absolute success rates.
 
@@ -68,7 +71,7 @@ public eval), so each condition changes one factor.
 
 | Condition | Eval file | What changes |
 |---|---|---|
-| A: wider positions | `eval/diag_gen_a_wide_eval.py` | each block origin anywhere in x 3.20–3.55, y 0.68–1.00 (the v3 data area); block centres ≥ 8 cm apart |
+| A: wider positions | `eval/diag_gen_a_wide_eval.py` | each block origin anywhere in x 3.20–3.55, y 0.68–1.00 (the area of both the v2 and the v3 training data, which also use yaw ±45°); block centres ≥ 8 cm apart |
 | A′: even wider | `eval/diag_gen_a2_wider_eval.py` | x 3.12–3.63, y 0.58–1.08; at least one block outside A in every episode; every footprint corner ≤ 0.76 m from the robot base and ≥ 2 cm from the storage box |
 | B: close layouts | `eval/diag_gen_b_close_eval.py` | all blocks in a 13 cm square around the public layout; centres ≥ 5.5 cm apart (closest pair per episode: median 6.3 cm, vs 10.7 cm in the public eval) |
 | C-dim | `eval/diag_gen_c_dim_eval.py` | lighting intensity 1500–2500, colour temperature 2500–3000 K; public positions |
@@ -107,9 +110,12 @@ Findings:
   farthest spots was estimated by distance, not checked with IK.
 - **Close layouts and bright light barely matter. Dim light costs 1–4 episodes relative to C-bright for four of
   the five models** (act_v23: none).
-- **Without rotation, the v3 data does not clearly help on A.** With ±45° rotation
-  (`eval/diag_wide_eval.py`, 50 episodes, `2026-12-15/act_v2_base_diag_wide_h20_damp10`) act_v2_base scored 32/50.
-  Rotation may be what v3 helps with; the v3 models were not tested with rotation.
+- **A lies inside the training area of every model (v2 and v3 cover the same x/y and ±45° yaw range), yet every
+  model drops to 60–90% there.** With the training yaw range added (`eval/diag_wide_eval.py`, 50 episodes,
+  `2026-12-15/act_v2_base_diag_wide_h20_damp10`) act_v2_base scored 32/50. The public eval boxes are a much easier
+  subset of the training distribution.
+- **The v3 data does not clearly help on A or B.** B is closer than any v2 demonstration (v2 centres ≥ 8 cm, v3
+  footprints ≥ 1 cm), yet act_v2_base scores 19/20. The v3 models were not tested with rotation.
 
 ## 4. Run-to-run variation
 
