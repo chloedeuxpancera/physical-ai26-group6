@@ -1,0 +1,217 @@
+Start hashing 13 files.
+Finished hashing 13 files.
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            
+
+  ...hunk-000\file-000.parquet: 100%|██████████|  647kB /  647kB            
+
+
+  ...-demos\meta\tasks.parquet: 100%|██████████| 2.53kB / 2.53kB            
+
+  ...hunk-000\file-000.parquet: 100%|██████████|  647kB /  647kB            
+
+
+  ...-demos\meta\tasks.parquet: 100%|██████████| 2.53kB / 2.53kB            
+
+
+
+  ...nt\chunk-000\file-003.mp4: 100%|██████████|  128MB /  128MB            
+
+
+
+
+  ...nt\chunk-000\file-000.mp4:  77%|███████▋  |  160MB /  208MB            
+
+
+
+
+
+  ...st\chunk-000\file-002.mp4:  74%|███████▎  |  152MB /  206MB            
+
+
+
+
+
+
+  ...hunk-000\file-000.parquet: 100%|██████████| 25.7MB / 25.7MB            
+
+
+
+
+
+
+
+  ...st\chunk-000\file-001.mp4:  58%|█████▊    |  120MB /  207MB            
+
+
+
+
+
+
+
+
+  ...st\chunk-000\file-003.mp4: 100%|██████████| 15.9MB / 15.9MB            
+
+
+
+
+
+
+
+
+
+  ...nt\chunk-000\file-001.mp4:  73%|███████▎  |  152MB /  209MB            
+
+
+
+
+
+
+
+
+
+
+  ...nt\chunk-000\file-002.mp4:  77%|███████▋  |  160MB /  209MB            
+
+  ...hunk-000\file-000.parquet: 100%|██████████|  647kB /  647kB            
+
+
+  ...-demos\meta\tasks.parquet: 100%|██████████| 2.53kB / 2.53kB            
+
+
+
+  ...nt\chunk-000\file-003.mp4: 100%|██████████|  128MB /  128MB            
+
+
+
+
+  ...nt\chunk-000\file-000.mp4:  77%|███████▋  |  160MB /  208MB            
+
+
+
+
+
+  ...st\chunk-000\file-002.mp4:  74%|███████▎  |  152MB /  206MB            
+
+
+
+
+
+
+  ...hunk-000\file-000.parquet: 100%|██████████| 25.7MB / 25.7MB            
+
+
+
+
+
+
+
+  ...st\chunk-000\file-001.mp4:  58%|█████▊    |  120MB /  207MB            
+
+
+
+
+
+
+
+
+  ...st\chunk-000\file-003.mp4: 100%|██████████| 15.9MB / 15.9MB            
+
+
+
+
+
+
+
+
+
+  ...nt\chunk-000\file-001.mp4:  73%|███████▎  |  152MB /  209MB            
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  73%|███████▎  |  304MB /  417MB            Processing Files (5 / 11)     :  75%|███████▍  | 1.06GB / 1.42GB,   ???B/s  
+
+  ...-demos\meta\tasks.parquet: 100%|██████████| 2.53kB / 2.53kB            
+
+
+  ...nt\chunk-000\file-003.mp4: 100%|██████████|  128MB /  128MB            
+
+
+
+  ...nt\chunk-000\file-000.mp4: 100%|██████████|  208MB /  208MB            
+
+
+
+
+  ...st\chunk-000\file-002.mp4: 100%|██████████|  206MB /  206MB            
+
+
+
+
+
+  ...hunk-000\file-000.parquet: 100%|██████████| 25.7MB / 25.7MB            
+
+
+
+
+
+
+  ...st\chunk-000\file-001.mp4: 100%|██████████|  207MB /  207MB            
+
+
+
+
+
+
+
+  ...st\chunk-000\file-003.mp4: 100%|██████████| 15.9MB / 15.9MB            
+
+
+
+
+
+
+
+
+  ...nt\chunk-000\file-001.mp4: 100%|██████████|  209MB /  209MB            
+
+
+
+
+
+
+
+
+
+  ...nt\chunk-000\file-002.mp4: 100%|██████████|  209MB /  209MB            
+
+
+
+
+
+
+
+
+
+
+  ...st\chunk-000\file-000.mp4: 100%|██████████|  208MB /  208MB            Processing Files (11 / 11)    : 100%|██████████| 1.42GB / 1.42GB,   ???B/s  Processing Files (11 / 11)    : 100%|██████████| 1.42GB / 1.42GB,   ???B/s  
+New Data Upload               : |          |  0.00B /  0.00B,   ???B/s  
+  ...-demos\meta\tasks.parquet: 100%|██████████| 2.53kB / 2.53kB            
+  ...nt\chunk-000\file-003.mp4: 100%|██████████|  128MB /  128MB            
+  ...nt\chunk-000\file-000.mp4: 100%|██████████|  208MB /  208MB            
+  ...st\chunk-000\file-002.mp4: 100%|██████████|  206MB /  206MB            
+  ...hunk-000\file-000.parquet: 100%|██████████| 25.7MB / 25.7MB            
+  ...st\chunk-000\file-001.mp4: 100%|██████████|  207MB /  207MB            
+  ...st\chunk-000\file-003.mp4: 100%|██████████| 15.9MB / 15.9MB            
+  ...nt\chunk-000\file-001.mp4: 100%|██████████|  209MB /  209MB            
+  ...nt\chunk-000\file-002.mp4: 100%|██████████|  209MB /  209MB            
+  ...st\chunk-000\file-000.mp4: 100%|██████████|  208MB /  208MB            
+https://huggingface.co/datasets/pai26-group6/toyblocks-v1/tree/main/.
+EXIT=0

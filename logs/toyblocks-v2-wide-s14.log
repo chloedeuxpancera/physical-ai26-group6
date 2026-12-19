@@ -1,0 +1,947 @@
+[INFO][AppLauncher]: Using device: cuda
+[INFO][AppLauncher]: Loading experience file: D:\HsuAn\PhysicalAIFinal\physical-ai26-group6\dependencies\IsaacLab\apps\isaaclab.python.headless.rendering.kit
+Loading user config located at: 'd:/hsuan/physicalaifinal/physical-ai26-group6/.venv-sim/lib/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: d:/hsuan/physicalaifinal/physical-ai26-group6/.venv-sim/lib/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261208_080841.log
+2026-12-08T00:08:41Z [605ms] [Warning] [gpu.foundation.plugin] Skipping unsupported non-NVIDIA GPU: AMD Radeon(TM) Graphics
+2026-12-08T00:08:41Z [606ms] [Warning] [gpu.foundation.plugin] Skipping unsupported non-NVIDIA GPU: AMD Radeon(TM) Graphics
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.97        | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 4090          | Yes: 0 |     | 24142   MB | 10de      | 16200100.. |
+|     |                                  |        |     |            | 2684      | 11e6fe8b.. |
+|     |                                  |        |     |            | 1         |            |
+|---------------------------------------------------------------------------------------------|
+| 1   | AMD Radeon(TM) Graphics          |        |     | 512     MB | 1002      | 3c2e0100.. |
+|     |                                  |        |     |            | 164e      | 00000000.. |
+|     |                                  |        |     |            | N/A       |            |
+|=============================================================================================|
+| OS: Windows 10 Education, Version: 10.0 (22H2), Build: 19045, Kernel: 10.0.19041.6456
+| Processor: AMD Ryzen 9 7900 12-Core Processor             
+| Cores: 12 | Logical Cores: 24
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 31967 | Free Memory: 8099
+| Total Page/Swap (MB): 81614 | Free Page/Swap: 23819
+|---------------------------------------------------------------------------------------------|
+2026-12-08T00:08:43Z [2,508ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-12-08T00:08:43Z [2,537ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-12-08T00:08:48Z [7,244ms] [Warning] [pxr.Semantics] pxr.Semantics is deprecated - please use Semantics instead
+2026-12-08T00:08:48Z [7,668ms] [Warning] [omni.graph.core.plugin] Found duplicate of category 'Replicator' - was 'Annotators', adding 'Fabric Reader'
+2026-12-08T00:08:48Z [7,668ms] [Warning] [omni.graph.core.plugin] Category 'Replicator' not accepted on node type 'omni.replicator.core.FabricReader' in extension 'omni.replicator.core'
+2026-12-08T00:08:48Z [7,670ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+2026-12-08T00:08:52Z [10,735ms] [Warning] [omni.kit.renderer.plugin] Reducing '/app/runLoops/present/rateLimitFrequency' from 60.000000 to primary monitor's refresh rate of 59.000000 ('Generic PnP Monitor', '\\.\DISPLAY1\Monitor0')
+2026-12-08T00:08:56Z [15,683ms] [Warning] [omni.fabric.plugin] Warning: attribute viewportHandle not found for bucket id 7
+
+[INFO]: Parsing configuration from: simulator.tasks.toy_blocks_collection.toy_blocks_collection_env_cfg:ToyBlocksCollectionEnvCfg
+
+[36m====================================================================================================================[0m
+[36m[1m[INFO][IsaacLab]: Logging to file: C:\Users\lab636\AppData\Local\Temp\isaaclab\logs\isaaclab_2026-12-08_08-09-12.log[0m
+[36m====================================================================================================================[0m
+
+[33m08:09:12 [simulation_context.py] WARNING: The `enable_external_forces_every_iteration` parameter in the PhysxCfg is set to False. If you are experiencing noisy velocities, consider enabling this flag. You may need to slightly increase the number of velocity iterations (setting it to 1 or 2 rather than 0), together with this flag, to improve the accuracy of velocity updates.[0m
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 2114
+	Physics step-size     : 0.016666666666666666
+	Rendering step-size   : 0.016666666666666666
+	Environment step-size : 0.016666666666666666
+[INFO]: Time taken for scene creation : 2.166573 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 1
+	Environment spacing   : 15.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+2026-12-08T00:09:15Z [33,885ms] [Warning] [omni.physx.plugin] Prim (/World/envs/env_0/Scene/table/Meshes/table_0000/mesh_0000/SM_Clutter_0015_Part_0000_558) belongs to a mesh merge collision and also standalone collision.
+2026-12-08T00:09:15Z [33,885ms] [Warning] [omni.physx.plugin] Prim (/World/envs/env_0/Scene/table/Meshes/table_0000/mesh_0001/SM_Clutter_0014_Part_0000_559) belongs to a mesh merge collision and also standalone collision.
+2026-12-08T00:09:15Z [33,885ms] [Warning] [omni.physx.plugin] Prim (/World/envs/env_0/Scene/table/Meshes/table_0000/mesh_0002/SM_Clutter_0013_Part_0000_560) belongs to a mesh merge collision and also standalone collision.
+2026-12-08T00:09:17Z [36,621ms] [Warning] [rtx.neuraylib.plugin] [MDLC:COMPILER]   1.0   MDLC   comp warn : file:/D:/HsuAn/PhysicalAIFinal/physical-ai26-group6/packages/simulator/assets/scenes/table_0000/Materials/M_BaseMaterial_twosided.mdl(278,8): C350 unused let temporary 'SurfaceThickness_mdl'
+2026-12-08T00:09:18Z [37,298ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/table/Meshes/table_0000/mesh_0000/SM_Clutter_0015_Part_0000_558' has corrupted data in primvar 'displayOpacity': buffer size 1 doesn't match expected size 768 in faceVarying primvars
+2026-12-08T00:09:18Z [37,298ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/table/Meshes/table_0000/mesh_0000/SM_Clutter_0015_Part_0000_558' has corrupted data in primvar 'displayColor': buffer size 1 doesn't match expected size 768 in faceVarying primvars
+2026-12-08T00:09:18Z [37,299ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/table/Meshes/table_0000/mesh_0002/SM_Clutter_0013_Part_0000_560' has corrupted data in primvar 'displayOpacity': buffer size 1 doesn't match expected size 612 in faceVarying primvars
+2026-12-08T00:09:18Z [37,299ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/table/Meshes/table_0000/mesh_0002/SM_Clutter_0013_Part_0000_560' has corrupted data in primvar 'displayColor': buffer size 1 doesn't match expected size 612 in faceVarying primvars
+2026-12-08T00:09:18Z [37,300ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/table/Meshes/table_0000/mesh_0001/SM_Clutter_0014_Part_0000_559' has corrupted data in primvar 'displayOpacity': buffer size 1 doesn't match expected size 768 in faceVarying primvars
+2026-12-08T00:09:18Z [37,300ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/table/Meshes/table_0000/mesh_0001/SM_Clutter_0014_Part_0000_559' has corrupted data in primvar 'displayColor': buffer size 1 doesn't match expected size 768 in faceVarying primvars
+2026-12-08T00:09:19Z [38,662ms] [Warning] [rtx.postprocessing.plugin] DLSS increasing input dimensions: Render resolution of (371, 278) is below minimal input resolution of 300.
+[INFO]: Time taken for simulation start : 5.852040 seconds
+[INFO] Command Manager:  <CommandManager> contains 0 active terms.
++------------------------+
+|  Active Command Terms  |
++--------+-------+-------+
+| Index  | Name  |  Type |
++--------+-------+-------+
++--------+-------+-------+
+
+[INFO] Event Manager:  <EventManager> contains 1 active terms.
++-------------------------------------+
+| Active Event Terms in Mode: 'reset' |
++---------+---------------------------+
+|  Index  | Name                      |
++---------+---------------------------+
+|    0    | reset_all                 |
+|    1    | domain_randomize_0        |
+|    2    | domain_randomize_1        |
+|    3    | domain_randomize_2        |
++---------+---------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 5 active terms.
++--------------------------------------------------+
+|              Active Recorder Terms               |
++-------+------------------------------------------+
+| Index | Name                                     |
++-------+------------------------------------------+
+|   0   | record_initial_state                     |
+|   1   | record_post_step_states                  |
+|   2   | record_pre_step_actions                  |
+|   3   | record_pre_step_flat_policy_observations |
+|   4   | record_post_step_processed_actions       |
++-------+------------------------------------------+
+
+[INFO] Action Manager:  <ActionManager> contains 2 active terms.
++------------------------------------+
+|   Active Action Terms (shape: 8)   |
++-------+----------------+-----------+
+| Index | Name           | Dimension |
++-------+----------------+-----------+
+|   0   | arm_action     |         7 |
+|   1   | gripper_action |         1 |
++-------+----------------+-----------+
+
+[INFO] Observation Manager: <ObservationManager> contains 1 groups.
++-----------------------------------------------+
+|  Active Observation Terms in Group: 'policy'  |
++--------+--------------------+-----------------+
+| Index  | Name               |      Shape      |
++--------+--------------------+-----------------+
+|   0    | joint_pos          |       (9,)      |
+|   1    | joint_vel          |       (9,)      |
+|   2    | joint_pos_rel      |       (9,)      |
+|   3    | joint_vel_rel      |       (9,)      |
+|   4    | actions            |       (8,)      |
+|   5    | wrist              |  (480, 640, 3)  |
+|   6    | front              |  (480, 640, 3)  |
+|   7    | joint_pos_target   |       (9,)      |
++--------+--------------------+-----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 1 active terms.
++----------------------------+
+|  Active Termination Terms  |
++-------+---------+----------+
+| Index | Name    | Time Out |
++-------+---------+----------+
+|   0   | success |  False   |
++-------+---------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 0 active terms.
++-----------------------+
+|  Active Reward Terms  |
++-------+------+--------+
+| Index | Name | Weight |
++-------+------+--------+
++-------+------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+Start Recording!!!
+2026-12-08T00:09:24Z [42,853ms] [Warning] [carb] Client gpu.foundation.plugin has acquired [gpu::unstable::IMemoryBudgetManagerFactory v0.1] 100 times. Consider accessing this interface with carb::getCachedInterface() (Performance warning)
+[INFO] Task object fell off the table; aborting this episode and skipping to next.
+Episode failed!
+Stop Recording!!!
+[91m[Data Usage]1/25 fail.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 79/2425 [00:00<00:03, 774.20 examples/s]Map:   7%|▋         | 162/2425 [00:00<00:02, 801.91 examples/s]Map:  10%|█         | 245/2425 [00:00<00:02, 810.83 examples/s]Map:  14%|█▎        | 328/2425 [00:00<00:02, 816.64 examples/s]Map:  17%|█▋        | 411/2425 [00:00<00:02, 818.39 examples/s]Map:  20%|██        | 495/2425 [00:00<00:02, 820.04 examples/s]Map:  24%|██▍       | 578/2425 [00:00<00:02, 820.51 examples/s]Map:  27%|██▋       | 661/2425 [00:00<00:02, 819.53 examples/s]Map:  31%|███       | 745/2425 [00:00<00:02, 823.23 examples/s]Map:  34%|███▍      | 829/2425 [00:01<00:01, 825.75 examples/s]Map:  38%|███▊      | 913/2425 [00:01<00:01, 824.96 examples/s]Map:  41%|████      | 997/2425 [00:01<00:01, 825.67 examples/s]Map:  45%|████▌     | 1096/2425 [00:01<00:01, 755.34 examples/s]Map:  49%|████▊     | 1179/2425 [00:01<00:01, 773.33 examples/s]Map:  52%|█████▏    | 1262/2425 [00:01<00:01, 786.81 examples/s]Map:  56%|█████▌    | 1346/2425 [00:01<00:01, 797.28 examples/s]Map:  59%|█████▉    | 1430/2425 [00:01<00:01, 803.68 examples/s]Map:  62%|██████▏   | 1514/2425 [00:01<00:01, 809.41 examples/s]Map:  66%|██████▌   | 1597/2425 [00:01<00:01, 811.77 examples/s]Map:  69%|██████▉   | 1680/2425 [00:02<00:00, 814.64 examples/s]Map:  73%|███████▎  | 1763/2425 [00:02<00:00, 816.67 examples/s]Map:  76%|███████▌  | 1847/2425 [00:02<00:00, 818.63 examples/s]Map:  80%|███████▉  | 1931/2425 [00:02<00:00, 820.00 examples/s]Map:  84%|████████▍ | 2042/2425 [00:02<00:00, 783.43 examples/s]Map:  88%|████████▊ | 2125/2425 [00:02<00:00, 792.63 examples/s]Map:  91%|█████████ | 2208/2425 [00:02<00:00, 799.54 examples/s]Map:  94%|█████████▍| 2290/2425 [00:02<00:00, 804.10 examples/s]Map:  98%|█████████▊| 2374/2425 [00:02<00:00, 809.65 examples/s]Map: 100%|██████████| 2425/2425 [00:03<00:00, 803.65 examples/s]
+[92m[Data Usage]2/25 success.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 81/2425 [00:00<00:02, 793.80 examples/s]Map:   7%|▋         | 163/2425 [00:00<00:02, 804.23 examples/s]Map:  10%|█         | 245/2425 [00:00<00:02, 809.42 examples/s]Map:  13%|█▎        | 327/2425 [00:00<00:02, 810.28 examples/s]Map:  17%|█▋        | 409/2425 [00:00<00:02, 810.76 examples/s]Map:  20%|██        | 491/2425 [00:00<00:02, 811.04 examples/s]Map:  24%|██▎       | 573/2425 [00:00<00:02, 809.91 examples/s]Map:  27%|██▋       | 655/2425 [00:00<00:02, 810.45 examples/s]Map:  30%|███       | 737/2425 [00:00<00:02, 810.81 examples/s]Map:  34%|███▍      | 819/2425 [00:01<00:01, 809.81 examples/s]Map:  37%|███▋      | 901/2425 [00:01<00:01, 811.59 examples/s]Map:  41%|████      | 983/2425 [00:01<00:01, 811.59 examples/s]Map:  45%|████▍     | 1091/2425 [00:01<00:01, 771.02 examples/s]Map:  48%|████▊     | 1173/2425 [00:01<00:01, 783.15 examples/s]Map:  52%|█████▏    | 1255/2425 [00:01<00:01, 791.14 examples/s]Map:  55%|█████▌    | 1337/2425 [00:01<00:01, 795.86 examples/s]Map:  59%|█████▊    | 1419/2425 [00:01<00:01, 799.27 examples/s]Map:  62%|██████▏   | 1501/2425 [00:01<00:01, 804.05 examples/s]Map:  65%|██████▌   | 1584/2425 [00:01<00:01, 806.83 examples/s]Map:  69%|██████▊   | 1666/2425 [00:02<00:00, 809.43 examples/s]Map:  72%|███████▏  | 1748/2425 [00:02<00:00, 810.08 examples/s]Map:  75%|███████▌  | 1830/2425 [00:02<00:00, 810.53 examples/s]Map:  79%|███████▉  | 1912/2425 [00:02<00:00, 810.85 examples/s]Map:  82%|████████▏ | 1994/2425 [00:02<00:00, 812.28 examples/s]Map:  87%|████████▋ | 2103/2425 [00:02<00:00, 776.40 examples/s]Map:  90%|█████████ | 2185/2425 [00:02<00:00, 784.90 examples/s]Map:  93%|█████████▎| 2267/2425 [00:02<00:00, 793.45 examples/s]Map:  97%|█████████▋| 2349/2425 [00:02<00:00, 799.77 examples/s]Map: 100%|██████████| 2425/2425 [00:03<00:00, 799.39 examples/s]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce78ac80] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level s[92m[Data Usage]3/25 success.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 82/2425 [00:00<00:02, 799.66 examples/s]Map:   7%|▋         | 164/2425 [00:00<00:02, 809.00 examples/s]Map:  10%|█         | 246/2425 [00:00<00:02, 812.02 examples/s]Map:  14%|█▎        | 328/2425 [00:00<00:02, 813.45 examples/s]Map:  17%|█▋        | 410/2425 [00:00<00:02, 814.25 examples/s]Map:  20%|██        | 493/2425 [00:00<00:02, 813.96 examples/s]Map:  24%|██▍       | 577/2425 [00:00<00:02, 815.68 examples/s]Map:  27%|██▋       | 660/2425 [00:00<00:02, 816.23 examples/s]Map:  31%|███       | 744/2425 [00:00<00:02, 817.16 examples/s]Map:  34%|███▍      | 827/2425 [00:01<00:01, 818.49 examples/s]Map:  37%|███▋      | 909/2425 [00:01<00:01, 816.39 examples/s]Map:  41%|████      | 991/2425 [00:01<00:01, 816.17 examples/s]Map:  45%|████▌     | 1101/2425 [00:01<00:01, 780.03 examples/s]Map:  49%|████▉     | 1183/2425 [00:01<00:01, 789.72 examples/s]Map:  52%|█████▏    | 1265/2425 [00:01<00:01, 796.97 examples/s]Map:  56%|█████▌    | 1347/2425 [00:01<00:01, 801.16 examples/s]Map:  59%|█████▉    | 1429/2425 [00:01<00:01, 803.04 examples/s]Map:  62%|██████▏   | 1511/2425 [00:01<00:01, 805.54 examples/s]Map:  66%|██████▌   | 1593/2425 [00:01<00:01, 808.52 examples/s]Map:  69%|██████▉   | 1675/2425 [00:02<00:00, 810.63 examples/s]Map:  72%|███████▏  | 1757/2425 [00:02<00:00, 812.12 examples/s]Map:  76%|███████▌  | 1841/2425 [00:02<00:00, 816.67 examples/s]Map:  79%|███████▉  | 1925/2425 [00:02<00:00, 819.85 examples/s]Map:  84%|████████▍ | 2042/2425 [00:02<00:00, 788.44 examples/s]Map:  88%|████████▊ | 2126/2425 [00:02<00:00, 797.81 examples/s]Map:  91%|█████████ | 2210/2425 [00:02<00:00, 804.87 examples/s]Map:  95%|█████████▍| 2293/2425 [00:02<00:00, 809.57 examples/s]Map:  98%|█████████▊| 2377/2425 [00:02<00:00, 812.36 examples/s]Map: 100%|██████████| 2425/2425 [00:03<00:00, 805.66 examples/s]
+[92m[Data Usage]4/25 success.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 81/2425 [00:00<00:02, 789.91 examples/s]Map:   7%|▋         | 163/2425 [00:00<00:02, 804.93 examples/s]Map:  10%|█         | 245/2425 [00:00<00:02, 809.81 examples/s]Map:  14%|█▎        | 328/2425 [00:00<00:02, 812.83 examples/s]Map:  17%|█▋        | 410/2425 [00:00<00:02, 812.38 examples/s]Map:  20%|██        | 492/2425 [00:00<00:02, 813.49 examples/s]Map:  24%|██▎       | 574/2425 [00:00<00:02, 812.88 examples/s]Map:  27%|██▋       | 656/2425 [00:00<00:02, 812.47 examples/s]Map:  30%|███       | 739/2425 [00:00<00:02, 814.03 examples/s]Map:  34%|███▍      | 822/2425 [00:01<00:01, 815.08 examples/s]Map:  37%|███▋      | 905/2425 [00:01<00:01, 815.80 examples/s]Map:  41%|████      | 987/2425 [00:01<00:01, 815.76 examples/s]Map:  45%|████▌     | 1095/2425 [00:01<00:01, 774.57 examples/s]Map:  49%|████▊     | 1177/2425 [00:01<00:01, 785.74 examples/s]Map:  52%|█████▏    | 1259/2425 [00:01<00:01, 793.00 examples/s]Map:  55%|█████▌    | 1341/2425 [00:01<00:01, 799.47 examples/s]Map:  59%|█████▊    | 1423/2425 [00:01<00:01, 804.15 examples/s]Map:  62%|██████▏   | 1506/2425 [00:01<00:01, 808.07 examples/s]Map:  65%|██████▌   | 1588/2425 [00:01<00:01, 810.30 examples/s]Map:  69%|██████▉   | 1671/2425 [00:02<00:00, 812.42 examples/s]Map:  72%|███████▏  | 1753/2425 [00:02<00:00, 813.38 examples/s]Map:  76%|███████▌  | 1835/2425 [00:02<00:00, 814.06 examples/s]Map:  79%|███████▉  | 1918/2425 [00:02<00:00, 815.07 examples/s]Map:  82%|████████▏ | 2000/2425 [00:02<00:00, 777.02 examples/s]Map:  86%|████████▌ | 2083/2425 [00:02<00:00, 788.77 examples/s]Map:  89%|████████▉ | 2165/2425 [00:02<00:00, 795.45 examples/s]Map:  93%|█████████▎| 2247/2425 [00:02<00:00, 801.38 examples/s]Map:  96%|█████████▌| 2329/2425 [00:02<00:00, 804.41 examples/s]Map: 100%|█████████▉| 2413/2425 [00:02<00:00, 810.04 examples/s]Map: 100%|██████████| 2425/2425 [00:03<00:00, 802.58 examples/s]
+elected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce78d5c0] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce786a80] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce78ac80] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1[92m[Data Usage]5/25 success.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 82/2425 [00:00<00:02, 803.60 examples/s]Map:   7%|▋         | 165/2425 [00:00<00:02, 811.72 examples/s]Map:  10%|█         | 249/2425 [00:00<00:02, 816.97 examples/s]Map:  14%|█▎        | 333/2425 [00:00<00:02, 821.03 examples/s]Map:  17%|█▋        | 416/2425 [00:00<00:02, 821.20 examples/s]Map:  21%|██        | 499/2425 [00:00<00:02, 821.30 examples/s]Map:  24%|██▍       | 582/2425 [00:00<00:02, 820.03 examples/s]Map:  27%|██▋       | 666/2425 [00:00<00:02, 821.05 examples/s]Map:  31%|███       | 749/2425 [00:00<00:02, 821.19 examples/s]Map:  34%|███▍      | 832/2425 [00:01<00:01, 820.03 examples/s]Map:  38%|███▊      | 916/2425 [00:01<00:01, 821.00 examples/s]Map:  41%|████      | 1000/2425 [00:01<00:01, 780.62 examples/s]Map:  45%|████▍     | 1083/2425 [00:01<00:01, 791.36 examples/s]Map:  48%|████▊     | 1166/2425 [00:01<00:01, 800.19 examples/s]Map:  52%|█████▏    | 1250/2425 [00:01<00:01, 808.22 examples/s]Map:  55%|█████▍    | 1333/2425 [00:01<00:01, 810.96 examples/s]Map:  58%|█████▊    | 1417/2425 [00:01<00:01, 815.82 examples/s]Map:  62%|██████▏   | 1501/2425 [00:01<00:01, 819.24 examples/s]Map:  65%|██████▌   | 1584/2425 [00:01<00:01, 819.92 examples/s]Map:  69%|██████▉   | 1668/2425 [00:02<00:00, 820.90 examples/s]Map:  72%|███████▏  | 1751/2425 [00:02<00:00, 821.08 examples/s]Map:  76%|███████▌  | 1834/2425 [00:02<00:00, 821.21 examples/s]Map:  79%|███████▉  | 1918/2425 [00:02<00:00, 821.81 examples/s]Map:  84%|████████▍ | 2041/2425 [00:02<00:00, 786.79 examples/s]Map:  88%|████████▊ | 2125/2425 [00:02<00:00, 796.44 examples/s]Map:  91%|█████████ | 2208/2425 [00:02<00:00, 803.28 examples/s]Map:  95%|█████████▍| 2292/2425 [00:02<00:00, 808.91 examples/s]Map:  98%|█████████▊| 2375/2425 [00:02<00:00, 812.50 examples/s]Map: 100%|██████████| 2425/2425 [00:02<00:00, 809.31 examples/s]
+
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce786240] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce78a440] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce78b4c0] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key f[92m[Data Usage]6/25 success.[0m
+Start Recording!!!
+Episode failed!
+Stop Recording!!!
+[91m[Data Usage]7/25 fail.[0m
+Start Recording!!!
+Episode failed!
+Stop Recording!!!
+[91m[Data Usage]8/25 fail.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 82/2425 [00:00<00:02, 795.77 examples/s]Map:   7%|▋         | 164/2425 [00:00<00:02, 805.00 examples/s]Map:  10%|█         | 246/2425 [00:00<00:02, 808.00 examples/s]Map:  14%|█▎        | 329/2425 [00:00<00:02, 813.32 examples/s]Map:  17%|█▋        | 412/2425 [00:00<00:02, 814.80 examples/s]Map:  20%|██        | 496/2425 [00:00<00:02, 817.67 examples/s]Map:  24%|██▍       | 579/2425 [00:00<00:02, 817.59 examples/s]Map:  27%|██▋       | 662/2425 [00:00<00:02, 817.54 examples/s]Map:  31%|███       | 744/2425 [00:00<00:02, 815.69 examples/s]Map:  34%|███▍      | 826/2425 [00:01<00:01, 815.68 examples/s]Map:  37%|███▋      | 908/2425 [00:01<00:01, 815.67 examples/s]Map:  41%|████      | 991/2425 [00:01<00:01, 817.44 examples/s]Map:  45%|████▌     | 1101/2425 [00:01<00:01, 778.73 examples/s]Map:  49%|████▉     | 1185/2425 [00:01<00:01, 789.87 examples/s]Map:  52%|█████▏    | 1268/2425 [00:01<00:01, 798.71 examples/s]Map:  56%|█████▌    | 1352/2425 [00:01<00:01, 805.75 examples/s]Map:  59%|█████▉    | 1436/2425 [00:01<00:01, 810.83 examples/s]Map:  63%|██████▎   | 1520/2425 [00:01<00:01, 814.46 examples/s]Map:  66%|██████▌   | 1603/2425 [00:01<00:01, 816.53 examples/s]Map:  69%|██████▉   | 1685/2425 [00:02<00:00, 816.27 examples/s]Map:  73%|███████▎  | 1768/2425 [00:02<00:00, 816.62 examples/s]Map:  76%|███████▋  | 1850/2425 [00:02<00:00, 816.33 examples/s]Map:  80%|███████▉  | 1932/2425 [00:02<00:00, 816.13 examples/s]Map:  84%|████████▍ | 2043/2425 [00:02<00:00, 781.92 examples/s]Map:  88%|████████▊ | 2127/2425 [00:02<00:00, 795.31 examples/s]Map:  91%|█████████ | 2210/2425 [00:02<00:00, 802.61 examples/s]Map:  95%|█████████▍| 2294/2425 [00:02<00:00, 810.81 examples/s]Map:  98%|█████████▊| 2378/2425 [00:02<00:00, 814.42 examples/s]Map: 100%|██████████| 2425/2425 [00:03<00:00, 806.74 examples/s]
+[92m[Data Usage]9/25 success.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 83/2425 [00:00<00:02, 801.44 examples/s]Map:   7%|▋         | 167/2425 [00:00<00:02, 814.23 examples/s]Map:  10%|█         | 251/2425 [00:00<00:02, 820.15 examples/s]Map:  14%|█▍        | 335/2425 [00:00<00:02, 824.56 examples/s]Map:  17%|█▋        | 419/2425 [00:00<00:02, 825.54 examples/s]Map:  21%|██        | 503/2425 [00:00<00:02, 828.92 examples/s]Map:  24%|██▍       | 587/2425 [00:00<00:02, 829.73 examples/s]Map:  28%|██▊       | 671/2425 [00:00<00:02, 828.95 examples/s]Map:  31%|███       | 755/2425 [00:00<00:02, 829.71 examples/s]Map:  35%|███▍      | 839/2425 [00:01<00:01, 828.96 examples/s]Map:  38%|███▊      | 923/2425 [00:01<00:01, 828.44 examples/s]Map:  43%|████▎     | 1042/2425 [00:01<00:01, 790.12 examples/s]Map:  46%|████▋     | 1126/2425 [00:01<00:01, 800.12 examples/s]Map:  50%|████▉     | 1210/2425 [00:01<00:01, 807.67 examples/s]Map:  53%|█████▎    | 1294/2425 [00:01<00:01, 813.24 examples/s]Map:  57%|█████▋    | 1378/2425 [00:01<00:01, 816.12 examples/s]Map:  60%|██████    | 1462/2425 [00:01<00:01, 820.56 examples/s]Map:  64%|██████▍   | 1546/2425 [00:01<00:01, 823.74 examples/s]Map:  67%|██████▋   | 1630/2425 [00:01<00:00, 824.79 examples/s]Map:  71%|███████   | 1714/2425 [00:02<00:00, 825.53 examples/s]Map:  74%|███████▍  | 1798/2425 [00:02<00:00, 826.05 examples/s]Map:  78%|███████▊  | 1882/2425 [00:02<00:00, 826.42 examples/s]Map:  81%|████████  | 1965/2425 [00:02<00:00, 824.95 examples/s]Map:  86%|████████▌ | 2082/2425 [00:02<00:00, 788.51 examples/s]Map:  89%|████████▉ | 2165/2425 [00:02<00:00, 795.20 examples/s]Map:  93%|█████████▎| 2247/2425 [00:02<00:00, 800.82 examples/s]Map:  96%|█████████▌| 2330/2425 [00:02<00:00, 805.53 examples/s]Map: 100%|█████████▉| 2413/2425 [00:02<00:00, 807.81 examples/s]Map: 100%|██████████| 2425/2425 [00:02<00:00, 812.72 examples/s]
+rame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce78d5c0] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce786240] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce78d5c0] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: --------------[92m[Data Usage]10/25 success.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 82/2425 [00:00<00:02, 795.76 examples/s]Map:   7%|▋         | 164/2425 [00:00<00:02, 807.35 examples/s]Map:  10%|█         | 246/2425 [00:00<00:02, 811.12 examples/s]Map:  14%|█▎        | 328/2425 [00:00<00:02, 812.90 examples/s]Map:  17%|█▋        | 410/2425 [00:00<00:02, 813.90 examples/s]Map:  20%|██        | 493/2425 [00:00<00:02, 815.10 examples/s]Map:  24%|██▍       | 577/2425 [00:00<00:02, 817.77 examples/s]Map:  27%|██▋       | 660/2425 [00:00<00:02, 816.37 examples/s]Map:  31%|███       | 743/2425 [00:00<00:02, 816.70 examples/s]Map:  34%|███▍      | 826/2425 [00:01<00:01, 815.68 examples/s]Map:  37%|███▋      | 909/2425 [00:01<00:01, 816.22 examples/s]Map:  41%|████      | 993/2425 [00:01<00:01, 818.35 examples/s]Map:  45%|████▌     | 1103/2425 [00:01<00:01, 777.44 examples/s]Map:  49%|████▉     | 1186/2425 [00:01<00:01, 788.32 examples/s]Map:  52%|█████▏    | 1269/2425 [00:01<00:01, 796.47 examples/s]Map:  56%|█████▌    | 1352/2425 [00:01<00:01, 802.46 examples/s]Map:  59%|█████▉    | 1435/2425 [00:01<00:01, 806.80 examples/s]Map:  63%|██████▎   | 1518/2425 [00:01<00:01, 809.91 examples/s]Map:  66%|██████▌   | 1602/2425 [00:01<00:01, 812.66 examples/s]Map:  69%|██████▉   | 1684/2425 [00:02<00:00, 813.54 examples/s]Map:  73%|███████▎  | 1766/2425 [00:02<00:00, 812.96 examples/s]Map:  76%|███████▌  | 1849/2425 [00:02<00:00, 814.30 examples/s]Map:  80%|███████▉  | 1932/2425 [00:02<00:00, 815.24 examples/s]Map:  84%|████████▍ | 2044/2425 [00:02<00:00, 783.03 examples/s]Map:  88%|████████▊ | 2128/2425 [00:02<00:00, 793.95 examples/s]Map:  91%|█████████ | 2210/2425 [00:02<00:00, 799.96 examples/s]Map:  95%|█████████▍| 2293/2425 [00:02<00:00, 804.94 examples/s]Map:  98%|█████████▊| 2376/2425 [00:02<00:00, 808.56 examples/s]Map: 100%|██████████| 2425/2425 [00:03<00:00, 804.72 examples/s]
+[92m[Data Usage]11/25 success.[0m
+Start Recording!!!
+Episode failed!
+Stop Recording!!!
+[91m[Data Usage]12/25 fail.[0m
+Start Recording!!!
+Episode failed!
+Stop Recording!!!
+[91m[Data Usage]13/25 fail.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 83/2425 [00:00<00:02, 801.56 examples/s]Map:   7%|▋         | 166/2425 [00:00<00:02, 810.82 examples/s]Map:  10%|█         | 250/2425 [00:00<00:02, 816.46 examples/s]Map:  14%|█▎        | 333/2425 [00:00<00:02, 818.44 examples/s]Map:  17%|█▋        | 416/2425 [00:00<00:02, 819.53 examples/s]Map:  21%|██        | 499/2425 [00:00<00:02, 820.20 examples/s]Map:  24%|██▍       | 583/2425 [00:00<00:02, 821.19 examples/s]Map:  28%|██▊       | 667/2425 [00:00<00:02, 821.83 examples/s]Map:  31%|███       | 751/2425 [00:00<00:02, 822.26 examples/s]Map:  34%|███▍      | 835/2425 [00:01<00:01, 823.81 examples/s]Map:  40%|███▉      | 959/2425 [00:01<00:01, 821.04 examples/s]Map:  45%|████▍     | 1082/2425 [00:01<00:01, 788.79 examples/s]Map:  48%|████▊     | 1165/2425 [00:01<00:01, 795.95 examples/s]Map:  51%|█████▏    | 1248/2425 [00:01<00:01, 802.66 examples/s]Map:  55%|█████▍    | 1332/2425 [00:01<00:01, 808.30 examples/s]Map:  58%|█████▊    | 1416/2425 [00:01<00:01, 813.63 examples/s]Map:  62%|██████▏   | 1500/2425 [00:01<00:01, 816.38 examples/s]Map:  65%|██████▌   | 1583/2425 [00:01<00:01, 817.86 examples/s]Map:  69%|██████▊   | 1666/2425 [00:02<00:00, 818.92 examples/s]Map:  72%|███████▏  | 1749/2425 [00:02<00:00, 819.68 examples/s]Map:  76%|███████▌  | 1833/2425 [00:02<00:00, 821.94 examples/s]Map:  79%|███████▉  | 1917/2425 [00:02<00:00, 822.32 examples/s]Map:  82%|████████▏ | 2000/2425 [00:02<00:00, 786.04 examples/s]Map:  86%|████████▌ | 2082/2425 [00:02<00:00, 793.42 examples/s]Map:  89%|████████▉ | 2166/2425 [00:02<00:00, 802.18 examples/s]Map:  93%|█████████▎| 2249/2425 [00:02<00:00, 806.68 examples/s]Map:  96%|█████████▌| 2333/2425 [00:02<00:00, 811.59 examples/s]Map: 100%|█████████▉| 2417/2425 [00:02<00:00, 815.05 examples/s]Map: 100%|██████████| 2425/2425 [00:02<00:00, 809.58 examples/s]
+-----------------------------
+[mp4 @ 000002b2ce786a80] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce789680] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce786500] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce789680] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[in[92m[Data Usage]14/25 success.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 81/2425 [00:00<00:02, 797.73 examples/s]Map:   7%|▋         | 164/2425 [00:00<00:02, 811.68 examples/s]Map:  10%|█         | 248/2425 [00:00<00:02, 815.12 examples/s]Map:  14%|█▎        | 332/2425 [00:00<00:02, 818.32 examples/s]Map:  17%|█▋        | 416/2425 [00:00<00:02, 821.54 examples/s]Map:  21%|██        | 500/2425 [00:00<00:02, 820.73 examples/s]Map:  24%|██▍       | 584/2425 [00:00<00:02, 821.54 examples/s]Map:  28%|██▊       | 667/2425 [00:00<00:02, 821.53 examples/s]Map:  31%|███       | 751/2425 [00:00<00:02, 820.78 examples/s]Map:  34%|███▍      | 834/2425 [00:01<00:01, 821.00 examples/s]Map:  38%|███▊      | 918/2425 [00:01<00:01, 821.68 examples/s]Map:  43%|████▎     | 1042/2425 [00:01<00:01, 783.91 examples/s]Map:  46%|████▋     | 1125/2425 [00:01<00:01, 793.84 examples/s]Map:  50%|████▉     | 1208/2425 [00:01<00:01, 800.33 examples/s]Map:  53%|█████▎    | 1292/2425 [00:01<00:01, 805.68 examples/s]Map:  57%|█████▋    | 1376/2425 [00:01<00:01, 810.72 examples/s]Map:  60%|██████    | 1458/2425 [00:01<00:01, 812.14 examples/s]Map:  64%|██████▎   | 1542/2425 [00:01<00:01, 815.40 examples/s]Map:  67%|██████▋   | 1625/2425 [00:02<00:00, 817.19 examples/s]Map:  70%|███████   | 1708/2425 [00:02<00:00, 818.47 examples/s]Map:  74%|███████▍  | 1792/2425 [00:02<00:00, 819.88 examples/s]Map:  77%|███████▋  | 1875/2425 [00:02<00:00, 820.36 examples/s]Map:  81%|████████  | 1959/2425 [00:02<00:00, 820.00 examples/s]Map:  84%|████████▍ | 2042/2425 [00:02<00:00, 782.21 examples/s]Map:  88%|████████▊ | 2126/2425 [00:02<00:00, 794.12 examples/s]Map:  91%|█████████ | 2209/2425 [00:02<00:00, 802.09 examples/s]Map:  95%|█████████▍| 2293/2425 [00:02<00:00, 808.34 examples/s]Map:  98%|█████████▊| 2377/2425 [00:02<00:00, 812.76 examples/s]Map: 100%|██████████| 2425/2425 [00:02<00:00, 808.63 examples/s]
+fo]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce785a00] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce78a180] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce789680] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPC[92m[Data Usage]15/25 success.[0m
+Start Recording!!!
+Episode failed!
+Stop Recording!!!
+[91m[Data Usage]16/25 fail.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 81/2425 [00:00<00:02, 786.06 examples/s]Map:   7%|▋         | 163/2425 [00:00<00:02, 798.64 examples/s]Map:  10%|█         | 245/2425 [00:00<00:02, 804.52 examples/s]Map:  13%|█▎        | 327/2425 [00:00<00:02, 807.31 examples/s]Map:  17%|█▋        | 409/2425 [00:00<00:02, 808.85 examples/s]Map:  20%|██        | 491/2425 [00:00<00:02, 807.06 examples/s]Map:  24%|██▎       | 573/2425 [00:00<00:02, 807.23 examples/s]Map:  27%|██▋       | 655/2425 [00:00<00:02, 807.34 examples/s]Map:  30%|███       | 737/2425 [00:00<00:02, 808.67 examples/s]Map:  34%|███▍      | 819/2425 [00:01<00:01, 808.33 examples/s]Map:  37%|███▋      | 901/2425 [00:01<00:01, 808.10 examples/s]Map:  41%|████      | 983/2425 [00:01<00:01, 807.94 examples/s]Map:  45%|████▍     | 1091/2425 [00:01<00:01, 768.92 examples/s]Map:  48%|████▊     | 1173/2425 [00:01<00:01, 780.54 examples/s]Map:  52%|█████▏    | 1255/2425 [00:01<00:01, 788.14 examples/s]Map:  55%|█████▌    | 1337/2425 [00:01<00:01, 793.71 examples/s]Map:  58%|█████▊    | 1418/2425 [00:01<00:01, 796.02 examples/s]Map:  62%|██████▏   | 1500/2425 [00:01<00:01, 799.41 examples/s]Map:  65%|██████▌   | 1582/2425 [00:01<00:01, 801.83 examples/s]Map:  69%|██████▊   | 1664/2425 [00:02<00:00, 803.53 examples/s]Map:  72%|███████▏  | 1746/2425 [00:02<00:00, 803.56 examples/s]Map:  75%|███████▌  | 1828/2425 [00:02<00:00, 803.57 examples/s]Map:  79%|███████▉  | 1910/2425 [00:02<00:00, 804.77 examples/s]Map:  82%|████████▏ | 1992/2425 [00:02<00:00, 806.80 examples/s]Map:  87%|████████▋ | 2102/2425 [00:02<00:00, 774.75 examples/s]Map:  90%|█████████ | 2184/2425 [00:02<00:00, 783.67 examples/s]Map:  93%|█████████▎| 2266/2425 [00:02<00:00, 791.44 examples/s]Map:  97%|█████████▋| 2348/2425 [00:02<00:00, 796.05 examples/s]Map: 100%|██████████| 2425/2425 [00:03<00:00, 795.83 examples/s]
+[92m[Data Usage]17/25 success.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 82/2425 [00:00<00:02, 803.60 examples/s]Map:   7%|▋         | 166/2425 [00:00<00:02, 815.13 examples/s]Map:  10%|█         | 250/2425 [00:00<00:02, 820.66 examples/s]Map:  14%|█▍        | 334/2425 [00:00<00:02, 821.67 examples/s]Map:  17%|█▋        | 418/2425 [00:00<00:02, 823.69 examples/s]Map:  21%|██        | 502/2425 [00:00<00:02, 823.52 examples/s]Map:  24%|██▍       | 586/2425 [00:00<00:02, 823.42 examples/s]Map:  28%|██▊       | 670/2425 [00:00<00:02, 823.35 examples/s]Map:  31%|███       | 753/2425 [00:00<00:02, 822.77 examples/s]Map:  34%|███▍      | 836/2425 [00:01<00:01, 821.13 examples/s]Map:  38%|███▊      | 920/2425 [00:01<00:01, 820.52 examples/s]Map:  43%|████▎     | 1041/2425 [00:01<00:01, 781.67 examples/s]Map:  46%|████▋     | 1125/2425 [00:01<00:01, 791.73 examples/s]Map:  50%|████▉     | 1209/2425 [00:01<00:01, 800.42 examples/s]Map:  53%|█████▎    | 1292/2425 [00:01<00:01, 805.22 examples/s]Map:  57%|█████▋    | 1374/2425 [00:01<00:01, 808.19 examples/s]Map:  60%|██████    | 1457/2425 [00:01<00:01, 812.06 examples/s]Map:  64%|██████▎   | 1540/2425 [00:01<00:01, 814.82 examples/s]Map:  67%|██████▋   | 1623/2425 [00:01<00:00, 816.79 examples/s]Map:  70%|███████   | 1705/2425 [00:02<00:00, 816.46 examples/s]Map:  74%|███████▍  | 1789/2425 [00:02<00:00, 818.48 examples/s]Map:  77%|███████▋  | 1871/2425 [00:02<00:00, 815.22 examples/s]Map:  81%|████████  | 1955/2425 [00:02<00:00, 817.62 examples/s]Map:  85%|████████▌ | 2067/2425 [00:02<00:00, 786.52 examples/s]Map:  89%|████████▊ | 2151/2425 [00:02<00:00, 797.58 examples/s]Map:  92%|█████████▏| 2235/2425 [00:02<00:00, 805.87 examples/s]Map:  96%|█████████▌| 2318/2425 [00:02<00:00, 810.31 examples/s]Map:  99%|█████████▉| 2402/2425 [00:02<00:00, 816.40 examples/s]Map: 100%|██████████| 2425/2425 [00:02<00:00, 809.31 examples/s]
+S 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce785a00] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce78d5c0] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce789680] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [[92m[Data Usage]18/25 success.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 83/2425 [00:00<00:02, 805.47 examples/s]Map:   7%|▋         | 167/2425 [00:00<00:02, 815.86 examples/s]Map:  10%|█         | 251/2425 [00:00<00:02, 821.05 examples/s]Map:  14%|█▍        | 334/2425 [00:00<00:02, 821.22 examples/s]Map:  17%|█▋        | 417/2425 [00:00<00:02, 819.86 examples/s]Map:  21%|██        | 501/2425 [00:00<00:02, 821.00 examples/s]Map:  24%|██▍       | 585/2425 [00:00<00:02, 821.72 examples/s]Map:  28%|██▊       | 669/2425 [00:00<00:02, 823.49 examples/s]Map:  31%|███       | 753/2425 [00:00<00:02, 823.40 examples/s]Map:  34%|███▍      | 836/2425 [00:01<00:01, 822.81 examples/s]Map:  38%|███▊      | 919/2425 [00:01<00:01, 822.41 examples/s]Map:  43%|████▎     | 1042/2425 [00:01<00:01, 783.73 examples/s]Map:  46%|████▋     | 1126/2425 [00:01<00:01, 795.31 examples/s]Map:  50%|████▉     | 1210/2425 [00:01<00:01, 804.11 examples/s]Map:  53%|█████▎    | 1293/2425 [00:01<00:01, 809.00 examples/s]Map:  57%|█████▋    | 1377/2425 [00:01<00:01, 811.95 examples/s]Map:  60%|██████    | 1461/2425 [00:01<00:01, 816.40 examples/s]Map:  64%|██████▎   | 1545/2425 [00:01<00:01, 819.60 examples/s]Map:  67%|██████▋   | 1629/2425 [00:01<00:00, 820.66 examples/s]Map:  71%|███████   | 1713/2425 [00:02<00:00, 821.42 examples/s]Map:  74%|███████▍  | 1797/2425 [00:02<00:00, 821.95 examples/s]Map:  79%|███████▉  | 1921/2425 [00:02<00:00, 821.02 examples/s]Map:  84%|████████▍ | 2041/2425 [00:02<00:00, 788.69 examples/s]Map:  88%|████████▊ | 2125/2425 [00:02<00:00, 798.31 examples/s]Map:  91%|█████████ | 2208/2425 [00:02<00:00, 804.38 examples/s]Map:  95%|█████████▍| 2292/2425 [00:02<00:00, 810.63 examples/s]Map:  98%|█████████▊| 2375/2425 [00:02<00:00, 814.80 examples/s]Map: 100%|██████████| 2425/2425 [00:02<00:00, 810.54 examples/s]
+config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce78b4c0] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce7872c0] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce78b780] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[in[92m[Data Usage]19/25 success.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 83/2425 [00:00<00:02, 809.42 examples/s]Map:   7%|▋         | 166/2425 [00:00<00:02, 816.48 examples/s]Map:  10%|█         | 250/2425 [00:00<00:02, 821.41 examples/s]Map:  14%|█▎        | 333/2425 [00:00<00:02, 819.84 examples/s]Map:  17%|█▋        | 417/2425 [00:00<00:02, 822.52 examples/s]Map:  21%|██        | 501/2425 [00:00<00:02, 822.75 examples/s]Map:  24%|██▍       | 585/2425 [00:00<00:02, 824.23 examples/s]Map:  28%|██▊       | 669/2425 [00:00<00:02, 823.90 examples/s]Map:  31%|███       | 753/2425 [00:00<00:02, 823.68 examples/s]Map:  34%|███▍      | 836/2425 [00:01<00:01, 821.76 examples/s]Map:  38%|███▊      | 920/2425 [00:01<00:01, 823.45 examples/s]Map:  43%|████▎     | 1042/2425 [00:01<00:01, 784.84 examples/s]Map:  46%|████▋     | 1126/2425 [00:01<00:01, 796.15 examples/s]Map:  50%|████▉     | 1209/2425 [00:01<00:01, 803.11 examples/s]Map:  53%|█████▎    | 1292/2425 [00:01<00:01, 808.29 examples/s]Map:  57%|█████▋    | 1376/2425 [00:01<00:01, 812.60 examples/s]Map:  60%|██████    | 1459/2425 [00:01<00:01, 815.18 examples/s]Map:  64%|██████▎   | 1543/2425 [00:01<00:01, 818.74 examples/s]Map:  67%|██████▋   | 1627/2425 [00:01<00:00, 820.07 examples/s]Map:  71%|███████   | 1711/2425 [00:02<00:00, 822.21 examples/s]Map:  74%|███████▍  | 1794/2425 [00:02<00:00, 822.00 examples/s]Map:  77%|███████▋  | 1878/2425 [00:02<00:00, 823.57 examples/s]Map:  81%|████████  | 1961/2425 [00:02<00:00, 822.96 examples/s]Map:  86%|████████▌ | 2084/2425 [00:02<00:00, 790.43 examples/s]Map:  89%|████████▉ | 2168/2425 [00:02<00:00, 798.10 examples/s]Map:  93%|█████████▎| 2251/2425 [00:02<00:00, 804.48 examples/s]Map:  96%|█████████▋| 2335/2425 [00:02<00:00, 810.90 examples/s]Map: 100%|█████████▉| 2419/2425 [00:02<00:00, 814.44 examples/s]Map: 100%|██████████| 2425/2425 [00:02<00:00, 811.08 examples/s]
+[92m[Data Usage]20/25 success.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 82/2425 [00:00<00:02, 803.61 examples/s]Map:   7%|▋         | 165/2425 [00:00<00:02, 811.72 examples/s]Map:  10%|█         | 248/2425 [00:00<00:02, 816.17 examples/s]Map:  14%|█▎        | 332/2425 [00:00<00:02, 818.96 examples/s]Map:  17%|█▋        | 416/2425 [00:00<00:02, 820.49 examples/s]Map:  22%|██▏       | 540/2425 [00:00<00:02, 820.09 examples/s]Map:  26%|██▌       | 623/2425 [00:00<00:02, 820.50 examples/s]Map:  31%|███       | 747/2425 [00:00<00:02, 819.09 examples/s]Map:  34%|███▍      | 830/2425 [00:01<00:01, 819.73 examples/s]Map:  38%|███▊      | 914/2425 [00:01<00:01, 820.70 examples/s]Map:  42%|████▏     | 1021/2425 [00:01<00:01, 779.49 examples/s]Map:  46%|████▌     | 1104/2425 [00:01<00:01, 790.50 examples/s]Map:  49%|████▉     | 1187/2425 [00:01<00:01, 798.94 examples/s]Map:  52%|█████▏    | 1270/2425 [00:01<00:01, 805.25 examples/s]Map:  56%|█████▌    | 1353/2425 [00:01<00:01, 808.75 examples/s]Map:  59%|█████▉    | 1436/2425 [00:01<00:01, 812.44 examples/s]Map:  63%|██████▎   | 1520/2425 [00:01<00:01, 816.80 examples/s]Map:  66%|██████▌   | 1603/2425 [00:01<00:01, 818.18 examples/s]Map:  70%|██████▉   | 1686/2425 [00:02<00:00, 819.16 examples/s]Map:  73%|███████▎  | 1770/2425 [00:02<00:00, 821.58 examples/s]Map:  76%|███████▋  | 1853/2425 [00:02<00:00, 821.56 examples/s]Map:  80%|███████▉  | 1936/2425 [00:02<00:00, 821.54 examples/s]Map:  84%|████████▍ | 2046/2425 [00:02<00:00, 784.71 examples/s]Map:  88%|████████▊ | 2130/2425 [00:02<00:00, 796.29 examples/s]Map:  91%|█████████▏| 2213/2425 [00:02<00:00, 802.20 examples/s]Map:  95%|█████████▍| 2297/2425 [00:02<00:00, 808.22 examples/s]Map:  98%|█████████▊| 2380/2425 [00:02<00:00, 812.05 examples/s]Map: 100%|██████████| 2425/2425 [00:03<00:00, 808.09 examples/s]
+fo]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce78d5c0] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce78a440] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce78d5c0] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sha[92m[Data Usage]21/25 success.[0m
+Start Recording!!!
+Episode failed!
+Stop Recording!!!
+[91m[Data Usage]22/25 fail.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 81/2425 [00:00<00:02, 789.91 examples/s]Map:   7%|▋         | 163/2425 [00:00<00:02, 800.26 examples/s]Map:  10%|█         | 245/2425 [00:00<00:02, 807.21 examples/s]Map:  13%|█▎        | 327/2425 [00:00<00:02, 808.96 examples/s]Map:  17%|█▋        | 409/2425 [00:00<00:02, 809.91 examples/s]Map:  20%|██        | 491/2425 [00:00<00:02, 810.49 examples/s]Map:  24%|██▎       | 573/2425 [00:00<00:02, 812.17 examples/s]Map:  27%|██▋       | 656/2425 [00:00<00:02, 812.57 examples/s]Map:  30%|███       | 738/2425 [00:00<00:02, 813.53 examples/s]Map:  34%|███▍      | 820/2425 [00:01<00:01, 812.93 examples/s]Map:  37%|███▋      | 902/2425 [00:01<00:01, 813.76 examples/s]Map:  41%|████      | 984/2425 [00:01<00:01, 811.87 examples/s]Map:  45%|████▌     | 1092/2425 [00:01<00:01, 774.24 examples/s]Map:  48%|████▊     | 1174/2425 [00:01<00:01, 784.46 examples/s]Map:  52%|█████▏    | 1256/2425 [00:01<00:01, 792.08 examples/s]Map:  55%|█████▌    | 1338/2425 [00:01<00:01, 798.81 examples/s]Map:  59%|█████▊    | 1420/2425 [00:01<00:01, 801.37 examples/s]Map:  62%|██████▏   | 1502/2425 [00:01<00:01, 803.20 examples/s]Map:  65%|██████▌   | 1584/2425 [00:01<00:01, 806.86 examples/s]Map:  69%|██████▊   | 1666/2425 [00:02<00:00, 809.46 examples/s]Map:  72%|███████▏  | 1748/2425 [00:02<00:00, 811.30 examples/s]Map:  76%|███████▌  | 1831/2425 [00:02<00:00, 813.14 examples/s]Map:  79%|███████▉  | 1913/2425 [00:02<00:00, 813.89 examples/s]Map:  82%|████████▏ | 1995/2425 [00:02<00:00, 814.42 examples/s]Map:  87%|████████▋ | 2105/2425 [00:02<00:00, 778.23 examples/s]Map:  90%|█████████ | 2187/2425 [00:02<00:00, 787.28 examples/s]Map:  94%|█████████▎| 2269/2425 [00:02<00:00, 795.17 examples/s]Map:  97%|█████████▋| 2353/2425 [00:02<00:00, 802.09 examples/s]Map: 100%|██████████| 2425/2425 [00:03<00:00, 800.72 examples/s]
+[92m[Data Usage]23/25 success.[0m
+Start Recording!!!
+Episode success!
+Stop Recording!!!
+Map:   0%|          | 0/2425 [00:00<?, ? examples/s]Map:   3%|▎         | 82/2425 [00:00<00:02, 799.66 examples/s]Map:   7%|▋         | 165/2425 [00:00<00:02, 812.43 examples/s]Map:  10%|█         | 247/2425 [00:00<00:02, 813.89 examples/s]Map:  14%|█▎        | 331/2425 [00:00<00:02, 817.59 examples/s]Map:  17%|█▋        | 414/2425 [00:00<00:02, 818.99 examples/s]Map:  20%|██        | 496/2425 [00:00<00:02, 817.86 examples/s]Map:  24%|██▍       | 579/2425 [00:00<00:02, 819.05 examples/s]Map:  27%|██▋       | 662/2425 [00:00<00:02, 819.83 examples/s]Map:  31%|███       | 745/2425 [00:00<00:02, 819.08 examples/s]Map:  34%|███▍      | 828/2425 [00:01<00:01, 818.57 examples/s]Map:  38%|███▊      | 911/2425 [00:01<00:01, 818.22 examples/s]Map:  41%|████      | 994/2425 [00:01<00:01, 817.98 examples/s]Map:  45%|████▍     | 1087/2425 [00:01<00:01, 738.01 examples/s]Map:  48%|████▊     | 1170/2425 [00:01<00:01, 759.76 examples/s]Map:  52%|█████▏    | 1254/2425 [00:01<00:01, 777.66 examples/s]Map:  55%|█████▌    | 1337/2425 [00:01<00:01, 790.17 examples/s]Map:  59%|█████▊    | 1421/2425 [00:01<00:01, 800.95 examples/s]Map:  62%|██████▏   | 1505/2425 [00:01<00:01, 807.50 examples/s]Map:  65%|██████▌   | 1588/2425 [00:01<00:01, 811.61 examples/s]Map:  69%|██████▉   | 1672/2425 [00:02<00:00, 813.87 examples/s]Map:  72%|███████▏  | 1756/2425 [00:02<00:00, 817.86 examples/s]Map:  76%|███████▌  | 1840/2425 [00:02<00:00, 820.66 examples/s]Map:  79%|███████▉  | 1924/2425 [00:02<00:00, 821.43 examples/s]Map:  84%|████████▍ | 2042/2425 [00:02<00:00, 787.03 examples/s]Map:  88%|████████▊ | 2125/2425 [00:02<00:00, 796.19 examples/s]Map:  91%|█████████ | 2209/2425 [00:02<00:00, 803.68 examples/s]Map:  95%|█████████▍| 2293/2425 [00:02<00:00, 810.35 examples/s]Map:  98%|█████████▊| 2377/2425 [00:02<00:00, 814.06 examples/s]Map: 100%|██████████| 2425/2425 [00:03<00:00, 802.18 examples/s]
+rpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce786240] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce78d5c0] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce789680] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 15.1.0	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:17:54
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 161
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+[mp4 @ 000002b2ce789680] Starting second pass: moving the moov atom to the beginning of the file
+Svt[info]: -----------------------[92m[Data Usage]24/25 success.[0m
+Start Recording!!!
+Episode failed!
+Stop Recording!!!
+Completed all 25 episodes. Exiting the app.
+[91m[Data Usage]25/25 fail.[0m
+EXIT=0

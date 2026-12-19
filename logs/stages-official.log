@@ -1,0 +1,5 @@
+Mon Dec  7 16:31:10     2026 start toyblocks-v2-official-s01 (layout official, 25 attempts, seed 1101)
+Mon Dec  7 17:33:26     2026 end toyblocks-v2-official-s01: exit 0, 21/25 successful
+Mon Dec  7 17:33:26     2026 start toyblocks-v2-official-s02 (layout official, 25 attempts, seed 1102)
+Mon Dec  7 18:31:13     2026 end toyblocks-v2-official-s02: exit 0, 13/25 successful
+Mon Dec  7 18:31:13     2026 STOP file found; stopping before toyblocks-v2-official-s03.
